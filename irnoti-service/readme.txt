@@ -4,7 +4,7 @@ Tags: sms, woocommerce, telegram, bale, voip
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,9 @@ The health check in **IRNoti → System health** calls `https://api.irnoti.com/v
 3. Configure the services you need from the other tabs.
 
 == Changelog ==
+
+= 1.2.1 =
+* Maintenance release.
 
 = 1.2.0 =
 * New: "Site rank" tab and link to IRNoti Rank (professional plan): hourly read-only health summary, approved SEO title/description and JSON-LD applied from the IRNoti studio, applied-changes list, health check. Pull-only, two allowed actions, separate site token.
