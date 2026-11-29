@@ -17,6 +17,20 @@ class IRNoti_OTP_Login {
 		add_action( 'edit_user_profile_update', array( __CLASS__, 'save_profile' ) );
 	}
 
+	/** ID of the user whose SMS code was just verified; only set while wp_signon() runs. */
+	private static int $verified_user = 0;
+
+	/** Supplies the already-verified user to WordPress's `authenticate` pipeline. */
+	public static function authenticate_filter( $user ) {
+		if ( self::$verified_user > 0 && ! ( $user instanceof WP_User ) ) {
+			$found = get_userdata( self::$verified_user );
+			if ( $found ) {
+				return $found;
+			}
+		}
+		return $user;
+	}
+
 	public static function enabled(): bool {
 		return (bool) IRNoti_Settings::get( 'otp_login' ) && IRNoti_API::configured();
 	}
@@ -107,7 +121,20 @@ class IRNoti_OTP_Login {
 			$fail();
 		}
 		delete_transient( $key );
-		wp_set_auth_cookie( (int) $rec['u'], true );
+		$account = get_userdata( (int) $rec['u'] );
+		if ( ! $account ) {
+			$fail();
+		}
+		// Sign in through the regular WordPress pipeline (wp_signon), so every `authenticate` filter and
+		// `wp_login` / `wp_login_failed` action runs: security plugins, login limiters and 2FA still apply.
+		self::$verified_user = (int) $account->ID;
+		add_filter( 'authenticate', array( __CLASS__, 'authenticate_filter' ), 30, 1 );
+		$signed = wp_signon( array( 'user_login' => $account->user_login, 'user_password' => '', 'remember' => true ), is_ssl() );
+		remove_filter( 'authenticate', array( __CLASS__, 'authenticate_filter' ), 30 );
+		self::$verified_user = 0;
+		if ( is_wp_error( $signed ) ) {
+			$fail();
+		}
 		wp_send_json_success( array( 'redirect' => wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['redirect'] ?? '' ) ), home_url( '/' ) ) ) );
 	}
 
