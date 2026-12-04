@@ -351,6 +351,9 @@ class IRNoti_Admin {
 				printf( '<p>%s</p>', esc_html( sprintf( /* translators: 1: applied, 2: failed */ __( 'آخرین دور: %1$s تغییر اعمال شد، %2$s ناموفق.', 'irnoti-service' ), number_format_i18n( (int) ( $st['applied'] ?? 0 ) ), number_format_i18n( (int) ( $st['failed'] ?? 0 ) ) ) ) );
 			}
 		}
+		if ( $has && ! empty( $st['ok'] ) ) {
+			self::rank_summary( (array) ( $st['summary'] ?? array() ) );
+		}
 		self::form_open( 'rank' );
 		echo '<table class="form-table">';
 		self::row( __( 'توکن سایت', 'irnoti-service' ), self::input( 'rank_token', '', 'password', 'autocomplete="new-password" placeholder="' . ( $has ? '•••••• (ذخیره‌شده؛ برای تغییر مقدار جدید وارد کنید)' : 'irnwp_…' ) . '"' ), __( 'در استودیو ایجنت IRNoti ← گزارش و رتبهٔ سایت ← افزونهٔ وردپرس بسازید (فقط با پلن حرفه‌ای). این توکن با کلید API جداست و فقط برای همین سایت کار می‌کند.', 'irnoti-service' ) );
@@ -382,6 +385,38 @@ class IRNoti_Admin {
 			}
 			echo '</tbody></table>';
 		}
+	}
+
+	/** Headline rank/analytics numbers; everything deeper opens on irnoti.com (login required there). */
+	private static function rank_summary( array $sm ): void {
+		$cards = array();
+		if ( isset( $sm['score'] ) ) {
+			$cards[] = array( __( 'امتیاز سلامت سایت', 'irnoti-service' ), number_format_i18n( (int) $sm['score'] ) . ' / 100' );
+		}
+		if ( isset( $sm['rank'] ) ) {
+			$cards[] = array( __( 'رتبهٔ سایت', 'irnoti-service' ), number_format_i18n( (int) $sm['rank'] ) . ( isset( $sm['rankTotal'] ) ? ' / ' . number_format_i18n( (int) $sm['rankTotal'] ) : '' ) );
+		}
+		if ( isset( $sm['visits30d'] ) ) {
+			$cards[] = array( __( 'بازدید ۳۰ روز اخیر', 'irnoti-service' ), number_format_i18n( (int) $sm['visits30d'] ) );
+		}
+		if ( isset( $sm['issues'] ) ) {
+			$cards[] = array( __( 'مورد نیازمند بهبود', 'irnoti-service' ), number_format_i18n( (int) $sm['issues'] ) );
+		}
+		if ( isset( $sm['claimed'] ) ) {
+			$cards[] = array( __( 'مالکیت سایت', 'irnoti-service' ), $sm['claimed'] ? __( 'تأیید شده', 'irnoti-service' ) : __( 'ادعا نشده', 'irnoti-service' ) );
+		}
+		echo '<h2>' . esc_html__( 'خلاصهٔ رتبه و آمار', 'irnoti-service' ) . '</h2>';
+		if ( $cards ) {
+			echo '<div class="irn-promo">';
+			foreach ( $cards as $c ) {
+				printf( '<div class="irn-promo-item"><small>%s</small><strong>%s</strong></div>', esc_html( $c[0] ), esc_html( $c[1] ) );
+			}
+			echo '</div>';
+		}
+		printf( '<p>%s</p><p><a class="button button-primary" href="%s" target="_blank" rel="noopener">%s</a> <a class="button" href="%s" target="_blank" rel="noopener">%s</a></p>',
+			esc_html__( 'تحلیل کامل آمار، روند رتبه، پیشنهادهای بهبود و ادعای مالکیت سایت فقط در سایت IRNoti در دسترس است.', 'irnoti-service' ),
+			esc_url( self::site( 'panel/rank' ) ), esc_html__( 'مشاهدهٔ گزارش کامل در IRNoti', 'irnoti-service' ),
+			esc_url( self::site( 'panel/rank/claim' ) ), esc_html__( 'ادعای مالکیت سایت', 'irnoti-service' ) );
 	}
 
 	public static function rank_sync(): void {

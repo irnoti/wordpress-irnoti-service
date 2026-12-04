@@ -17,20 +17,6 @@ class IRNoti_OTP_Login {
 		add_action( 'edit_user_profile_update', array( __CLASS__, 'save_profile' ) );
 	}
 
-	/** ID of the user whose SMS code was just verified; only set while wp_signon() runs. */
-	private static int $verified_user = 0;
-
-	/** Supplies the already-verified user to WordPress's `authenticate` pipeline. */
-	public static function authenticate_filter( $user ) {
-		if ( self::$verified_user > 0 && ! ( $user instanceof WP_User ) ) {
-			$found = get_userdata( self::$verified_user );
-			if ( $found ) {
-				return $found;
-			}
-		}
-		return $user;
-	}
-
 	public static function enabled(): bool {
 		return (bool) IRNoti_Settings::get( 'otp_login' ) && IRNoti_API::configured();
 	}
@@ -77,8 +63,7 @@ class IRNoti_OTP_Login {
 		if ( 1 !== count( $users ) ) {
 			return null; // none or ambiguous.
 		}
-		$u = $users[0];
-		return ( user_can( $u, 'manage_options' ) && ! apply_filters( 'irnoti_otp_allow_admins', false ) ) ? null : $u;
+		return self::login_allowed( $users[0] ) ? $users[0] : null;
 	}
 
 	public static function ajax_send(): void {
@@ -107,35 +92,49 @@ class IRNoti_OTP_Login {
 		$mobile = IRNoti_SMS::normalize( sanitize_text_field( wp_unslash( $_POST['mobile'] ?? '' ) ) );
 		$code   = preg_replace( '/\D/', '', sanitize_text_field( wp_unslash( (string) ( $_POST['code'] ?? '' ) ) ) );
 		$key    = 'irnoti_otp_' . self::mobile_key( $mobile );
-		$rec    = get_transient( $key );
-		$fail   = static function () {
-			wp_send_json_error( array( 'message' => __( 'کد نادرست یا منقضی است.', 'irnoti-service' ) ), 400 );
-		};
-		if ( ! is_array( $rec ) || $rec['tries'] >= 5 || time() > (int) ( $rec['exp'] ?? 0 ) ) {
+		// Per-IP and per-number limits on verification itself (on top of the 5 tries per code).
+		if ( ! self::throttle( 'vip:' . self::client_ip(), 30, HOUR_IN_SECONDS ) || ! self::throttle( 'vm:' . $mobile, 15, HOUR_IN_SECONDS ) ) {
+			self::fail( 429 );
+		}
+		$rec = get_transient( $key );
+		if ( ! is_array( $rec ) || (int) ( $rec['tries'] ?? 0 ) >= 5 || time() > (int) ( $rec['exp'] ?? 0 ) ) {
 			delete_transient( $key );
-			$fail();
+			self::fail();
 		}
-		if ( ! hash_equals( $rec['h'], hash_hmac( 'sha256', $code, wp_salt( 'auth' ) ) ) ) {
-			$rec['tries']++;
+		if ( ! hash_equals( (string) $rec['h'], hash_hmac( 'sha256', $code, wp_salt( 'auth' ) ) ) ) {
+			$rec['tries'] = (int) $rec['tries'] + 1;
 			set_transient( $key, $rec, max( 1, (int) $rec['exp'] - time() ) ); // Keep the original expiry.
-			$fail();
+			self::fail();
 		}
-		delete_transient( $key );
+		delete_transient( $key ); // One use only.
 		$account = get_userdata( (int) $rec['u'] );
-		if ( ! $account ) {
-			$fail();
+		if ( ! $account || ! self::login_allowed( $account ) ) {
+			self::fail();
 		}
-		// Sign in through the regular WordPress pipeline (wp_signon), so every `authenticate` filter and
-		// `wp_login` / `wp_login_failed` action runs: security plugins, login limiters and 2FA still apply.
-		self::$verified_user = (int) $account->ID;
-		add_filter( 'authenticate', array( __CLASS__, 'authenticate_filter' ), 30, 1 );
-		$signed = wp_signon( array( 'user_login' => $account->user_login, 'user_password' => '', 'remember' => true ), is_ssl() );
-		remove_filter( 'authenticate', array( __CLASS__, 'authenticate_filter' ), 30 );
-		self::$verified_user = 0;
-		if ( is_wp_error( $signed ) ) {
-			$fail();
+		/*
+		 * Why this plugin signs a user in at all: passwordless SMS login is its feature (opt-in setting, off by default). It never creates
+		 * users and never logs in anyone but the account whose registered mobile just proved possession of a fresh one-time code.
+		 * Security plugins keep their say: the core `wp_authenticate_user` filter (lockouts, blocked/unapproved accounts, 2FA gates) is
+		 * run and any WP_Error from it denies the login. Nothing here ever replaces or hides an error raised by another plugin.
+		 */
+		$allowed = apply_filters( 'wp_authenticate_user', $account, '' );
+		if ( is_wp_error( $allowed ) || ! ( $allowed instanceof WP_User ) || (int) $allowed->ID !== (int) $account->ID ) {
+			self::fail();
 		}
+		wp_set_current_user( $account->ID );
+		wp_set_auth_cookie( $account->ID, false, is_ssl() );
+		do_action( 'wp_login', $account->user_login, $account ); // Lets login loggers and 2FA plugins react as for a normal login.
 		wp_send_json_success( array( 'redirect' => wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['redirect'] ?? '' ) ), home_url( '/' ) ) ) );
+	}
+
+	/** Same generic answer for every failure, so nothing reveals why a login was refused. */
+	private static function fail( int $status = 400 ): void {
+		wp_send_json_error( array( 'message' => __( 'کد نادرست یا منقضی است.', 'irnoti-service' ) ), $status );
+	}
+
+	/** Administrators are excluded unless the site owner opts in with the `irnoti_otp_allow_admins` filter. */
+	private static function login_allowed( WP_User $u ): bool {
+		return ! user_can( $u, 'manage_options' ) || (bool) apply_filters( 'irnoti_otp_allow_admins', false );
 	}
 
 	public static function profile_field( WP_User $user ): void {
