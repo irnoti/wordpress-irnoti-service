@@ -94,6 +94,26 @@ class IRNoti_Rank {
 		return array( false, 'unknown_kind', array() );
 	}
 
+	/**
+	 * Headline numbers the server may send back (score, rank, visits, ownership). Only these keys, only numbers/short text; used for display.
+	 * The full report is deliberately not mirrored here: it lives on irnoti.com.
+	 */
+	public static function clean_summary( $raw ): array {
+		$out = array();
+		if ( ! is_array( $raw ) ) {
+			return $out;
+		}
+		foreach ( array( 'score', 'rank', 'rankTotal', 'visits30d', 'issues' ) as $k ) {
+			if ( isset( $raw[ $k ] ) && is_numeric( $raw[ $k ] ) ) {
+				$out[ $k ] = max( 0, min( 1000000000, (int) $raw[ $k ] ) );
+			}
+		}
+		if ( isset( $raw['claimed'] ) ) {
+			$out['claimed'] = (bool) $raw['claimed'];
+		}
+		return $out;
+	}
+
 	/** The value the server shows for a seo plugin: none | yoast | rankmath | aioseo. */
 	public static function seo_name(): string {
 		if ( defined( 'AIOSEO_VERSION' ) ) {
@@ -218,7 +238,7 @@ class IRNoti_Rank {
 				$err = is_array( $data ) && is_array( $data['error'] ?? null ) ? (string) ( $data['error']['code'] ?? '' ) : '';
 				return self::save_state( array( 'ok' => false, 'msg' => 401 === $code ? 'bad_token' : ( 'wrong_site' === $err ? 'wrong_site' : 'http_' . $code ) ) );
 			}
-			$st = array( 'ok' => true, 'pro' => ! empty( $data['pro'] ), 'applied' => 0, 'failed' => 0 );
+			$st = array( 'ok' => true, 'pro' => ! empty( $data['pro'] ), 'applied' => 0, 'failed' => 0, 'summary' => self::clean_summary( $data['summary'] ?? array() ) );
 			if ( $st['pro'] && ! empty( $data['commands'] ) && is_array( $data['commands'] ) ) {
 				foreach ( array_slice( $data['commands'], 0, 10 ) as $c ) {
 					if ( ! is_array( $c ) || empty( $c['id'] ) || ! preg_match( '/^\d{1,18}$/', (string) $c['id'] ) ) {
