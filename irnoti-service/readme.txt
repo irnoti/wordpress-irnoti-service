@@ -4,7 +4,7 @@ Tags: sms, woocommerce, telegram, bale, voip
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,9 +46,12 @@ The health check in **IRNoti → System health** calls `https://api.irnoti.com/v
 
 == Changelog ==
 
-= 1.2.2 =
+= 1.2.3 =
 * Security: SMS login no longer uses wp_signon() or an `authenticate` filter that could mask another plugin's error. A user is signed in only after a valid one-time code, and only if the core `wp_authenticate_user` filter (lockouts, blocked accounts, 2FA gates) allows it; `wp_login` still fires. Verification is now rate-limited per IP and per number. The plugin never creates users.
 * New: rank and statistics summary (score, rank, visits, site-ownership status) on the Site rank tab; full details open on irnoti.com.
+
+= 1.2.2 =
+* Security: SMS one-time-code login signs in through wp_signon(), so WordPress authenticate filters, login limiters and 2FA plugins apply.
 
 = 1.2.1 =
 * Maintenance release.
