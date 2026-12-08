@@ -1,6 +1,9 @@
 <?php
 // Dependency-free checks for the pure helpers. Run: php tests/pure-test.php
 define( 'ABSPATH', __DIR__ );
+// Minimal stubs for WordPress functions used by the pure helpers.
+function wp_strip_all_tags( $s ) { return trim( strip_tags( preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', $s ) ) ); }
+function wp_json_encode( $v, $f = 0 ) { return json_encode( $v, $f ); }
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-sms.php';
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-webhooks.php';
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-sms-rules.php';
