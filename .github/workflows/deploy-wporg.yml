@@ -1,0 +1,27 @@
+name: Deploy to WordPress.org
+
+# Publishes irnoti-service/ to the WordPress.org SVN repository when a GitHub
+# Release is published. The release tag (for example 1.2.3) becomes the SVN tag
+# and must match "Stable tag" in irnoti-service/readme.txt.
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: WordPress plugin deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: irnoti-service
+          BUILD_DIR: irnoti-service
+          ASSETS_DIR: .wordpress-org
