@@ -1,6 +1,6 @@
 === IRNoti Service ===
 Contributors: irnoti
-Tags: sms, woocommerce, telegram, bale, voip
+Tags: sms, woocommerce, telegram, seo, voip
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
@@ -12,16 +12,21 @@ Connect WordPress and WooCommerce to IRNoti: SMS rules, shop bot (Bale/Telegram)
 
 == Description ==
 
-IRNoti Service connects your site to the [IRNoti](https://irnoti.com) platform from the WordPress admin (RTL, Persian UI).
+**IRNoti Service** connects WordPress and WooCommerce to the [IRNoti](https://irnoti.com) platform: SMS, shop bots, email, a site chat widget, AI-assisted SEO and a VoIP softphone, all from one Persian (RTL) admin screen. Set it up in minutes: enter your API key, switch on the services you need.
 
-* **SMS** – rule engine (events, conditions, text or pattern), pattern manager, test send and log, passwordless login with a one-time code (`[irnoti_login]`).
-* **Shop bot** – mirrors WooCommerce products and stock to your Bale/Telegram shop bot and pulls bot orders into WooCommerce.
-* **Email** – sends `wp_mail()` through IRNoti, falling back to the default WordPress mailer on error.
-* **Site widget** – shows the IRNoti support/AI chat widget (`[irnoti_widget]` shortcode, page scope, delay).
-* **Content & SEO (AI)** – SEO score and fixes for posts/pages/products, AI title/meta/rewrite/image in the editor, topic ideas.
-* **Site rank link** – optional: sends a read-only health summary to your IRNoti Rank report and applies the SEO title/description and JSON-LD changes you approved in the IRNoti studio. The plugin opens no endpoint; IRNoti cannot call into your site.
-* **VoIP** – click-to-call, softphone, live calls, reports, recordings, block list, SIP accounts.
-* **Webhooks** – HMAC-verified events with `irnoti_webhook_{event}` actions.
+= Features =
+
+* **SMS rule engine** – send a text or an approved pattern on WooCommerce order events, new registrations and more. Conditions (for example order total), placeholders, live preview with character count, pattern manager, test send and delivery log.
+* **Passwordless SMS login** – one-time-code login with the `[irnoti_login]` shortcode, rate-limited per IP and per number, respecting lockouts and 2FA plugins. The plugin never creates users.
+* **Shop bot (Bale / Telegram)** – mirrors WooCommerce products, prices and stock to your shop bot and pulls bot orders into WooCommerce.
+* **Email** – sends `wp_mail()` through IRNoti with automatic fallback to the default WordPress mailer on error.
+* **Site chat widget** – IRNoti support and AI chat on every page, the home page or the shop only; delay, position and the `[irnoti_widget]` shortcode, with a live preview.
+* **Content & SEO (AI)** – per-item SEO score and problem list for posts, pages and products; in the editor generate SEO title, meta description, keyword, rewrite, FAQ, excerpt and featured image; topic ideas with one-click drafts.
+* **Site rank link** – optional read-only hourly health summary for your IRNoti Rank report; applies only the SEO title/description and JSON-LD changes you approved. The plugin opens no endpoint; IRNoti cannot call into your site.
+* **VoIP and softphone** – click-to-call, browser softphone, live calls, call reports, recordings and voicemail, block list and SIP accounts.
+* **Webhooks** – HMAC-verified events with `irnoti_webhook_{event}` actions for developers.
+* **System health** – one screen that checks the API key, connectivity, cron and widget script.
+* **Overview dashboard** – module status, setup checklist, wallet credit and quick links.
 
 = External services =
 This plugin requires an IRNoti account and API key. It sends data to the IRNoti API (`https://api.irnoti.com/v1`) only for features you enable:
@@ -43,6 +48,26 @@ The health check in **IRNoti → System health** calls `https://api.irnoti.com/v
 1. Upload the plugin and activate it.
 2. Open **IRNoti → Connection**, enter your API key (`irn_…`) and save.
 3. Configure the services you need from the other tabs.
+
+== Frequently Asked Questions ==
+
+= Do I need an IRNoti account? =
+Yes. Create an account at https://irnoti.com, then generate an API key (`irn_…`) and paste it under **IRNoti → Connection**.
+
+= Does it work without WooCommerce? =
+Yes. SMS login, email, widget, SEO tools and VoIP work without WooCommerce. Order SMS rules and the shop bot need it.
+
+= Does the plugin send data without my action? =
+Only for features you enable. See the External services section for exactly what is sent and when.
+
+== Screenshots ==
+
+1. Overview: service status, setup progress and quick links.
+2. SMS rules: events, conditions, placeholders and live message preview.
+3. Shop bot: product sync and bot orders imported into WooCommerce.
+4. Content & SEO: per-item score and one-click AI improvements.
+5. Site widget: placement, delay and live preview.
+6. VoIP: softphone, call statistics, reports and recordings.
 
 == Changelog ==
 
