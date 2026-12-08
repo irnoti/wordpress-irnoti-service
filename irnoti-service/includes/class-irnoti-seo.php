@@ -107,7 +107,7 @@ class IRNoti_SEO {
 	public static function text( string $html ): string {
 		$html = preg_replace( '#<(script|style)\b.*?</\1>#is', ' ', $html );
 		$html = preg_replace( '#</(p|div|li|h[1-6]|br|tr)>|<br\s*/?>#i', "\n", (string) $html );
-		$html = preg_replace( '/\[\/?[a-z_][^\]]*\]/i', ' ', strip_tags( (string) $html ) );
+		$html = preg_replace( '/\[\/?[a-z_][^\]]*\]/i', ' ', wp_strip_all_tags( (string) $html ) );
 		return trim( html_entity_decode( (string) $html, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
 	}
 
@@ -120,7 +120,7 @@ class IRNoti_SEO {
 
 	/** Normalizes Arabic/Persian letter variants and digits so "كتاب" and "کتاب" match. */
 	public static function norm( string $s ): string {
-		$s = strtr( $s, array( 'ي' => 'ی', 'ك' => 'ک', 'ة' => 'ه', 'ۀ' => 'ه', 'أ' => 'ا', 'إ' => 'ا', 'ؤ' => 'و', "\xE2\x80\x8C" => ' ', '‌' => ' ' ) );
+		$s = strtr( $s, array( 'ي' => 'ی', 'ك' => 'ک', 'ة' => 'ه', 'ۀ' => 'ه', 'أ' => 'ا', 'إ' => 'ا', 'ؤ' => 'و', "\xE2\x80\x8C" => ' ' ) );
 		$s = strtr( $s, array( '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9', '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9' ) );
 		return mb_strtolower( preg_replace( '/[\x{064B}-\x{065F}]/u', '', $s ), 'UTF-8' );
 	}

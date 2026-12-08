@@ -35,7 +35,7 @@ class IRNoti_Rank {
 
 	/** Text without tags, control characters or surplus whitespace. */
 	public static function plain( string $s ): string {
-		$s = strip_tags( $s );
+		$s = wp_strip_all_tags( $s );
 		$s = (string) preg_replace( '/[\x00-\x1F\x7F]+/u', ' ', $s );
 		return trim( (string) preg_replace( '/\s+/u', ' ', $s ) );
 	}
@@ -61,7 +61,7 @@ class IRNoti_Rank {
 
 	/** JSON for a <script type="application/ld+json">: tags and ampersands are escaped so the value can never close the script element. */
 	public static function encode_ld( array $j ): string {
-		return (string) json_encode( $j, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+		return (string) wp_json_encode( $j, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 	}
 
 	/**

@@ -122,7 +122,7 @@ class IRNoti_AI {
 	public static function split_title_body( string $text ): array {
 		$text  = trim( preg_replace( '/^```[a-z]*\s*|\s*```$/i', '', trim( $text ) ) );
 		$lines = preg_split( '/\r?\n/', $text, 2 );
-		$title = trim( preg_replace( '/^(?:#+\s*|(?:عنوان|title)\s*[:：]\s*)/iu', '', strip_tags( (string) ( $lines[0] ?? '' ) ) ), " \t*\"«»" );
+		$title = trim( preg_replace( '/^(?:#+\s*|(?:عنوان|title)\s*[:：]\s*)/iu', '', wp_strip_all_tags( (string) ( $lines[0] ?? '' ) ) ), " \t*\"«»" );
 		return array( $title, trim( (string) ( $lines[1] ?? '' ) ) );
 	}
 
