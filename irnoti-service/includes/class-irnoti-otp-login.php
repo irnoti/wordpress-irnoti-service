@@ -142,6 +142,7 @@ class IRNoti_OTP_Login {
 	}
 
 	public static function save_profile( int $user_id ): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- core verifies the profile nonce before these hooks fire.
 		if ( ! current_user_can( 'edit_user', $user_id ) || ! isset( $_POST['irnoti_mobile'] ) ) {
 			return;
 		}
@@ -151,5 +152,6 @@ class IRNoti_OTP_Login {
 		} elseif ( preg_match( '/^09\d{9}$/', $m ) ) {
 			update_user_meta( $user_id, 'irnoti_mobile', $m );
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 }

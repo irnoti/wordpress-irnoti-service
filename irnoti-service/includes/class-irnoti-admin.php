@@ -82,7 +82,7 @@ class IRNoti_Admin {
 			wp_localize_script( 'irnoti-sms-rules', 'IRNOTI_SMS', IRNoti_Admin_SMS::script_data() );
 		}
 		if ( 'voip' === $tab && IRNoti_VoIP::jssip_url() ) {
-			wp_enqueue_script( 'irnoti-jssip', IRNoti_VoIP::jssip_url(), array(), null, true );
+			wp_enqueue_script( 'irnoti-jssip', IRNoti_VoIP::jssip_url(), array(), IRNOTI_VERSION, true );
 		}
 	}
 
