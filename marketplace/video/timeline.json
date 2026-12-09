@@ -1,6 +1,7 @@
 {
- "duration": 79.3,
+ "duration": 97.0,
  "music": "silent",
+ "voice": "narration-voice.wav",
  "dialogues": [
   {
    "n": 1,
@@ -24,7 +25,7 @@
    "row": 0,
    "text": "سفارش ثبت می‌شود، اما مشتری خبردار نمی‌شود. موجودی ربات با سایت یکی نیست، سئو وقت زیادی می‌گیرد، و برای هر کار یک افزونهٔ جدا نصب کرده‌اید.",
    "sub_start": 9.24,
-   "sub_end": 21.66
+   "sub_end": 21.67
   },
   {
    "n": 3,
@@ -48,22 +49,10 @@
    "row": 0,
    "text": "محصولات، قیمت و موجودی ووکامرس به ربات فروشگاهی بله و تلگرام همگام می‌شود، و سفارش‌های ربات هم به ووکامرس می‌آید.",
    "sub_start": 38.32,
-   "sub_end": 49.42
+   "sub_end": 49.43
   },
   {
    "n": 5,
-   "start": 40.0,
-   "end": 46.0,
-   "speaker": "char_young_woman_active",
-   "speaker_name": "نگار",
-   "tone": "excited",
-   "row": 1,
-   "text": "ویجت چت هوشمند را فقط با وارد کردن کد پروژه روی سایت فعال کنید.",
-   "sub_start": 40.2,
-   "sub_end": 46.01
-  },
-  {
-   "n": 6,
    "start": 50.3,
    "end": 61.3,
    "speaker": "char_teen_boy_student",
@@ -72,44 +61,55 @@
    "row": 0,
    "text": "برای هر نوشته و محصول، امتیاز سئو و فهرست ایرادها را می‌بینید، و با هوش مصنوعی عنوان، توضیحات متا، سؤال‌های متداول و تصویر شاخص می‌سازید.",
    "sub_start": 50.53,
-   "sub_end": 61.3
+   "sub_end": 61.06
+  },
+  {
+   "n": 6,
+   "start": 62.0,
+   "end": 68.0,
+   "speaker": "char_young_woman_active",
+   "speaker_name": "نگار",
+   "tone": "excited",
+   "row": 0,
+   "text": "ویجت چت هوشمند را فقط با وارد کردن کد پروژه روی سایت فعال کنید.",
+   "sub_start": 62.26,
+   "sub_end": 67.56
   },
   {
    "n": 7,
-   "start": 52.0,
-   "end": 60.0,
-   "speaker": "char_aghajoon",
-   "speaker_name": "آقاجون",
-   "tone": "bazaar_friendly",
-   "row": 1,
-   "text": "راه‌اندازی سه قدم دارد: نصب افزونه، وارد کردن کلید ای‌پی‌آی، و روشن کردن خدمات.",
-   "sub_start": 52.2,
-   "sub_end": 60.0
-  },
-  {
-   "n": 8,
-   "start": 61.7,
-   "end": 69.9,
+   "start": 69.0,
+   "end": 77.2,
    "speaker": "char_officer_serious",
    "speaker_name": "آقای افشار",
    "tone": "sudden_gruff",
    "row": 0,
    "text": "و اگر تماس تلفنی می‌خواهید، سافت‌فون و گزارش تماس‌ها هم داخل پیشخوان وردپرس است.",
-   "sub_start": 61.9,
-   "sub_end": 69.53
+   "sub_start": 69.22,
+   "sub_end": 76.83
+  },
+  {
+   "n": 8,
+   "start": 79.3,
+   "end": 89.2,
+   "speaker": "char_aghajoon",
+   "speaker_name": "آقاجون",
+   "tone": "bazaar_friendly",
+   "row": 0,
+   "text": "راه‌اندازی سه قدم دارد: نصب افزونه، وارد کردن کلید ای‌پی‌آی، و روشن کردن خدمات.",
+   "sub_start": 79.55,
+   "sub_end": 88.94
   },
   {
    "n": 9,
-   "start": 72.3,
-   "end": 79.3,
+   "start": 90.0,
+   "end": 97.0,
    "speaker": "char_bazaar_narrator",
    "speaker_name": "راوی / همهمه بازار",
    "tone": "lively_crowd",
    "row": 0,
    "text": "آی‌آر‌نوتی سرویس؛ یک افزونه، همهٔ ارتباطات فروشگاه شما.",
-   "sub_start": 72.44,
-   "sub_end": 78.06
+   "sub_start": 90.14,
+   "sub_end": 95.77
   }
- ],
- "voice": "narration-voice.wav"
+ ]
 }
