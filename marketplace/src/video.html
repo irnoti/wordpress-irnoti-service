@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:V;font-weight:400;src:url(../../irnoti-service/assets/fonts/Vazirmatn-Regular.woff2)}
+@font-face{font-family:V;font-weight:500;src:url(../../irnoti-service/assets/fonts/Vazirmatn-Medium.woff2)}
+@font-face{font-family:V;font-weight:700;src:url(../../irnoti-service/assets/fonts/Vazirmatn-Bold.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;font-family:V;direction:rtl;color:#fff;background:#171212;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 12% 95%,#7a1d05 0,#2a1a16 35%,#171212 80%)}
+#grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:60px 60px}
+.scene{position:absolute;inset:0;opacity:0}
+.o{color:#ff3300}
+.hdr{position:absolute;top:40px;right:80px;left:80px;display:flex;align-items:center;justify-content:space-between;direction:rtl}
+.hdr .b{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:700;direction:ltr}
+.hdr img{width:52px;height:52px}
+.dots{display:flex;gap:10px;direction:ltr}.dots i{width:12px;height:12px;border-radius:50%;background:#ffffff33}.dots i.on{background:#ff3300;width:36px;border-radius:6px}
+.col{position:absolute;right:110px;top:170px;width:640px}
+.tag{display:inline-block;background:#ff330026;color:#ff6a40;border:1px solid #ff330066;border-radius:99px;padding:6px 22px;font-size:26px;font-weight:500}
+.col h2{font-size:68px;line-height:1.35;margin:22px 0 28px;font-weight:700}
+.bul{display:flex;gap:16px;align-items:flex-start;font-size:32px;line-height:1.7;margin:14px 0;color:#f3e9e4}
+.bul b{flex:none;width:38px;height:38px;border-radius:50%;background:#ff3300;margin-top:10px;font-size:22px;text-align:center;line-height:38px}
+.mock{position:absolute;left:90px;top:150px;width:1020px;height:740px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 40px 100px #000c,0 0 0 1px #ffffff22}
+.mock .bar{height:42px;background:#e9e4e0;direction:ltr;padding:12px 18px;font-size:16px;display:flex;gap:9px}.mock .bar i{width:14px;height:14px;border-radius:50%}
+.mock .win{position:absolute;top:42px;left:0;right:0;bottom:0;overflow:hidden}.mock img{width:100%;display:block;position:absolute;top:0;left:0}
+.pip{position:absolute;right:110px;top:585px;width:640px;height:215px;border-radius:20px;background:#fff;color:#1f1613;box-shadow:0 30px 80px #000c;overflow:hidden;opacity:0}
+.pip .t{background:#ff3300;color:#fff;font-size:24px;font-weight:700;padding:8px 22px}
+.pip .steps{display:flex;gap:14px;padding:16px}.pip .s{flex:1;background:#faf8f6;border:1px solid #eee3dc;border-radius:14px;padding:12px;font-size:21px;line-height:1.6}.pip .s em{display:block;width:40px;height:40px;border-radius:50%;background:#ff3300;color:#fff;font-style:normal;text-align:center;line-height:40px;font-weight:700;margin-bottom:6px}
+.pip img{width:100%;margin-top:0;display:block;object-position:top}
+.sub{position:absolute;left:0;right:0;display:flex;justify-content:center;opacity:0}
+.sub span{background:rgba(10,8,8,.78);border:1px solid #ffffff1f;border-radius:16px;padding:10px 34px;font-size:40px;line-height:1.6;font-weight:500;backdrop-filter:none}
+.sub.r1 span{font-size:32px;color:#ffb199;border-color:#ff330055}
+#prog{position:absolute;left:0;bottom:0;height:7px;background:#ff3300;width:0}
+.card{position:absolute;width:760px;height:230px;background:#ffffff0d;border:1px solid #ffffff24;border-radius:26px;padding:34px 40px;font-size:42px;font-weight:700;line-height:1.5;display:flex;align-items:center;gap:26px}
+.card i{flex:none;width:76px;height:76px;border-radius:50%;background:#ff330033;color:#ff3300;font-style:normal;font-size:46px;text-align:center;line-height:76px}
+.cen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.chip{display:inline-block;padding:10px 26px;border-radius:99px;background:#ffffff1f;font-size:30px;margin:8px}
+.stepwrap{position:absolute;left:90px;top:170px;width:1020px}.stp{display:flex;align-items:center;gap:34px;background:#ffffff0d;border:1px solid #ffffff24;border-radius:28px;padding:34px 44px;margin-bottom:34px}.stp em{flex:none;width:96px;height:96px;border-radius:50%;background:#ff3300;font-style:normal;font-size:56px;font-weight:700;text-align:center;line-height:96px}.stp b{display:block;font-size:50px}.stp span{font-size:30px;opacity:.75}</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+
+<!-- 0 cover -->
+<div class="scene" id="s0"><div class="cen">
+ <img class="in" data-d="0.2" src="../../irnoti-service/assets/img/icon.png" style="width:190px;height:190px">
+ <div class="in" data-d="0.7" style="font-size:112px;font-weight:700;line-height:1.35;margin-top:34px">ببینید چطور فروشگاه‌تان<br><span class="o">خودکار حرف می‌زند</span></div>
+ <div class="in" data-d="1.4" style="font-size:42px;opacity:.85;margin-top:26px;direction:ltr">IRNoti Service · افزونهٔ وردپرس و ووکامرس</div>
+ <div class="in" data-d="2.2" style="margin-top:30px"><span class="chip">پیامک</span><span class="chip">ربات بله/تلگرام</span><span class="chip">سئو با AI</span><span class="chip">ویجت چت</span><span class="chip">ایمیل</span><span class="chip">VoIP</span></div>
+</div></div>
+
+<!-- 1 problem -->
+<div class="scene" id="s1"><div class="cen" style="justify-content:flex-start;padding-top:110px">
+ <div class="in" data-d="0.2" style="font-size:82px;font-weight:700;line-height:1.4">سفارش ثبت می‌شود، <span class="o">اما…</span></div>
+ <div style="position:relative;width:1640px;height:520px;margin-top:40px">
+  <div class="card in" data-d="1.6" style="right:0;top:0"><i>✕</i>مشتری از سفارش خبردار نمی‌شود</div>
+  <div class="card in" data-d="4.2" style="left:0;top:0"><i>✕</i>موجودی ربات با سایت یکی نیست</div>
+  <div class="card in" data-d="7.0" style="right:0;top:270px"><i>✕</i>سئو وقت زیادی می‌گیرد</div>
+  <div class="card in" data-d="9.4" style="left:0;top:270px"><i>✕</i>برای هر کار یک افزونهٔ جدا</div>
+ </div></div></div>
+
+<!-- feature scenes 2..5 filled by JS -->
+<div class="scene" id="s2"></div><div class="scene" id="s3"></div><div class="scene" id="s4"></div><div class="scene" id="s5"></div><div class="scene" id="s6"></div><div class="scene" id="s7"></div>
+
+<!-- 6 cta -->
+<div class="scene" id="s8"><div class="cen">
+ <img class="in" data-d="0.2" src="../../irnoti-service/assets/img/icon.png" style="width:170px;height:170px">
+ <div class="in" data-d="0.6" style="font-size:96px;font-weight:700;direction:ltr;margin-top:26px">IRNoti Service</div>
+ <div class="in" data-d="1.1" style="font-size:74px;font-weight:700;margin-top:10px;line-height:1.5"><span class="o">یک افزونه</span>، همهٔ ارتباطات فروشگاه شما</div>
+ <div class="in" data-d="2.0" style="margin-top:26px"><span class="chip">راه‌اندازی در ۳ قدم</span><span class="chip">پنل کاملاً فارسی (RTL)</span><span class="chip">وردپرس ۶.۳+ · PHP 8+</span></div>
+ <div class="in" data-d="2.8" style="font-size:32px;opacity:.7;margin-top:22px">نیازمند حساب کاربری IRNoti و کلید API</div>
+</div></div>
+
+<div id="subs"></div><div id="prog"></div>
+<script>
+const TL=window.TL, B=[0,8.7,22.3,37.85,50.05,61.65,68.4,78.2,89.5,97.0];
+const logo='../../irnoti-service/assets/img/icon.png', shot=n=>`../../.wordpress-org/screenshot-${n}.png`;
+const F=[
+ {i:2,tag:'پیامک',t:'پیامک هوشمند سفارش‌ها',img:2,b:['قانون: «وقتی این اتفاق افتاد، این پیام برود»','شرط: حداقل مبلغ، روش پرداخت، منبع سفارش','متغیرها و پیش‌نمایش زنده']},
+ {i:3,tag:'ربات',t:'ربات بله و تلگرام',img:3,b:['محصول، قیمت و موجودی همگام با ووکامرس','سفارش ربات ← سفارش ووکامرس','وضعیت‌ها دوطرفه هماهنگ می‌ماند']},
+ {i:4,tag:'سئو و AI',t:'سئو با هوش مصنوعی',img:4,b:['امتیاز و ایرادهای هر نوشته و محصول','عنوان، متا، FAQ و تصویر شاخص','سازگار با Yoast و Rank Math']},
+ {i:5,tag:'ویجت',t:'ویجت چت هوشمند',img:5,b:['فقط کد پروژه (pj_…) را وارد کنید','نمایش در همه‌جا، صفحهٔ اصلی یا فقط فروشگاه','تأخیر بارگذاری و مخفی‌سازی برای مدیر']},
+ {i:6,tag:'VoIP',t:'VoIP و سافت‌فون',img:6,b:['تماس با یک کلیک و تلفن داخل مرورگر','گزارش، ضبط مکالمات و مسدودسازی','همه‌چیز داخل پیشخوان وردپرس']},
+ {i:7,tag:'راه‌اندازی',t:'سه قدم تا شروع',steps:[['۱','نصب افزونه','وردپرس ← افزونه‌ها ← بارگذاری',3.9],['۲','کلید API','IRNoti ← اتصال ← ذخیره',5.7],['۳','روشن کردن خدمات','پیامک، ربات، ویجت، سئو…',8.2]],b:['نصب و فعال‌سازی افزونه','وارد کردن کلید API','روشن کردن خدمات موردنیاز']},
+];
+F.forEach((f,k)=>{
+ const d=document.getElementById('s'+f.i);
+ d.innerHTML=`<div class="hdr"><div class="b"><img src="${logo}">IRNoti Service</div><div class="dots">${F.map((_,j)=>`<i class="${j==k?'on':''}"></i>`).join('')}</div></div>
+ <div class="col"><span class="tag in" data-d="0.2">${f.tag}</span><h2 class="in" data-d="0.4">${f.t}</h2>${f.b.map((x,j)=>`<div class="bul in" data-d="${1.0+j*1.2}"><b>✓</b><span>${x}</span></div>`).join('')}</div>
+ ${f.steps?`<div class="stepwrap">${f.steps.map(s=>`<div class="stp in" data-d="${s[3]}"><em>${s[0]}</em><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('')}</div>`:`<div class="mock in" data-d="0.1"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="win"><img class="scr" src="${shot(f.img)}"></div></div>`}`;
+});
+// subtitles
+function chunks(txt){const parts=txt.split(/(?<=[.،؛])\s*/).filter(Boolean);const out=[];let cur='';for(const p of parts){if(cur&&(cur+' '+p).length>44){out.push(cur);cur=p}else cur=cur?cur+' '+p:p}if(cur)out.push(cur);return out}
+const SUBS=[];
+TL.dialogues.forEach(d=>{const s0=d.sub_start??d.start,e0=d.sub_end??d.end,cs=chunks(d.text),tot=cs.reduce((a,c)=>a+c.length,0);let t=s0;cs.forEach(c=>{const L=(e0-s0)*c.length/tot;SUBS.push({a:t,b:t+L,row:d.row,text:c});t+=L})});
+const sd=document.getElementById('subs');
+SUBS.forEach(s=>{const e=document.createElement('div');e.className='sub r'+s.row;e.style.top=(s.row?822:912)+'px';e.innerHTML=`<span>${s.text}</span>`;sd.appendChild(e);s.el=e});
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>1-Math.pow(1-cl(x),3);
+function setT(t){
+ document.getElementById('prog').style.width=(t/TL.duration*1920)+'px';
+ for(let i=0;i<9;i++){
+  const el=document.getElementById('s'+i),a=B[i]-.25,b=B[i+1]+.25;
+  const o=i==0?cl((b-t)/.5):i==8?cl((t-a)/.5):cl((t-a)/.5)*cl((b-t)/.5);
+  el.style.opacity=o; el.style.display=o>0?'block':'none';
+  if(o>0){const lt=t-B[i];
+   el.querySelectorAll('.in').forEach(n=>{const p=ease((lt-parseFloat(n.dataset.d))/.6);n.style.opacity=p;n.style.transform=`translateY(${(1-p)*28}px)`});
+   const sc=el.querySelector('.scr');if(sc){const w=1020,h=sc.naturalHeight*w/sc.naturalWidth,win=698,range=Math.max(0,h-win),p=cl((lt)/(B[i+1]-B[i]));sc.style.transform=`translateY(${-range*(0.06+0.9*p)}px)`}
+  }
+ }
+ SUBS.forEach(s=>{const o=Math.min(cl((t-s.a)/.2),cl((s.b-t)/.2));s.el.style.opacity=o;s.el.style.transform=`translateY(${(1-o)*12}px)`});
+}
+window.setT=setT;
+</script></body></html>
