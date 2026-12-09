@@ -60,7 +60,7 @@ gal.forEach(([n,c],i)=>{slides[`gallery-${i+1}-1400x900`]={w:1400,h:900,html:`<d
 slides['gallery-7-setup-1400x900']={w:1400,h:900,html:`<div style="width:1400px;height:900px;background:#faf8f6;padding:70px 90px">
  <div style="font-size:60px;font-weight:700;color:#1f1613">راه‌اندازی در <span class="o">۳ قدم</span></div>
  <div style="display:flex;gap:30px;margin-top:70px">${[['۱','نصب و فعال‌سازی','فایل زیپ را از «افزونه‌ها ← افزودن» آپلود کنید.'],['۲','اتصال به IRNoti','کلید API را در «IRNoti ← اتصال» وارد و ذخیره کنید.'],['۳','فعال‌سازی خدمات','پیامک، ربات، ویجت یا سئو را روشن کنید؛ تمام.']].map(s=>`<div style="flex:1;background:#fff;border:1px solid #eee3dc;border-radius:28px;padding:40px"><div style="width:84px;height:84px;border-radius:50%;background:#ff3300;color:#fff;font-size:46px;font-weight:700;display:flex;align-items:center;justify-content:center">${s[0]}</div><div style="font-size:38px;font-weight:700;margin-top:28px">${s[1]}</div><div style="font-size:27px;color:#6b5d57;line-height:1.9;margin-top:14px">${s[2]}</div></div>`).join('')}</div>
- <div style="margin-top:60px;font-size:28px;color:#6b5d57">نیازمند حساب کاربری IRNoti (irnoti.com) · وردپرس ۶.۳ به بالا · PHP 8.0 به بالا</div></div>`};
+ <div style="margin-top:60px;font-size:28px;color:#6b5d57">نیازمند حساب کاربری سرویس IRNoti · وردپرس ۶.۳ به بالا · PHP 8.0 به بالا</div></div>`};
 
 (async()=>{
  const b = await chromium.launch(); 
