@@ -121,6 +121,7 @@ class IRNoti_Admin {
 		echo '<h1>IRNoti<small>' . esc_html__( 'ایران ناتیفیکیشن · پیامک، ربات، ایمیل و VoIP', 'irnoti-service' ) . '</small></h1><span class="irn-spacer"></span>';
 		printf( '<a class="irn-pill %s" href="%s"><i></i>%s</a>', esc_attr( $pill[0] ), esc_url( self::url( 'connection' ) ), esc_html( $pill[1] ) );
 		echo '<span class="irn-pill">v' . esc_html( IRNOTI_VERSION ) . '</span></header>';
+		IRNoti_Promo::banner( $on );
 		if ( isset( $_GET['irnoti_msg'] ) ) {
 			printf( '<div class="notice notice-%s"><p>%s</p></div>', ! empty( $_GET['ok'] ) ? 'success' : 'error', esc_html( sanitize_text_field( wp_unslash( $_GET['irnoti_msg'] ) ) ) );
 		}

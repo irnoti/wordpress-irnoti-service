@@ -124,6 +124,10 @@ msgstr ""
 msgid "آدرس فرستنده"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "آمار کامل بازدیدکنندگان"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "آموزشی"
 msgstr ""
@@ -194,6 +198,14 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "اختیاری: در تب «رتبهٔ سایت» توکن را وارد کنید تا سلامت سایت خوانده شود و تغییرهای سئوی تأییدشده اعمال شود."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "ادعا نشده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "ادعای مالکیت سایت"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -361,6 +373,10 @@ msgid "امتیاز سئو، بهینه‌سازی، تصویر و ترندها"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
+msgid "امتیاز سلامت سایت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
 msgid "امتیاز و مشکلات سئوی نوشته‌ها، محصولات و برگه‌ها، بهینه‌سازی و تولید متن و تصویر با IRNoti، و ترندهای روز."
 msgstr ""
 
@@ -444,6 +460,10 @@ msgstr ""
 msgid "با هر ذخیره\/حذف محصول و هر تغییر موجودی در ووکامرس"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "بازدید ۳۰ روز اخیر"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "بازپرداخت سفارش"
 msgstr ""
@@ -460,8 +480,16 @@ msgstr ""
 msgid "بدون اشتراک؛ پرداخت به‌ازای ارسال از کیف پول"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "بدون کارت بانکی و تمدید خودکار"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "برای ابزارهای هوش مصنوعی ابتدا کلید API را در IRNoti ← اتصال وارد کنید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "برای حساب‌های تازه؛ کد و مهلت تخفیف در پنل نمایش داده می‌شود."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
@@ -516,6 +544,10 @@ msgstr ""
 msgid "بروزرسانی"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "بستن"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "به سرور IRNoti وصل نشد."
 msgstr ""
@@ -548,12 +580,16 @@ msgstr ""
 msgid "تأخیر بارگذاری"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-sms.php
+#: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-admin.php
 msgid "تأیید شده"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "تا"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "تا ۳۰ روز نشان نده"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
@@ -564,12 +600,24 @@ msgstr ""
 msgid "تاریخ سفارش"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "تحلیل حرفه‌ای رتبهٔ سایت"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "تحلیل دوباره"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "تحلیل همهٔ محتوا"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "تحلیل کامل آمار، روند رتبه، پیشنهادهای بهبود و ادعای مالکیت سایت فقط در سایت IRNoti در دسترس است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "تخفیف اولین خرید"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-seo.php
@@ -814,6 +862,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "خطوط و گزارش پیامک"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "خلاصهٔ رتبه و آمار"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-seo.php
@@ -1172,6 +1224,10 @@ msgstr ""
 msgid "فعال (شورت‌کد [irnoti_login])"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "فعال‌سازی رایگان"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "فقط الگوهای تأییدشده. الگوی جدید را در تب «الگوها» بسازید."
 msgstr ""
@@ -1296,6 +1352,10 @@ msgstr ""
 msgid "لینکی به صفحات دیگر سایت ندارد."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "مالکیت سایت"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "مبلغ"
 msgstr ""
@@ -1416,6 +1476,10 @@ msgstr ""
 msgid "مسدود کن"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "مشاهدهٔ گزارش کامل در IRNoti"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-admin.php
 msgid "مشتری"
 msgstr ""
@@ -1462,6 +1526,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "موجودی برای ارسال پیامک از حد هشدار کمتر است؛ برای جلوگیری از توقف پیامک‌ها حساب را شارژ کنید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "مورد نیازمند بهبود"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-seo.php
@@ -1602,6 +1670,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "هدیه: %1$s · انقضا %2$s"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "هدیهٔ ثبت‌نام"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1866,6 +1938,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "پنل IRNoti"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "پنل IRNoti را فعال کنید و پیامک، ربات بله و تلگرام، ایمیل و VoIP را از داخل وردپرس به کار بگیرید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -2152,12 +2228,24 @@ msgstr ""
 msgid "یک افزونهٔ SMTP دیگر هم فعال است؛ ممکن است ارسال ایمیل از IRNoti را دور بزند. یکی را نگه دارید."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "یک ماه خدمات حرفه‌ای، رایگان"
+msgstr ""
+
+#: irnoti-service/irnoti-service.php
+msgid "یک ماه رایگان"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "یکی از این‌ها: کد پروژه اشتباه است، پروژه یا اپراتور خاموش است، پروژه اپراتور فعالی ندارد، یا دامنهٔ این سایت در «دامنه‌های مجاز» پروژه نیست (با و بدون www هر دو را اضافه کنید)."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "۰ یعنی همزمان با صفحه. تأخیر کوتاه سرعت اولیهٔ سایت را بهتر می‌کند."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-promo.php
+msgid "۳۰٪"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php

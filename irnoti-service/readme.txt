@@ -4,7 +4,7 @@ Tags: sms, woocommerce, telegram, seo, voip
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ Only for features you enable. See the External services section for exactly what
 6. VoIP: softphone, call statistics, reports and recordings.
 
 == Changelog ==
+
+= 1.2.4 =
+* New: sign-up offer on the plugin screen (one free month of professional services for new accounts, 30% off the first purchase) and a link in the plugins list. The banner can be closed for 30 days.
 
 = 1.2.3 =
 * Security: SMS login no longer uses wp_signon() or an `authenticate` filter that could mask another plugin's error. A user is signed in only after a valid one-time code, and only if the core `wp_authenticate_user` filter (lockouts, blocked accounts, 2FA gates) allows it; `wp_login` still fires. Verification is now rate-limited per IP and per number. The plugin never creates users.
