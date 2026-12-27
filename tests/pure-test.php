@@ -11,6 +11,8 @@ require __DIR__ . '/../irnoti-service/includes/class-irnoti-widget.php';
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-seo.php';
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-ai.php';
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-rank.php';
+defined( 'DAY_IN_SECONDS' ) || define( 'DAY_IN_SECONDS', 86400 );
+require __DIR__ . '/../irnoti-service/includes/class-irnoti-promo.php';
 $fail = 0;
 function check( $name, $cond ) { global $fail; echo ( $cond ? 'ok   ' : 'FAIL ' ) . $name . "\n"; $fail += $cond ? 0 : 1; }
 
@@ -114,4 +116,7 @@ foreach ( array( 'register_rest_route', 'wp_ajax_nopriv', 'admin_post_nopriv', '
 }
 check( 'rank source verifies certificates, no redirects, safe remote', false !== strpos( $src, "'sslverify'           => true" ) && false !== strpos( $src, "'redirection'         => 0" ) && false !== strpos( $src, 'wp_safe_remote_post' ) );
 check( 'rank source keeps php 8.0 compatibility (no array_is_list)', false === strpos( $src, 'array_is_list' ) );
+check( 'promo never closed', ! IRNoti_Promo::hidden( 0, 1800000000 ) );
+check( 'promo snoozed', IRNoti_Promo::hidden( 1800000000, 1800000000 + 29 * DAY_IN_SECONDS ) );
+check( 'promo returns after 30 days', ! IRNoti_Promo::hidden( 1800000000, 1800000000 + 30 * DAY_IN_SECONDS ) );
 exit( $fail ? 1 : 0 );
