@@ -4,6 +4,18 @@ define( 'ABSPATH', __DIR__ );
 // Minimal stubs for WordPress functions used by the pure helpers.
 function wp_strip_all_tags( $s ) { return trim( strip_tags( preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', $s ) ) ); }
 function wp_json_encode( $v, $f = 0 ) { return json_encode( $v, $f ); }
+// Just enough of WordPress to drive the webhook receiver.
+$GLOBALS['transients'] = array(); $GLOBALS['fired'] = 0; $GLOBALS['throw'] = false;
+function get_transient( $k ) { return $GLOBALS['transients'][ $k ] ?? false; }
+function set_transient( $k, $v, $t = 0 ) { $GLOBALS['transients'][ $k ] = $v; return true; }
+function delete_transient( $k ) { unset( $GLOBALS['transients'][ $k ] ); return true; }
+function sanitize_text_field( $s ) { return trim( (string) $s ); }
+function get_option( $k, $d = false ) { return $d; }
+function update_option( $k, $v, $a = null ) { return true; }
+function do_action( $h, ...$args ) { if ( 'irnoti_webhook' === $h ) { if ( $GLOBALS['throw'] ) { throw new RuntimeException( 'handler failed' ); } $GLOBALS['fired']++; } }
+class IRNoti_Settings { public static function webhook_secret() { return 's3cret'; } }
+class WP_REST_Response { public $data; public $status; public function __construct( $d, $s ) { $this->data = $d; $this->status = $s; } }
+class WP_REST_Request { private $b; public function __construct( $b ) { $this->b = $b; } public function get_body() { return $this->b; } public function get_header( $h ) { $t = time(); return 't=' . $t . ',v1=' . hash_hmac( 'sha256', $t . '.' . $this->b, 's3cret' ); } }
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-sms.php';
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-webhooks.php';
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-sms-rules.php';
@@ -29,6 +41,19 @@ check( 'webhook tampered body', ! IRNoti_Webhooks::verify( $secret, $body . ' ',
 check( 'webhook stale', ! IRNoti_Webhooks::verify( $secret, $body, $sig, 300, $t + 301 ) );
 check( 'webhook empty secret', ! IRNoti_Webhooks::verify( '', $body, $sig, 300, $t ) );
 check( 'webhook garbage header', ! IRNoti_Webhooks::verify( $secret, $body, 'nope', 300, $t ) );
+$deliver = static function ( $id ) { return IRNoti_Webhooks::handle( new WP_REST_Request( json_encode( array( 'id' => $id, 'event' => 'message.sent', 'data' => array() ) ) ) ); };
+$deliver( '41' ); $again = $deliver( '41' );
+check( 'webhook duplicate delivery runs once', 1 === $GLOBALS['fired'] && 200 === $again->status && ! empty( $again->data['duplicate'] ) );
+$deliver( '42' );
+check( 'webhook new delivery runs', 2 === $GLOBALS['fired'] );
+$deliver( 'test' ); $deliver( 'test' );
+check( 'webhook panel test is never deduplicated', 4 === $GLOBALS['fired'] );
+$GLOBALS['transients']['irnoti_wh_43'] = 'busy';
+check( 'webhook concurrent duplicate asks for a retry', 409 === $deliver( '43' )->status && 4 === $GLOBALS['fired'] );
+$GLOBALS['throw'] = true;
+try { $deliver( '44' ); } catch ( RuntimeException $e ) {}
+$GLOBALS['throw'] = false; $deliver( '44' );
+check( 'webhook failed handler is run again on retry', 5 === $GLOBALS['fired'] );
 check( 'render vars', IRNoti_SMS_Rules::render( 'سلام {name}، سفارش {order_id} {missing}', array( 'name' => 'سارا', 'order_id' => '12' ) ) === 'سلام سارا، سفارش 12' );
 check( 'segments empty', IRNoti_SMS_Rules::segments( '' ) === 0 );
 check( 'segments persian 70', IRNoti_SMS_Rules::segments( str_repeat( 'س', 70 ) ) === 1 );

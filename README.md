@@ -122,12 +122,12 @@ The same answers are in **IRNoti → پایداری API** in the plugin. Reviewe
 
 | Question | Today |
 |---|---|
-| Stable API versioning? | One version, `/v1`. No published deprecation policy yet. |
-| Automated API contract tests? | Partly: the platform tests routes and methods against the reference. Schemas are not tested, and this plugin has no contract test against the server. |
-| Are breaking changes managed? | No formal published process yet. |
-| Same retry policy everywhere? | No. The plugin never repeats a failed request; see each SDK's `docs/RELIABILITY.md`. |
+| Stable API versioning? | `/v1`. A breaking change is announced at least 6 months ahead, with `Deprecation` and `Sunset` headers. |
+| Automated API contract tests? | On the platform: routes, request rules and the answers of the main endpoints. This plugin has no contract test against the server. |
+| Are breaking changes managed? | Yes: 6 months' notice; a security or legal fix can come sooner. |
+| Same retry policy everywhere? | The server SDKs share one rule. The plugin never repeats a failed request. |
 | Rate limits per account, key, IP, service? | Per IP and endpoint (default 120/min, SMS 600, pattern 1200), not per key; optional daily quota per account. |
-| Webhook retry and replay? | 6 attempts (1 min, 5 min, 30 min, 2 h, 6 h); no replay. Make handlers idempotent with `$payload['id']`. |
+| Webhook retry and replay? | 6 attempts (1 min, 5 min, 30 min, 2 h, 6 h), and replay from the panel. The plugin skips an event it handled in the last 24 hours. |
 | Published SLA / response time? | No. Live status: <https://irnoti.com/server-status>. |
 
 ## Security

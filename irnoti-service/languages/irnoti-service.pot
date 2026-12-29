@@ -49,7 +49,7 @@ msgid "(بدون عنوان)"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
-msgid "API یک نسخه دارد (‎\/v1). سیاست منسوخ‌سازی، مهلت اطلاع‌رسانی و هدر Deprecation هنوز منتشر نشده است."
+msgid "API در مسیر ‎\/v1 است. حذف یا تغییر رفتار موجود حداقل ۶ ماه قبل اعلام می‌شود و مسیرِ رو به حذف در هر پاسخ هدرهای Deprecation و Sunset دارد."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-seo.php
@@ -70,10 +70,6 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "IRNoti: %s"
-msgstr ""
-
-#: irnoti-service/includes/class-irnoti-admin.php
-msgid "Retry دارد، Replay ندارد"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -293,7 +289,7 @@ msgid "ارسال شد."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
-msgid "ارسال ناموفق ۵ بار دیگر تکرار می‌شود. ارسال دوبارهٔ دستیِ یک رویداد قدیمی ممکن نیست."
+msgid "ارسال ناموفق ۵ بار دیگر تکرار می‌شود و رویداد تحویل‌شده یا ناموفق را می‌توانید از پنل دوباره بفرستید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -493,7 +489,7 @@ msgid "این اتصال چه می‌کند؟"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
-msgid "این افزونه درخواست ناموفق را خودکار تکرار نمی‌کند. SDKهای سمت سرور یک بار تکرار می‌کنند (فقط درخواست‌های امن)، پکیج laravel-sms-panel-api به‌صورت پیش‌فرض تکرار ندارد، SDKهای موبایل گزارش تحویل و کلیک را در صف نگه می‌دارند و وب‌هوک‌ها زمان‌بندی جدا دارند."
+msgid "این افزونه درخواست ناموفق را خودکار تکرار نمی‌کند. SDKهای سمت سرور و laravel-sms-panel-api قانون یکسانی دارند: یک تلاش دوباره، فقط وقتی تکرار امن است. SDKهای موبایل گزارش تحویل و کلیک را در صف نگه می‌دارند و وب‌هوک‌ها زمان‌بندی جدا دارند."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
@@ -613,6 +609,14 @@ msgid "بعد از ۲۰ ارسال ناموفقِ پشت‌سرهم، وب‌ه�
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
+msgid "بله"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "بله، با مهلت ۶ ماه"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
 msgid "به سرور IRNoti وصل نشد."
 msgstr ""
 
@@ -716,16 +720,16 @@ msgstr ""
 msgid "تصویر شاخص ندارد؛ برای اشتراک‌گذاری و نتایج تصویری لازم است (می‌توانید با هوش مصنوعی بسازید)."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
-msgid "تطابق مسیرها و متدها با مستندات تست دارد. ساختار درخواست و پاسخ تست قرارداد ندارد. این افزونه هم تست قرارداد با سرور ندارد."
-msgstr ""
-
 #: irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "تعداد اقلام"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-otp-login.php
 msgid "تعداد درخواست‌ها زیاد است؛ کمی بعد تلاش کنید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "تغییر ناسازگار حداقل ۶ ماه قبل اعلام می‌شود؛ رفع مشکل امنیتی یا الزام قانونی ممکن است زودتر باشد. پیش از به‌روزرسانی افزونه، فهرست تغییرات را بخوانید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-bot-orders.php
@@ -1300,10 +1304,6 @@ msgstr ""
 msgid "فایل دریافتی تصویر معتبر نیست."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
-msgid "فرآیند رسمی ندارد"
-msgstr ""
-
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "فروش‌محور"
 msgstr ""
@@ -1577,6 +1577,10 @@ msgid "مسدود کن"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
+msgid "مسیرها، قواعد ورودی و ساختار پاسخ سرویس‌های اصلی پیامک و کیف پول در پلتفرم تست می‌شوند. این افزونه تست قرارداد با سرور واقعی ندارد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
 msgid "مشاهدهٔ گزارش کامل در IRNoti"
 msgstr ""
 
@@ -1601,7 +1605,7 @@ msgid "مشکل‌هایی پیدا شد که باید رفع شوند"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
-msgid "ممکن است یک رویداد دو بار برسد. اگر روی رویدادها کد نوشته‌اید، شناسهٔ $payload['id'] (آرگومان دوم اکشن irnoti_webhook_{event}) را ذخیره و تکراری‌ها را نادیده بگیرید."
+msgid "ممکن است یک رویداد دو بار برسد. افزونه رویدادی را که با موفقیت پردازش کرده تا ۲۴ ساعت دوباره اجرا نمی‌کند. برای بازهٔ طولانی‌تر، در کد خود شناسهٔ $payload['id'] (آرگومان دوم اکشن irnoti_webhook_{event}) را ذخیره کنید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -1782,6 +1786,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-promo.php
 msgid "هدیهٔ ثبت‌نام"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "هر دو را دارد"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -2085,10 +2093,6 @@ msgid "پنل IRNoti را فعال کنید و پیامک، ربات بله و �
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
-msgid "پنل ۵۰ تحویل آخر را نشان می‌دهد و رویداد آزمایشی می‌فرستد؛ برای رویداد ازدست‌رفته، وضعیت را از API بخوانید."
-msgstr ""
-
-#: irnoti-service/includes/class-irnoti-admin.php
 msgid "پیامک"
 msgstr ""
 
@@ -2110,10 +2114,6 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "پیدا نشد برای %s (404)"
-msgstr ""
-
-#: irnoti-service/includes/class-irnoti-admin.php
-msgid "پیش از به‌روزرسانی افزونه، فهرست تغییرات را بخوانید و روی سایت آزمایشی امتحان کنید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
@@ -2350,6 +2350,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "کیف پول:"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "گزارش ارسالِ هر وب‌هوک در پنل ۵۰ تحویل آخر را نشان می‌دهد و دکمهٔ «ارسال دوباره» دارد. برای رویدادهای قدیمی‌تر، وضعیت را از API بخوانید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php

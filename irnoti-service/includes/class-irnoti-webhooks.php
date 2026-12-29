@@ -9,6 +9,11 @@ defined( 'ABSPATH' ) || exit;
 class IRNoti_Webhooks {
 	const LOG = 'irnoti_events';
 
+	/** How long a handled delivery id is remembered; IRNoti's retries end after about 8.5 hours. */
+	const SEEN_TTL = 86400;
+	/** A claim left behind by a crashed handler expires after this, so a later retry is processed. */
+	const BUSY_TTL = 120;
+
 	public static function init(): void {
 		add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
 	}
@@ -44,12 +49,36 @@ class IRNoti_Webhooks {
 			return new WP_REST_Response( array( 'error' => 'bad_payload' ), 400 );
 		}
 		$data = (array) ( $payload['data'] ?? array() );
-		self::log( $event, $data );
-		/**
-		 * Fires for every verified IRNoti event, e.g. `irnoti_webhook_message.delivered`, `irnoti_webhook_call.inbound`.
-		 */
-		do_action( 'irnoti_webhook_' . $event, $data, $payload );
-		do_action( 'irnoti_webhook', $event, $data, $payload );
+		// The delivery id is inside the signed body and stays the same on every retry and replay.
+		$id  = (string) ( $payload['id'] ?? '' );
+		$key = ctype_digit( $id ) ? 'irnoti_wh_' . $id : '';
+		if ( '' !== $key ) {
+			$seen = get_transient( $key );
+			if ( 'done' === $seen ) {
+				return new WP_REST_Response( array( 'ok' => true, 'duplicate' => true ), 200 );
+			}
+			if ( 'busy' === $seen ) {
+				// Not a success: if the first attempt dies, IRNoti must try again.
+				return new WP_REST_Response( array( 'error' => 'in_progress' ), 409 );
+			}
+			set_transient( $key, 'busy', self::BUSY_TTL );
+		}
+		try {
+			self::log( $event, $data );
+			/**
+			 * Fires once per verified IRNoti delivery, e.g. `irnoti_webhook_message.delivered`, `irnoti_webhook_call.inbound`.
+			 */
+			do_action( 'irnoti_webhook_' . $event, $data, $payload );
+			do_action( 'irnoti_webhook', $event, $data, $payload );
+		} catch ( \Throwable $e ) {
+			if ( '' !== $key ) {
+				delete_transient( $key );
+			}
+			throw $e;
+		}
+		if ( '' !== $key ) {
+			set_transient( $key, 'done', self::SEEN_TTL );
+		}
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
 	}
 

@@ -63,12 +63,12 @@ Only for features you enable. See the External services section for exactly what
 = What can I rely on in the IRNoti API? =
 The **IRNoti → API reliability** tab explains it in full. In short:
 
-* Versioning: one API version (`/v1`); no published deprecation policy yet.
-* Contract tests: routes and methods are tested against the reference; request and response schemas are not, and the plugin has no contract test against the server.
-* Breaking changes: no formal published process yet.
+* Versioning: `/v1`; a breaking change is announced at least 6 months ahead, with `Deprecation` and `Sunset` headers.
+* Contract tests: the platform tests routes, request rules and the answers of its main endpoints; the plugin has no contract test against the server.
+* Breaking changes: 6 months' notice; a security or legal fix can come sooner.
 * Retries: the plugin does not repeat a failed request; the IRNoti SDKs follow their own rules.
 * Rate limits: per IP and per endpoint (default 120 requests/min, SMS send 600, pattern 1200), not per API key. An account may also have a daily quota.
-* Webhooks: retried after 1 min, 5 min, 30 min, 2 h and 6 h; no manual replay.
+* Webhooks: retried after 1 min, 5 min, 30 min, 2 h and 6 h; a finished delivery can be sent again from the panel. The plugin handles an event once within 24 hours.
 * SLA: none published. Live status: https://irnoti.com/server-status
 
 == Screenshots ==
@@ -83,6 +83,7 @@ The **IRNoti → API reliability** tab explains it in full. In short:
 == Changelog ==
 
 = 1.2.5 =
+* Fix: a webhook event that arrives again within 24 hours is no longer processed twice.
 * New: "API reliability" tab that states what you can rely on (versioning, contract tests, breaking changes, retries, rate limits, webhooks, SLA), gaps included.
 
 = 1.2.4 =
