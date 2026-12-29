@@ -48,11 +48,12 @@ class IRNoti_Admin {
 			'rank'       => __( 'رتبهٔ سایت', 'irnoti-service' ),
 			'voip'       => __( 'VoIP و سافت‌فون', 'irnoti-service' ),
 			'health'     => __( 'سلامت سیستم', 'irnoti-service' ),
+			'reliability' => __( 'پایداری API', 'irnoti-service' ),
 		);
 	}
 
 	private static function icons(): array {
-		return array( 'overview' => 'dashboard', 'connection' => 'admin-network', 'sms' => 'smartphone', 'bot' => 'cart', 'email' => 'email-alt', 'widget' => 'format-chat', 'content' => 'chart-area', 'rank' => 'performance', 'voip' => 'phone', 'health' => 'heart' );
+		return array( 'overview' => 'dashboard', 'connection' => 'admin-network', 'sms' => 'smartphone', 'bot' => 'cart', 'email' => 'email-alt', 'widget' => 'format-chat', 'content' => 'chart-area', 'rank' => 'performance', 'voip' => 'phone', 'health' => 'heart', 'reliability' => 'shield' );
 	}
 
 	private static function url( string $tab, array $extra = array() ): string {
@@ -96,6 +97,7 @@ class IRNoti_Admin {
 			'email'      => array( __( 'ایمیل', 'irnoti-service' ), __( 'ارسال ایمیل‌های وردپرس از زیرساخت IRNoti.', 'irnoti-service' ) ),
 			'health'     => array( __( 'سلامت سیستم', 'irnoti-service' ), __( 'بررسی خودکار اتصال، دسترسی‌های کلید، ویجت، کارهای زمان‌بندی‌شده و افزونه‌های تداخلی.', 'irnoti-service' ) ),
 			'content'    => array( __( 'محتوا و سئو با هوش مصنوعی', 'irnoti-service' ), __( 'امتیاز و مشکلات سئوی نوشته‌ها، محصولات و برگه‌ها، بهینه‌سازی و تولید متن و تصویر با IRNoti، و ترندهای روز.', 'irnoti-service' ) ),
+			'reliability' => array( __( 'پایداری و تضمین‌های API', 'irnoti-service' ), __( 'روی چه چیزی می‌توانید حساب کنید و چه چیزی هنوز وجود ندارد.', 'irnoti-service' ) ),
 			'rank'       => array( __( 'رتبهٔ سایت', 'irnoti-service' ), __( 'اتصال به گزارش و رتبهٔ سایت در IRNoti: سلامت وردپرس خودکار خوانده می‌شود و تغییرهای سئوی تأییدشده اعمال می‌شود.', 'irnoti-service' ) ),
 			'voip'       => array( __( 'VoIP و سافت‌فون', 'irnoti-service' ), __( 'تماس، گزارش‌ها، ضبط‌ها و حساب‌های SIP از داخل وردپرس.', 'irnoti-service' ) ),
 		);
@@ -133,7 +135,7 @@ class IRNoti_Admin {
 		echo '</nav>';
 		if ( in_array( $st['state'], array( 'invalid', 'error' ), true ) ) {
 			printf( '<div class="notice notice-error"><p><strong>%s</strong> %s <a href="%s">%s</a></p></div>', esc_html( 'invalid' === $st['state'] ? __( 'اتصال به IRNoti برقرار نیست: کلید API نامعتبر است.', 'irnoti-service' ) : __( 'اتصال به IRNoti برقرار نیست.', 'irnoti-service' ) ), esc_html( (string) $st['msg'] ), esc_url( self::url( 'connection' ) ), esc_html__( 'بررسی تنظیمات اتصال', 'irnoti-service' ) );
-		} elseif ( ! in_array( $tab, array( 'connection', 'overview', 'widget', 'health', 'content', 'rank' ), true ) && ! $on ) {
+		} elseif ( ! in_array( $tab, array( 'connection', 'overview', 'widget', 'health', 'content', 'rank', 'reliability' ), true ) && ! $on ) {
 			echo '<div class="notice notice-warning"><p>' . esc_html__( 'ابتدا در تب «اتصال» کلید API را وارد کنید.', 'irnoti-service' ) . '</p></div>';
 		}
 		echo '<section class="irn-card irn-tab-' . esc_attr( $tab ) . '"><div class="irn-card-head"><span class="irn-card-ico dashicons dashicons-' . esc_attr( $icons[ $tab ] ) . '"></span><div><h2>' . esc_html( $meta[0] ) . '</h2><p>' . esc_html( $meta[1] ) . '</p></div></div>';
@@ -425,6 +427,54 @@ class IRNoti_Admin {
 		current_user_can( 'manage_options' ) || wp_die( 'forbidden', 403 );
 		$st = IRNoti_Rank::sync();
 		self::back( 'rank', ! empty( $st['ok'] ), ! empty( $st['ok'] ) ? __( 'همگام‌سازی انجام شد.', 'irnoti-service' ) : __( 'همگام‌سازی ناموفق بود؛ وضعیت را بالای صفحه ببینید.', 'irnoti-service' ) );
+	}
+
+	/** Plain answers about the API's guarantees, gaps included. Keep in step with README.md and the SDKs' docs/RELIABILITY.md. */
+	public static function tab_reliability(): void {
+		$answers = array(
+			array( __( 'آیا API نسخه‌بندی پایدار دارد؟', 'irnoti-service' ), 'warn', __( 'تا حدی', 'irnoti-service' ), __( 'API یک نسخه دارد (‎/v1). سیاست منسوخ‌سازی، مهلت اطلاع‌رسانی و هدر Deprecation هنوز منتشر نشده است.', 'irnoti-service' ) ),
+			array( __( 'آیا قراردادهای API تست خودکار دارند؟', 'irnoti-service' ), 'warn', __( 'تا حدی', 'irnoti-service' ), __( 'تطابق مسیرها و متدها با مستندات تست دارد. ساختار درخواست و پاسخ تست قرارداد ندارد. این افزونه هم تست قرارداد با سرور ندارد.', 'irnoti-service' ) ),
+			array( __( 'آیا تغییرات ناسازگار (Breaking Change) مدیریت می‌شوند؟', 'irnoti-service' ), 'bad', __( 'فرآیند رسمی ندارد', 'irnoti-service' ), __( 'پیش از به‌روزرسانی افزونه، فهرست تغییرات را بخوانید و روی سایت آزمایشی امتحان کنید.', 'irnoti-service' ) ),
+			array( __( 'آیا سیاست تلاش مجدد همه‌جا یکسان است؟', 'irnoti-service' ), 'bad', __( 'خیر', 'irnoti-service' ), __( 'این افزونه درخواست ناموفق را خودکار تکرار نمی‌کند. SDKهای سمت سرور یک بار تکرار می‌کنند (فقط درخواست‌های امن)، پکیج laravel-sms-panel-api به‌صورت پیش‌فرض تکرار ندارد، SDKهای موبایل گزارش تحویل و کلیک را در صف نگه می‌دارند و وب‌هوک‌ها زمان‌بندی جدا دارند.', 'irnoti-service' ) ),
+			array( __( 'آیا محدودیت نرخ بر اساس حساب، کلید، IP و سرویس تفکیک شده؟', 'irnoti-service' ), 'warn', __( 'IP و مسیر', 'irnoti-service' ), __( 'محدودیت دقیقه‌ای بر اساس IP و هر مسیر جداگانه است، نه هر کلید یا حساب. سقف روزانهٔ حساب فقط اگر برای شما تعریف شده باشد اعمال می‌شود.', 'irnoti-service' ) ),
+			array( __( 'آیا وب‌هوک‌ها Retry و Replay دارند؟', 'irnoti-service' ), 'warn', __( 'Retry دارد، Replay ندارد', 'irnoti-service' ), __( 'ارسال ناموفق ۵ بار دیگر تکرار می‌شود. ارسال دوبارهٔ دستیِ یک رویداد قدیمی ممکن نیست.', 'irnoti-service' ) ),
+			array( __( 'آیا SLA و زمان پاسخ منتشر شده است؟', 'irnoti-service' ), 'bad', __( 'خیر', 'irnoti-service' ), __( 'هیچ تعهدی برای در دسترس بودن یا زمان پاسخ منتشر نشده است. وضعیت لحظه‌ای سرویس‌ها فقط جنبهٔ اطلاع‌رسانی دارد.', 'irnoti-service' ) ),
+		);
+		echo '<table class="widefat striped"><tbody>';
+		foreach ( $answers as $r ) {
+			printf( '<tr><td><strong>%s</strong><br>%s</td><td style="white-space:nowrap"><span class="irn-badge %s">%s</span></td></tr>', esc_html( $r[0] ), esc_html( $r[3] ), esc_attr( $r[1] ), esc_html( $r[2] ) );
+		}
+		echo '</tbody></table>';
+
+		$sections = array(
+			__( 'اگر یک درخواست ناموفق شود', 'irnoti-service' ) => array(
+				__( 'پیامک: تکرار نمی‌شود و خطا در «پیامک ← ارسال و گزارش» ثبت می‌شود.', 'irnoti-service' ),
+				__( 'ایمیل: با ارسال پیش‌فرض وردپرس فرستاده می‌شود. اگر خطا فقط تمام شدن مهلت پاسخ باشد، ممکن است گیرنده دو ایمیل بگیرد.', 'irnoti-service' ),
+				__( 'همگام‌سازی محصول: با ذخیرهٔ بعدی محصول یا دکمهٔ «همگام‌سازی همه» دوباره انجام می‌شود.', 'irnoti-service' ),
+				__( 'دریافت سفارش‌های ربات: هر ۵ دقیقه دوباره اجرا می‌شود.', 'irnoti-service' ),
+			),
+			__( 'محدودیت نرخ', 'irnoti-service' ) => array(
+				__( 'پیش‌فرض ۱۲۰ درخواست در دقیقه برای هر مسیر و هر IP. ارسال پیامک ۶۰۰ و ارسال الگو ۱۲۰۰ در دقیقه. بعضی مسیرها سقف دیگری دارند.', 'irnoti-service' ),
+				__( 'همهٔ درخواست‌های افزونه از IP سرور سایت شما می‌روند؛ روی هاست اشتراکی ممکن است سقف با سایت‌های دیگرِ همان IP مشترک باشد.', 'irnoti-service' ),
+				__( 'پاسخ ۴۲۹ یعنی سقف پر شده است؛ افزونه آن را خودکار تکرار نمی‌کند.', 'irnoti-service' ),
+			),
+			__( 'وب‌هوک', 'irnoti-service' ) => array(
+				__( 'موفقیت یعنی پاسخ ۲xx در کمتر از ۸ ثانیه؛ ریدایرکت دنبال نمی‌شود.', 'irnoti-service' ),
+				__( 'تکرارها بعد از ۱ دقیقه، ۵ دقیقه، ۳۰ دقیقه، ۲ ساعت و ۶ ساعت انجام می‌شوند (جمعاً ۶ تلاش، حدود ۸ ساعت و نیم).', 'irnoti-service' ),
+				__( 'بعد از ۲۰ ارسال ناموفقِ پشت‌سرهم، وب‌هوک غیرفعال می‌شود و باید در پنل دوباره روشنش کنید.', 'irnoti-service' ),
+				__( 'ممکن است یک رویداد دو بار برسد. اگر روی رویدادها کد نوشته‌اید، شناسهٔ $payload[\'id\'] (آرگومان دوم اکشن irnoti_webhook_{event}) را ذخیره و تکراری‌ها را نادیده بگیرید.', 'irnoti-service' ),
+				__( 'پنل ۵۰ تحویل آخر را نشان می‌دهد و رویداد آزمایشی می‌فرستد؛ برای رویداد ازدست‌رفته، وضعیت را از API بخوانید.', 'irnoti-service' ),
+			),
+		);
+		foreach ( $sections as $title => $items ) {
+			echo '<h3>' . esc_html( $title ) . '</h3><ul style="list-style:disc;padding-right:20px">';
+			foreach ( $items as $item ) {
+				echo '<li>' . esc_html( $item ) . '</li>';
+			}
+			echo '</ul>';
+		}
+		echo '<p><a class="button" href="' . esc_url( 'https://irnoti.com/server-status' ) . '" target="_blank" rel="noopener">' . esc_html__( 'وضعیت لحظه‌ای سرویس‌ها', 'irnoti-service' ) . '</a></p>';
+		echo '<p><small>' . esc_html__( 'آخرین بازبینی این صفحه: ۸ دی ۱۴۰۵.', 'irnoti-service' ) . '</small></p>';
 	}
 
 	public static function tab_connection(): void {

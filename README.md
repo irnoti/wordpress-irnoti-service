@@ -116,6 +116,20 @@ Every verified event fires `do_action( 'irnoti_webhook_' . $event, $data, $paylo
 
 The softphone requires the VoIP server to expose a WebSocket (WSS) endpoint for PJSIP.
 
+## API reliability and guarantees
+
+The same answers are in **IRNoti → پایداری API** in the plugin. Reviewed 2026-12-29; gaps are stated as gaps.
+
+| Question | Today |
+|---|---|
+| Stable API versioning? | One version, `/v1`. No published deprecation policy yet. |
+| Automated API contract tests? | Partly: the platform tests routes and methods against the reference. Schemas are not tested, and this plugin has no contract test against the server. |
+| Are breaking changes managed? | No formal published process yet. |
+| Same retry policy everywhere? | No. The plugin never repeats a failed request; see each SDK's `docs/RELIABILITY.md`. |
+| Rate limits per account, key, IP, service? | Per IP and endpoint (default 120/min, SMS 600, pattern 1200), not per key; optional daily quota per account. |
+| Webhook retry and replay? | 6 attempts (1 min, 5 min, 30 min, 2 h, 6 h); no replay. Make handlers idempotent with `$payload['id']`. |
+| Published SLA / response time? | No. Live status: <https://irnoti.com/server-status>. |
+
 ## Security
 
 - The API key is encrypted with AES-256-GCM (key derived from the WordPress salts) and is never sent to the browser. All API calls originate from the WordPress server.
