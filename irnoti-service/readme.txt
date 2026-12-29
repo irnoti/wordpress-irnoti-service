@@ -41,6 +41,8 @@ This plugin requires an IRNoti account and API key. It sends data to the IRNoti 
 
 Service provided by IRNoti (https://irnoti.com): [Terms of service](https://irnoti.com/terms) · [Privacy policy](https://irnoti.com/privacy).
 
+How IRNoti stores and protects the data (page in Persian): [Trust center](https://irnoti.com/trust-center): [Data retention](https://irnoti.com/trust-center#data-retention) · [Data processing](https://irnoti.com/trust-center#data-processing) · [Encryption](https://irnoti.com/trust-center#encryption) · [Data location](https://irnoti.com/trust-center#data-location) · [Data deletion](https://irnoti.com/trust-center#deletion) · [Staff access to data](https://irnoti.com/trust-center#staff-access) · [Backup policy](https://irnoti.com/trust-center#backup) · [Incident response](https://irnoti.com/trust-center#incident-response).
+
 The health check in **IRNoti → System health** calls `https://api.irnoti.com/v1` (and fetches the widget script URL above) to test connectivity; it sends only your API key and this site's domain. SMS login one-time codes are sent through the same SMS service and are never written to the plugin's SMS log.
 
 == Installation ==
