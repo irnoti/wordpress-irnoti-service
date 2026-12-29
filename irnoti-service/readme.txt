@@ -4,7 +4,7 @@ Tags: sms, woocommerce, telegram, seo, voip
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,17 @@ Yes. SMS login, email, widget, SEO tools and VoIP work without WooCommerce. Orde
 = Does the plugin send data without my action? =
 Only for features you enable. See the External services section for exactly what is sent and when.
 
+= What can I rely on in the IRNoti API? =
+The **IRNoti → API reliability** tab explains it in full. In short:
+
+* Versioning: `/v1`; a breaking change is announced at least 6 months ahead, with `Deprecation` and `Sunset` headers.
+* Contract tests: the platform tests routes, request rules and the answers of its main endpoints; the plugin has no contract test against the server.
+* Breaking changes: 6 months' notice; a security or legal fix can come sooner.
+* Retries: the plugin does not repeat a failed request; the IRNoti SDKs follow their own rules.
+* Rate limits: per IP and per endpoint (default 120 requests/min, SMS send 600, pattern 1200), not per API key. An account may also have a daily quota.
+* Webhooks: retried after 1 min, 5 min, 30 min, 2 h and 6 h; a finished delivery can be sent again from the panel. The plugin handles an event once within 24 hours.
+* SLA: none published. Live status: https://irnoti.com/server-status
+
 == Screenshots ==
 
 1. Overview: service status, setup progress and quick links.
@@ -70,6 +81,10 @@ Only for features you enable. See the External services section for exactly what
 6. VoIP: softphone, call statistics, reports and recordings.
 
 == Changelog ==
+
+= 1.2.5 =
+* Fix: a webhook event that arrives again within 24 hours is no longer processed twice.
+* New: "API reliability" tab that states what you can rely on (versioning, contract tests, breaking changes, retries, rate limits, webhooks, SLA), gaps included.
 
 = 1.2.4 =
 * New: sign-up offer on the plugin screen (one free month of professional services for new accounts, 30% off the first purchase) and a link in the plugins list. The banner can be closed for 30 days.
