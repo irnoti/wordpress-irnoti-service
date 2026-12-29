@@ -126,6 +126,10 @@ The softphone requires the VoIP server to expose a WebSocket (WSS) endpoint for 
 - SMS login: one-time codes are stored only as HMACs, expire after 5 minutes, allow 5 attempts, are rate-limited per mobile number and per IP, and never reveal whether a number is registered.
 - Webhooks are authenticated by HMAC-SHA256 with a 5-minute timestamp tolerance.
 
+## Data protection
+
+IRNoti's [Trust center](https://irnoti.com/trust-center) (Persian): [Data retention](https://irnoti.com/trust-center#data-retention) · [Data processing](https://irnoti.com/trust-center#data-processing) · [Encryption](https://irnoti.com/trust-center#encryption) · [Data location](https://irnoti.com/trust-center#data-location) · [Data deletion](https://irnoti.com/trust-center#deletion) · [Staff access to data](https://irnoti.com/trust-center#staff-access) · [Backup policy](https://irnoti.com/trust-center#backup) · [Incident response](https://irnoti.com/trust-center#incident-response). Also: [Privacy policy](https://irnoti.com/privacy) · [Terms](https://irnoti.com/terms).
+
 ## Development
 
 ```bash
