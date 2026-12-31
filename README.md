@@ -17,7 +17,8 @@ The official plugin that connects WordPress / WooCommerce to [IRNoti](https://ir
 | Site widget | Enter the project code (`pj_…`) from the IRNoti agent studio (or paste the full embed code); the plugin injects `<script src="https://api.irnoti.com/v1/embed/widget.js" data-agent="pj_…" async>` in the footer (https + `data-*` only). Look, position, hours and mobile hiding are set in the studio; the plugin adds scope (all / home / shop), excluded page IDs, load delay, hide for admins, `[irnoti_widget]` shortcode, live preview | – |
 | Content & SEO (AI) | **IRNoti → Content & SEO**: lists posts, pages and products with a local SEO score and the list of problems (title/description length, focus keyword placement and density, word count, headings, images and alt, links, slug, readability), sortable by worst score. An **editor box** on each post/page/product shows the live score and AI tools: title, meta description and keyword suggestions, SEO rewrite, expand, FAQ, excerpt and a generated featured image (saved into the media library). Works with Yoast SEO / Rank Math fields, or prints the meta description itself. An **ideas box** (also in the editor) suggests new topics from the site's own categories and posts and creates an SEO draft in one click | `GET /ai/models`, `POST /ai/chat/completions`, `POST /ai/images/generations` |
 | Rank link | **IRNoti → Site rank**: connects the site to its IRNoti Rank report (professional plan). Every hour (WP-Cron) and on demand the site sends a read-only health summary (WordPress/PHP/theme/plugin versions, pending updates, indexability, HTTPS, permalinks, debug display, SEO plugin, post counts; never content, users or orders) and takes the changes the owner **approved in the studio**. Only two actions exist: a post's SEO title/description (Yoast / Rank Math fields, or our own) and JSON-LD. Pull-only: the plugin opens no endpoint; the token (`irnwp_…`) is separate from the API key, works for this one site only and is stored encrypted. Applied changes are listed in the tab | `POST /rank/wp/hello`, `POST /rank/wp/result` |
-| SMS login | `[irnoti_login]` shortcode for passwordless login with a one-time code | `sms/send` or `sms/pattern` |
+| Login & registration | Mobile + code or password, register, password reset, popup, WooCommerce / wp-login forms, verified number change (`[irnoti_login]`, `[irnoti_login_button]`, `[irnoti_mobile_verify]`) | `sms/send` or `sms/pattern` |
+| Store SMS extras | Bulk send, back-in-stock / sale alerts, tracking code and manual SMS on orders, product manager recipient, checkout consent, CF7 / Elementor / Gravity / WPForms events | `sms/send`, `sms/pattern` |
 
 ## Design
 
@@ -63,8 +64,21 @@ Note: the VoIP endpoints use `sms.read` / `sms.send`.
 
 Rules from v0.1 (per-status templates and the admin new-order number) are migrated automatically.
 
-SMS login: tick the option, place `[irnoti_login]` on a page, and have each user save their mobile number on their profile page. Administrators cannot log in this way unless a filter allows it:
-`add_filter( 'irnoti_otp_allow_admins', '__return_true' );`
+- **Bulk send** – users (optionally one role), buyers (optionally of one product) or a pasted list; the first press only counts, sending goes through WP-Cron in batches of 100.
+
+### Login and registration (replaces a mobile-login plugin)
+**IRNoti → ورود و ثبت‌نام**. Turn on login, then registration, password login, popup and the WooCommerce / wp-login forms as needed. Any link to `#irnoti-login` opens the popup.
+
+- A number is matched to an account by the plugin's verified number, then the Digits number, then (opt-in, unverified) the WooCommerce billing phone. The last two never open a staff account.
+- Administrators cannot log in this way unless a filter allows it: `add_filter( 'irnoti_otp_allow_admins', '__return_true' );`
+- Code pages must not be served from a full-page cache older than 12 hours (WordPress nonces expire).
+- "Sign in before checkout" covers classic and block checkout.
+
+### Store extras
+- Order screen: tracking code and carrier (rule event "ثبت کد رهگیری", variables `{tracking_code}` `{tracking_carrier}`), and a manual SMS box.
+- Product screen: "manager mobile"; rules with that recipient get only that manager's items.
+- Product page: "tell me" alerts, confirmed by a code unless it is the signed-in user's own number.
+- Dates in variables are Jalali when the site language is Persian.
 
 ### Bot (products and orders)
 1. In the IRNoti panel create a **shop bot** and connect it to Bale/Telegram.
@@ -137,7 +151,7 @@ The same answers are in **IRNoti → پایداری API** in the plugin. Reviewe
 - Every admin action requires the `manage_options` capability and a nonce.
 - The VoIP proxy only forwards operations listed in `IRNoti_VoIP::OPS` and sanitizes every parameter.
 - SMS sends use an `Idempotency-Key` (order + status) so a re-fired hook never double-bills.
-- SMS login: one-time codes are stored only as HMACs, expire after 5 minutes, allow 5 attempts, are rate-limited per mobile number and per IP, and never reveal whether a number is registered.
+- One-time codes are stored only as HMACs, expire after 5 minutes, allow 5 attempts and are limited per number, per IP and per day site-wide. With registration off, answers never reveal whether a number is registered. Profile numbers are typed by user managers only; everyone else verifies by code.
 - Webhooks are authenticated by HMAC-SHA256 with a 5-minute timestamp tolerance.
 
 ## Development

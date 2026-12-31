@@ -19,3 +19,9 @@ wp_clear_scheduled_hook( 'irnoti_rank_sync' );
 foreach ( array( '_irnoti_seo_title', '_irnoti_jsonld' ) as $irnoti_key ) {
 	delete_post_meta_by_key( $irnoti_key );
 }
+foreach ( (array) get_option( 'irnoti_bulk_jobs', array() ) as $irnoti_job ) {
+	delete_option( 'irnoti_bulk_' . $irnoti_job['id'] );
+}
+delete_option( 'irnoti_bulk_jobs' );
+wp_clear_scheduled_hook( 'irnoti_bulk_run' );
+delete_post_meta_by_key( '_irnoti_notify' );

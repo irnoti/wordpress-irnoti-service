@@ -34,6 +34,8 @@ class IRNoti_SMS_Rules {
 			'wc_no_stock'      => array( __( 'ناموجود شدن محصول', 'irnoti-service' ), 'product' ),
 			'wc_new_customer'  => array( __( 'ثبت‌نام مشتری جدید', 'irnoti-service' ), 'user' ),
 			'wp_register'      => array( __( 'ثبت‌نام کاربر در وردپرس', 'irnoti-service' ), 'user' ),
+			'wc_tracking'      => array( __( 'ثبت کد رهگیری سفارش', 'irnoti-service' ), 'order' ),
+			'form_submit'      => array( __( 'ارسال فرم (CF7، المنتور، گرویتی، WPForms)', 'irnoti-service' ), 'form' ),
 		);
 		if ( function_exists( 'wc_get_order_statuses' ) ) {
 			foreach ( wc_get_order_statuses() as $slug => $name ) {
@@ -65,6 +67,8 @@ class IRNoti_SMS_Rules {
 					'address'        => __( 'آدرس', 'irnoti-service' ),
 					'note'           => __( 'یادداشت', 'irnoti-service' ),
 					'order_url'      => __( 'لینک سفارش', 'irnoti-service' ),
+					'tracking_code'  => __( 'کد رهگیری', 'irnoti-service' ),
+					'tracking_carrier' => __( 'شرکت ارسال', 'irnoti-service' ),
 				);
 			case 'product':
 				return $site + array(
@@ -73,6 +77,14 @@ class IRNoti_SMS_Rules {
 					'stock'        => __( 'موجودی', 'irnoti-service' ),
 					'product_url'  => __( 'لینک محصول', 'irnoti-service' ),
 					'edit_url'     => __( 'لینک ویرایش', 'irnoti-service' ),
+				);
+			case 'form':
+				return $site + array(
+					'form_name' => __( 'نام فرم', 'irnoti-service' ),
+					'name'      => __( 'نام فرستنده', 'irnoti-service' ),
+					'phone'     => __( 'موبایل', 'irnoti-service' ),
+					'email'     => __( 'ایمیل', 'irnoti-service' ),
+					'fields'    => __( 'همهٔ فیلدها', 'irnoti-service' ),
 				);
 			default:
 				return $site + array(
@@ -87,10 +99,13 @@ class IRNoti_SMS_Rules {
 	public static function sample( string $type ): array {
 		$s = array( 'site' => get_bloginfo( 'name' ) );
 		if ( 'order' === $type ) {
-			return $s + array( 'order_id' => '1042', 'first_name' => 'سارا', 'last_name' => 'احمدی', 'full_name' => 'سارا احمدی', 'phone' => '09121234567', 'total' => '۲٬۵۰۰٬۰۰۰ تومان', 'shipping_total' => '۵۰٬۰۰۰ تومان', 'payment_method' => 'درگاه پرداخت', 'status' => 'در حال انجام', 'date' => '1405/08/06', 'items' => 'کفش ورزشی × ۱', 'items_count' => '1', 'city' => 'تهران', 'address' => 'خیابان ولیعصر', 'note' => '', 'order_url' => home_url( '/my-account/orders/' ) );
+			return $s + array( 'order_id' => '1042', 'first_name' => 'سارا', 'last_name' => 'احمدی', 'full_name' => 'سارا احمدی', 'phone' => '09121234567', 'total' => '۲٬۵۰۰٬۰۰۰ تومان', 'shipping_total' => '۵۰٬۰۰۰ تومان', 'payment_method' => 'درگاه پرداخت', 'status' => 'در حال انجام', 'date' => '1405/08/06', 'items' => 'کفش ورزشی × ۱', 'items_count' => '1', 'city' => 'تهران', 'address' => 'خیابان ولیعصر', 'note' => '', 'order_url' => home_url( '/my-account/orders/' ), 'tracking_code' => '21000123456789', 'tracking_carrier' => 'پست' );
 		}
 		if ( 'product' === $type ) {
 			return $s + array( 'product_name' => 'کفش ورزشی', 'sku' => 'SH-100', 'stock' => '2', 'product_url' => home_url( '/product/x' ), 'edit_url' => admin_url( 'post.php' ) );
+		}
+		if ( 'form' === $type ) {
+			return $s + array( 'form_name' => 'تماس با ما', 'name' => 'سارا', 'phone' => '09121234567', 'email' => 'sara@example.com', 'fields' => 'نام: سارا | پیام: سلام' );
 		}
 		return $s + array( 'user_name' => 'sara', 'display_name' => 'سارا', 'email' => 'sara@example.com', 'phone' => '09121234567' );
 	}
@@ -124,7 +139,7 @@ class IRNoti_SMS_Rules {
 		$r['name']     = sanitize_text_field( $in['name'] ?? '' );
 		$r['enabled']  = empty( $in['enabled'] ) ? 0 : 1;
 		$r['event']    = isset( self::events()[ $in['event'] ?? '' ] ) ? $in['event'] : 'wc_new_order';
-		$r['recipient'] = in_array( $in['recipient'] ?? '', array( 'customer', 'admin', 'custom' ), true ) ? $in['recipient'] : 'customer';
+		$r['recipient'] = in_array( $in['recipient'] ?? '', array( 'customer', 'admin', 'custom', 'vendor' ), true ) ? $in['recipient'] : 'customer';
 		$r['custom_to'] = sanitize_text_field( $in['custom_to'] ?? '' );
 		$r['mode']     = 'pattern' === ( $in['mode'] ?? '' ) ? 'pattern' : 'text';
 		$r['text']     = sanitize_textarea_field( $in['text'] ?? '' );
@@ -206,13 +221,15 @@ class IRNoti_SMS_Rules {
 			'shipping_total' => self::money( $o->get_shipping_total() ),
 			'payment_method' => $o->get_payment_method_title(),
 			'status'         => wc_get_order_status_name( $o->get_status() ),
-			'date'           => $o->get_date_created() ? wp_date( 'Y/m/d', $o->get_date_created()->getTimestamp() ) : '',
+			'date'           => $o->get_date_created() ? IRNoti_Jalali::date( $o->get_date_created()->getTimestamp() ) : '',
 			'items'          => implode( '، ', $items ),
 			'items_count'    => (string) $count,
 			'city'           => $o->get_billing_city(),
 			'address'        => trim( $o->get_billing_address_1() . ' ' . $o->get_billing_address_2() ),
 			'note'           => $o->get_customer_note(),
 			'order_url'      => $o->get_view_order_url(),
+			'tracking_code'  => (string) $o->get_meta( IRNoti_Order::TRACK ),
+			'tracking_carrier' => (string) $o->get_meta( IRNoti_Order::CARRIER ),
 		);
 	}
 
@@ -221,7 +238,7 @@ class IRNoti_SMS_Rules {
 	}
 
 	private static function user_vars( WP_User $u ): array {
-		$m = (string) ( get_user_meta( $u->ID, 'irnoti_mobile', true ) ?: get_user_meta( $u->ID, 'billing_phone', true ) );
+		$m = (string) ( IRNoti_Mobile::of( $u->ID ) ?: get_user_meta( $u->ID, 'billing_phone', true ) );
 		return array( 'site' => get_bloginfo( 'name' ), 'user_name' => $u->user_login, 'display_name' => $u->display_name, 'email' => $u->user_email, 'phone' => $m );
 	}
 
@@ -238,29 +255,51 @@ class IRNoti_SMS_Rules {
 			if ( ! $rule['enabled'] || $rule['event'] !== $event || ! self::passes( $rule, $ctx ) ) {
 				continue;
 			}
-			$to = self::recipients( $rule, $ctx );
-			if ( ! $to ) {
+			$key = 'wp-' . $rule['id'] . '-' . $ctx['key'];
+			if ( 'vendor' === $rule['recipient'] ) {
+				// Each product manager gets only their own lines of the order.
+				$order = $ctx['order'] ?? null;
+				foreach ( $order instanceof WC_Order ? IRNoti_Order::vendor_items( $order ) : array() as $mobile => $items ) {
+					self::deliver( $rule, array( (string) $mobile ), array_merge( $ctx['vars'], array( 'items' => implode( '، ', $items ), 'items_count' => (string) count( $items ) ) ), $key . '-' . $mobile );
+				}
 				continue;
 			}
-			$key = 'wp-' . $rule['id'] . '-' . $ctx['key'];
-			if ( 'pattern' === $rule['mode'] && '' !== $rule['pattern'] ) {
-				$params = array();
-				foreach ( $rule['params'] as $name => $tpl ) {
-					$params[ $name ] = mb_substr( self::render( $tpl, $ctx['vars'] ), 0, 200 );
-				}
-				foreach ( $to as $n ) {
-					IRNoti_SMS::pattern( $rule['pattern'], $n, $params, $key . '-' . $n );
-				}
-			} elseif ( '' !== $rule['text'] ) {
-				IRNoti_SMS::send( $to, self::render( $rule['text'], $ctx['vars'] ), $key );
+			$to = self::recipients( $rule, $ctx );
+			if ( $to ) {
+				self::deliver( $rule, $to, $ctx['vars'], $key );
 			}
 		}
+	}
+
+	private static function deliver( array $rule, array $to, array $vars, string $key ): void {
+		if ( 'pattern' === $rule['mode'] && '' !== $rule['pattern'] ) {
+			$params = array();
+			foreach ( $rule['params'] as $name => $tpl ) {
+				$params[ $name ] = mb_substr( self::render( $tpl, $vars ), 0, 200 );
+			}
+			foreach ( $to as $n ) {
+				IRNoti_SMS::pattern( $rule['pattern'], $n, $params, $key . '-' . $n );
+			}
+		} elseif ( '' !== $rule['text'] ) {
+			IRNoti_SMS::send( $to, self::render( $rule['text'], $vars ), $key );
+		}
+	}
+
+	public static function order_event( string $event, WC_Order $order, string $key ): void {
+		self::fire( $event, self::order_ctx( $order, $order->get_id() . '-' . $key ) );
+	}
+
+	public static function form_event( array $vars, string $sender ): void {
+		self::fire( 'form_submit', array( 'customer_phone' => $sender, 'vars' => $vars, 'key' => 'form-' . wp_generate_password( 12, false ) ) );
 	}
 
 	private static function passes( array $rule, array $ctx ): bool {
 		$order = $ctx['order'] ?? null;
 		if ( ! $order instanceof WC_Order ) {
 			return true;
+		}
+		if ( 'customer' === $rule['recipient'] && ! IRNoti_Order::consented( $order ) ) {
+			return false;
 		}
 		if ( '' !== $rule['min_total'] && (float) $order->get_total() < (float) $rule['min_total'] ) {
 			return false;

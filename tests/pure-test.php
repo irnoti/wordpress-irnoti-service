@@ -144,4 +144,19 @@ check( 'rank source keeps php 8.0 compatibility (no array_is_list)', false === s
 check( 'promo never closed', ! IRNoti_Promo::hidden( 0, 1800000000 ) );
 check( 'promo snoozed', IRNoti_Promo::hidden( 1800000000, 1800000000 + 29 * DAY_IN_SECONDS ) );
 check( 'promo returns after 30 days', ! IRNoti_Promo::hidden( 1800000000, 1800000000 + 30 * DAY_IN_SECONDS ) );
+foreach ( array( 'jalali', 'mobile', 'forms', 'bulk' ) as $part ) {
+	require __DIR__ . '/../irnoti-service/includes/class-irnoti-' . $part . '.php';
+}
+function get_bloginfo() { return 'shop'; }
+function is_email( $s ) { return (bool) filter_var( $s, FILTER_VALIDATE_EMAIL ); }
+check( 'jalali nowruz', array( 1405, 1, 1 ) === IRNoti_Jalali::convert( 2026, 3, 21 ) );
+check( 'jalali last day of a leap year', array( 1403, 12, 30 ) === IRNoti_Jalali::convert( 2025, 3, 20 ) );
+check( 'jalali new year after leap', array( 1404, 1, 1 ) === IRNoti_Jalali::convert( 2025, 3, 21 ) );
+check( 'jalali autumn', array( 1405, 7, 1 ) === IRNoti_Jalali::convert( 2026, 9, 23 ) );
+check( 'arabic digits normalize', '09121234567' === IRNoti_SMS::normalize( '٠٩١٢ ١٢٣ ٤٥٦٧' ) );
+check( 'bulk parse cleans and dedupes', array( '09121234567', '09351112233' ) === IRNoti_Bulk::parse( "09121234567, +989121234567\n۰۹۳۵۱۱۱۲۲۳۳ 02188888888" ) );
+check( 'mobile formats', in_array( '+989121234567', IRNoti_Mobile::formats( '09121234567' ), true ) );
+$v = IRNoti_Forms::variables( 'تماس', array( 'your-name' => 'رضا', 'tel' => '0912 888 8888', 'password' => 'hunter22', '_wpnonce' => 'x', 'code' => 'سفارش 09121111111' ) );
+check( 'form finds name and mobile', 'رضا' === $v['name'] && '09128888888' === $v['phone'] );
+check( 'form drops secrets', false === strpos( $v['fields'], 'hunter22' ) && false === strpos( $v['fields'], '_wpnonce' ) );
 exit( $fail ? 1 : 0 );
