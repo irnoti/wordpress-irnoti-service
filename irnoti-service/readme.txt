@@ -4,7 +4,7 @@ Tags: sms, woocommerce, telegram, seo, voip
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,8 @@ Connect WordPress and WooCommerce to IRNoti: SMS rules, shop bot (Bale/Telegram)
 = Features =
 
 * **SMS rule engine** – send a text or an approved pattern on WooCommerce order events, new registrations and more. Conditions (for example order total), placeholders, live preview with character count, pattern manager, test send and delivery log.
-* **Passwordless SMS login** – one-time-code login with the `[irnoti_login]` shortcode, rate-limited per IP and per number, respecting lockouts and 2FA plugins. The plugin never creates users.
+* **Login and registration with mobile** – SMS code or password, password reset by SMS, popup, WooCommerce and wp-login forms, verified number change, optional "sign in before checkout". Registration is off until you turn it on. Rate-limited per IP, per number and per day, respecting lockouts and 2FA plugins. Accounts created by Digits can keep signing in with the same number.
+* **Store SMS** – manual SMS and parcel tracking code on the order screen, product manager SMS, buyer consent at checkout, "tell me when back in stock / on sale", bulk SMS, and rules for Contact Form 7, Elementor, Gravity Forms and WPForms.
 * **Shop bot (Bale / Telegram)** – mirrors WooCommerce products, prices and stock to your shop bot and pulls bot orders into WooCommerce.
 * **Email** – sends `wp_mail()` through IRNoti with automatic fallback to the default WordPress mailer on error.
 * **Site chat widget** – IRNoti support and AI chat on every page, the home page or the shop only; delay, position and the `[irnoti_widget]` shortcode, with a live preview.
@@ -31,7 +32,7 @@ Connect WordPress and WooCommerce to IRNoti: SMS rules, shop bot (Bale/Telegram)
 = External services =
 This plugin requires an IRNoti account and API key. It sends data to the IRNoti API (`https://api.irnoti.com/v1`) only for features you enable:
 
-* SMS: recipient mobile number and message text (or pattern values) when a rule fires, on test send, or on SMS login.
+* SMS: recipient mobile number and message text (or pattern values) when a rule fires, on test, manual or bulk send, on login/registration/verification codes, and for stock or sale alerts.
 * Email: recipient, subject and body of WordPress emails when "send via IRNoti" is on.
 * Bot: product data (title, price, stock, image URL) and order status changes.
 * AI tools: the title and text of the post you ask the AI to optimise, sent to IRNoti AI only when you press an AI button.
@@ -81,6 +82,11 @@ The **IRNoti → API reliability** tab explains it in full. In short:
 6. VoIP: softphone, call statistics, reports and recordings.
 
 == Changelog ==
+
+= 1.3.0 =
+* New "login and registration" tab: register and sign in with a mobile number, password login and reset, popup, WooCommerce and wp-login forms, verified number change.
+* New SMS features: bulk send, back-in-stock and sale alerts, tracking code and manual SMS on orders, product manager recipient, checkout consent, form builder events, Jalali dates on Persian sites.
+* Change: only user managers can type a mobile number in a profile; users verify their own number with a code.
 
 = 1.2.5 =
 * Fix: a webhook event that arrives again within 24 hours is no longer processed twice.

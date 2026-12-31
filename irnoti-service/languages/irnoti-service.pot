@@ -4,6 +4,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "X-Domain: irnoti-service\n"
 
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "%1$d از %2$d · ناموفق %3$d"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "%1$d گیرنده، هر پیام %2$d پارت. برای ارسال، تیک تأیید را بزنید و «ادامه» را دوباره بزنید."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "%1$s · تا %2$s"
 msgstr ""
@@ -26,6 +34,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-seo.php
 msgid "%1$s کلمه؛ حداقل پیشنهادی %2$s."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "%d گیرنده در صف ارسال قرار گرفت."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
@@ -78,6 +90,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "[%s] موجودی IRNoti رو به اتمام است"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "«خبرم کن» محصول"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -134,6 +150,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "آدرس فرستنده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "آدرس پس از ورود"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-promo.php
@@ -240,6 +260,10 @@ msgstr ""
 msgid "اختیاری: در تب «رتبهٔ سایت» توکن را وارد کنید تا سلامت سایت خوانده شود و تغییرهای سئوی تأییدشده اعمال شود."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "ادامه"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "ادعا نشده"
 msgstr ""
@@ -248,7 +272,7 @@ msgstr ""
 msgid "ادعای مالکیت سایت"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-sms.php
+#: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-order.php
 msgid "ارسال"
 msgstr ""
 
@@ -284,8 +308,20 @@ msgstr ""
 msgid "ارسال شد"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-order.php
 msgid "ارسال شد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "ارسال شود (بدون این تیک فقط تعداد گیرندگان شمرده می‌شود)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-sms-rules.php
+msgid "ارسال فرم (CF7، المنتور، گرویتی، WPForms)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "ارسال متوقف شد."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -300,8 +336,8 @@ msgstr ""
 msgid "ارسال پیامک"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-otp-login.php
-msgid "ارسال کد"
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "ارسال گروهی"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -318,6 +354,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "اطلاع"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-stock-notify.php
+msgid "اطلاعات نادرست است."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -400,7 +440,7 @@ msgstr ""
 msgid "الگوهای شما"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-sms.php
+#: irnoti-service/includes/class-irnoti-admin.php
 msgid "الگوی OTP (اختیاری)"
 msgstr ""
 
@@ -436,7 +476,7 @@ msgstr ""
 msgid "اگر assets\/js\/jssip.min.js را با bin\/vendor-jssip.sh نساخته‌اید، آدرس https یک JsSIP ۳٫x را بدهید."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-otp-login.php
+#: irnoti-service/includes/class-irnoti-auth.php
 msgid "اگر این شماره ثبت شده باشد، کد ارسال شد."
 msgstr ""
 
@@ -462,6 +502,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "ایمیل"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "ایمیل (اختیاری)"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-email.php
@@ -496,8 +540,16 @@ msgstr ""
 msgid "این افزونه ممکن است اسکریپت‌های بیرونی را تأخیری، کپی یا مسدود کند. دامنهٔ api.irnoti.com را در «استثناها\/عدم بهینه‌سازی» آن بگذارید و اگر در فهرست «مسدود\/کند» آن آمده، حذفش کنید؛ بعد کشش را پاک کنید."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "این ایمیل قابل استفاده نیست."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "این توکن برای سایت دیگری ساخته شده است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "این شماره برای حساب دیگری ثبت شده است."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -512,6 +564,10 @@ msgstr ""
 msgid "با Yoast SEO و Rank Math در همان فیلدهای خودشان نوشته می‌شود. با All in One SEO تغییری اعمال نمی‌شود."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-order.php
+msgid "با ذخیرهٔ سفارش، قانون «ثبت کد رهگیری» اجرا می‌شود."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "با هر ذخیره\/حذف محصول و هر تغییر موجودی در ووکامرس"
 msgstr ""
@@ -522,6 +578,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "بازپرداخت سفارش"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "بازگشت"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
@@ -542,6 +602,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "برای ابزارهای هوش مصنوعی ابتدا کلید API را در IRNoti ← اتصال وارد کنید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "برای تغییر، شماره باید با کد پیامکی تأیید شود: حساب کاربری فروشگاه یا برگه‌ای با شورت‌کد [irnoti_mobile_verify]."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-promo.php
@@ -572,6 +636,10 @@ msgstr ""
 msgid "برای نوع «الگو» یک الگو انتخاب کنید."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "برای پیام تبلیغاتی از خط تبلیغاتی استفاده کنید و راه لغو دریافت را ذکر کنید."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "بررسی تنظیمات اتصال"
 msgstr ""
@@ -600,7 +668,7 @@ msgstr ""
 msgid "بروزرسانی"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-promo.php
+#: irnoti-service/includes/class-irnoti-auth.php irnoti-service/includes/class-irnoti-promo.php
 msgid "بستن"
 msgstr ""
 
@@ -648,8 +716,20 @@ msgstr ""
 msgid "تأخیر بارگذاری"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-auth.php
+msgid "تأیید"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-admin.php
 msgid "تأیید شده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "تأیید شماره"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "تأیید شمارهٔ کاربر وارد شده"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -724,8 +804,12 @@ msgstr ""
 msgid "تعداد اقلام"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-otp-login.php
+#: irnoti-service/includes/class-irnoti-auth.php irnoti-service/includes/class-irnoti-stock-notify.php
 msgid "تعداد درخواست‌ها زیاد است؛ کمی بعد تلاش کنید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "تغییر شماره"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -784,6 +868,10 @@ msgstr ""
 msgid "توضیحات متا خالی است؛ گوگل خودش از متن می‌چیند و جذابیت نتیجه کم می‌شود."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "توقف"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "تولید تصویر شاخص"
 msgstr ""
@@ -832,8 +920,24 @@ msgstr ""
 msgid "ثانیه"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-stock-notify.php
+msgid "ثبت"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "ثبت سفارش جدید"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-stock-notify.php
+msgid "ثبت شد؛ به شما خبر می‌دهیم."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-sms-rules.php
+msgid "ثبت کد رهگیری سفارش"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "ثبت‌نام با موبایل (ساخت حساب جدید)"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php
@@ -892,6 +996,10 @@ msgstr ""
 msgid "حذف شود؟"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "حساب من"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "حساب و اعتبار"
 msgstr ""
@@ -904,8 +1012,24 @@ msgstr ""
 msgid "خالی = ایمیل مدیر سایت."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "خالی = همان صفحه."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "خالی = همهٔ خریداران."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "خاموش"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-stock-notify.php
+msgid "خبر تخفیف: "
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-stock-notify.php
+msgid "خبر موجودی: "
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -914,6 +1038,14 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "خروجی"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "خرید فقط پس از ورود با موبایل (نیازمند گزینهٔ ووکامرس)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "خریداران فروشگاه"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -988,6 +1120,10 @@ msgstr ""
 msgid "در تب «رتبهٔ سایت» دکمهٔ «همگام‌سازی همین حالا» را بزنید."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "در تسویه‌حساب از مشتری بپرس پیامک سفارش بگیرد یا نه"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "در حال دریافت…"
 msgstr ""
@@ -1032,6 +1168,14 @@ msgstr ""
 msgid "دریافت سفارش‌های ربات: هر ۵ دقیقه دوباره اجرا می‌شود."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "دریافت کد"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "دریافت کد بازیابی"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "دسترسی به سرور"
 msgstr ""
@@ -1050,6 +1194,18 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "دوستانه"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "دکمهٔ اطلاع پیامکی موجود شدن و تخفیف در صفحهٔ محصول"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "دکمهٔ بازکنندهٔ پاپ‌آپ"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "ذخیره"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1074,6 +1230,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "ذخیره و همگام‌سازی"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "ذخیره و ورود"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
@@ -1128,6 +1288,26 @@ msgstr ""
 msgid "رسمی و حرفه‌ای"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "رضایت مشتری"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "رمز عبور"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "رمز عبور (اختیاری)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "رمز عبور جدید"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "رمز عبور دست‌کم ۸ نویسه باشد."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "روش پرداخت"
 msgstr ""
@@ -1158,6 +1338,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "ساخت توضیحات متا"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "ساخت حساب"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1213,6 +1397,14 @@ msgid "سفارش ووکامرس"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
+msgid "سقف کد در روز"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "سقف کل سایت؛ جلوی خالی شدن اعتبار پیامک با درخواست‌های ساختگی را می‌گیرد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
 msgid "سلامت سیستم"
 msgstr ""
 
@@ -1232,12 +1424,36 @@ msgstr ""
 msgid "شرط‌ها"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-sms-rules.php
+msgid "شرکت ارسال"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-order.php
+msgid "شرکت ارسال (پست، تیپاکس…)"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "شما دسترسی استفاده از هوش مصنوعی را ندارید."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "شماره تأیید شد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "شماره تأیید شد؛ اطلاعات حساب را کامل کنید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "شمارهٔ تأیید شده:"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "شمارهٔ تماس‌گیرندهٔ دوطرفه (کلیک‌تو‌کال)."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "شمارهٔ جدید"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1252,20 +1468,40 @@ msgstr ""
 msgid "شمارهٔ سفارش"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-otp-login.php
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "شمارهٔ صورتحساب تأیید نشده است؛ اگر مشتری شماره را اشتباه وارد کرده باشد، صاحب آن شماره می‌تواند وارد حسابش شود. مدیران و کارکنان از این راه وارد نمی‌شوند."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
 msgid "شمارهٔ موبایل"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-otp-login.php
+#: irnoti-service/includes/class-irnoti-auth.php
 msgid "شمارهٔ موبایل نامعتبر است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "شماره‌ها (فهرست دلخواه)"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "شناسهٔ صفحه‌های مستثنا"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "شناسهٔ محصول (برای خریداران)"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "شهر"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "شورت‌کدها"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "صف ارسال"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1300,8 +1536,32 @@ msgstr ""
 msgid "غیرفعال"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "غیرفعال است."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-ai.php
 msgid "فایل دریافتی تصویر معتبر نیست."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "فراموشی رمز"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "فرم موبایل در صفحهٔ wp-login.php"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "فرم ورود در حساب کاربری و تسویه‌حساب ووکامرس"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "فرم ورود و ثبت‌نام"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "فرم ورود پیش‌فرض ووکامرس پنهان شود"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
@@ -1310,10 +1570,6 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-health.php irnoti-service/includes/class-irnoti-admin.php
 msgid "فعال"
-msgstr ""
-
-#: irnoti-service/includes/class-irnoti-admin-sms.php
-msgid "فعال (شورت‌کد [irnoti_login])"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-promo.php
@@ -1364,8 +1620,16 @@ msgstr ""
 msgid "فقط ما را صدا می‌زند: افزونه هیچ درگاه ورودی باز نمی‌کند و IRNoti نمی‌تواند وارد سایت شود؛ هر ساعت خود سایت خبر می‌دهد."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "فهرست دلخواه"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "فهرست مدل‌ها و ضریب هزینه در پنل IRNoti ← هوش مصنوعی است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "فیلد ایمیل (اختیاری) در ثبت‌نام"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1390,6 +1654,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "قانون پیدا نشد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-order.php
+msgid "قانون‌هایی با گیرندهٔ «مسئول محصول» به این شماره پیامک می‌زنند."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1500,8 +1768,20 @@ msgstr ""
 msgid "متن بلند بدون زیرعنوان (H2\/H3) است؛ ساختار بدهید تا خواندن و ایندکس بهتر شود."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "متن تخفیف"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-seo.php
 msgid "متن جایگزین تصاویر (alt)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-order.php
+msgid "متن خالی است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "متن موجود شدن"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -1572,6 +1852,14 @@ msgstr ""
 msgid "مراحل راه‌اندازی"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "مسئول محصول"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "مسئول محصول (فقط رویدادهای سفارش)"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "مسدود کن"
 msgstr ""
@@ -1612,11 +1900,11 @@ msgstr ""
 msgid "منبع سفارش"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-sms-rules.php
+#: irnoti-service/includes/class-irnoti-auth.php irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "موبایل"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-otp-login.php
+#: irnoti-service/includes/class-irnoti-auth.php
 msgid "موبایل (ورود با پیامک)"
 msgstr ""
 
@@ -1624,8 +1912,8 @@ msgstr ""
 msgid "موبایل مدیر"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-sms.php
-msgid "موبایل هر کاربر در پروفایلش ثبت می‌شود. ورود مدیران پیش‌فرض بسته است."
+#: irnoti-service/includes/class-irnoti-order.php
+msgid "موبایل مسئول محصول"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php
@@ -1648,16 +1936,24 @@ msgstr ""
 msgid "میانگین %s کلمه در هر جمله؛ جمله‌ها را کوتاه‌تر کنید (زیر ۲۲)."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-sms.php
+#: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-auth.php
 msgid "نام"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-sms-rules.php
+#: irnoti-service/includes/class-irnoti-auth.php irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "نام خانوادگی"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "نام سایت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-sms-rules.php
+msgid "نام فرستنده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-sms-rules.php
+msgid "نام فرم"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -1722,6 +2018,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-seo.php
 msgid "نشانی (نامک)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "نقش (برای کاربران)"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1848,6 +2148,14 @@ msgstr ""
 msgid "همهٔ صفحات سایت (خودکار، بدون نیاز به شورت‌کد)"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-sms-rules.php
+msgid "همهٔ فیلدها"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "همهٔ نقش‌ها"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "همه‌چیز آماده است 🎉"
 msgstr ""
@@ -1892,6 +2200,10 @@ msgstr ""
 msgid "همگام‌سازی همین حالا"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "هنوز شماره‌ای تأیید نکرده‌اید."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "هنوز قانونی نساخته‌اید. مثلاً «وقتی سفارش به در حال انجام تغییر کرد، به مشتری پیامک برود»."
 msgstr ""
@@ -1902,6 +2214,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "هنوز وارد نشده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "هنگام ثبت‌نام نام و نام خانوادگی پرسیده شود"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
@@ -1944,16 +2260,44 @@ msgstr ""
 msgid "وردپرس"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-otp-login.php
+#: irnoti-service/includes/class-irnoti-auth.php
 msgid "ورود"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-sms.php
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "ورود \/ ثبت‌نام"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "ورود | ثبت‌نام"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "ورود با رمز عبور"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "ورود با موبایل فعال باشد"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "ورود با موبایل و رمز عبور و بازیابی رمز با پیامک"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
 msgid "ورود با کد پیامکی"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "ورود به پنل"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "ورود و ثبت‌نام"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "ورود و ثبت‌نام با موبایل"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1986,6 +2330,14 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "وقتی با حساب مدیر وارد شده‌اید ویجت را نمی‌بینید؛ برای آزمایش در پنجرهٔ ناشناس باز کنید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-stock-notify.php
+msgid "وقتی تخفیف خورد"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-stock-notify.php
+msgid "وقتی موجود شد"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -2069,6 +2421,10 @@ msgid "پاسخ ۴۲۹ یعنی سقف پر شده است؛ افزونه آن ر
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
+msgid "پاپ‌آپ ورود روی همهٔ صفحه‌ها (لینک #irnoti-login)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
 msgid "پایداری API"
 msgstr ""
 
@@ -2100,8 +2456,24 @@ msgstr ""
 msgid "پیامک برود به"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-order.php
+msgid "پیامک دستی به مشتری"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-order.php
+msgid "پیامک دستی: "
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "پیامک سفارش‌ها، ورود با کد یکبارمصرف و ارسال آزمایشی."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-order.php
+msgid "پیامک و رهگیری (IRNoti)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-order.php
+msgid "پیامک وضعیت سفارش برایم ارسال شود"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -2152,6 +2524,22 @@ msgstr ""
 msgid "کار می‌کند، با چند هشدار"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "کاربر"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "کاربران سایت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "کاربران قدیمی با شمارهٔ صورتحساب ووکامرس وارد شوند"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "کاربرانِ افزونهٔ دیجیتس با همان شماره وارد شوند"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "کاربرد"
 msgstr ""
@@ -2172,28 +2560,48 @@ msgstr ""
 msgid "کد pj_… را از استودیوی IRNoti ← ویجت و نصب کپی کنید."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-sms.php
+#: irnoti-service/includes/class-irnoti-admin.php
 msgid "کد الگو؛ پارامتر code به آن داده می‌شود. خالی = پیامک متنی."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-stock-notify.php
+msgid "کد تأیید"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-otp.php
+msgid "کد تأیید %1$s: %2$s"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "کد تأیید ارسال شد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-stock-notify.php
+msgid "کد تأیید ارسال شد؛ آن را وارد کنید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "کد جاسازی معتبر نیست؛ باید آدرس https داشته باشد."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-otp-login.php
+#: irnoti-service/includes/class-irnoti-auth.php
 msgid "کد دریافتی"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-sms-rules.php
+msgid "کد رهگیری"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-order.php
+msgid "کد رهگیری مرسوله"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "کد محصول"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-otp-login.php
+#: irnoti-service/includes/class-irnoti-stock-notify.php
 msgid "کد نادرست یا منقضی است."
-msgstr ""
-
-#: irnoti-service/includes/class-irnoti-otp-login.php
-msgid "کد ورود به %1$s: %2$s"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
@@ -2206,6 +2614,14 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "کد پروژهٔ ویجت درست نیست: باید با pj_ (یا ag_) شروع شود و ۲۰ تا ۴۰ نویسهٔ انگلیسی، عدد یا خط تیره بعدش بیاید. کد را از استودیوی IRNoti کامل کپی کنید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "کد پیامکی، رمز عبور، پاپ‌آپ و فرم‌های ووکامرس؛ بدون افزونهٔ دیگر."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-auth.php
+msgid "کد یا اطلاعات نادرست یا منقضی است."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -2369,11 +2785,19 @@ msgid "گیرنده"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "گیرنده یا متنی نیست."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "گیرندهٔ قوانینی که «مدیر» را انتخاب کرده‌اند. چند شماره با ویرگول."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms.php
 msgid "گیرنده‌ای مشخص نشده است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-sms.php
+msgid "گیرندگان"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php
@@ -2410,5 +2834,9 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "≈ %s تومان"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-stock-notify.php
+msgid "🔔 با پیامک خبرم کن"
 msgstr ""
 

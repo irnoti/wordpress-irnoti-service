@@ -9,3 +9,23 @@
 .irnoti-otp button:hover{background:#D92B00}
 .irnoti-otp p{margin:0 0 16px}
 #irnoti-otp-msg{color:#6B625D;font-size:13px;margin:0;min-height:20px}
+.irnoti-otp h3{font-family:inherit;font-size:18px;margin:0 0 18px;text-align:center}
+.irnoti-otp input{margin-top:6px}
+.irnoti-otp form[hidden]{display:none}
+.irnoti-otp button.irnoti-link{width:auto;background:none;color:#FF3300;padding:4px 6px;font-weight:400;font-size:13px}
+.irnoti-otp button.irnoti-link:hover{background:none;text-decoration:underline}
+.irnoti-otp button.irnoti-link:disabled{color:#6B625D;cursor:default;text-decoration:none}
+.irnoti-modal{position:fixed;inset:0;z-index:999999;background:rgba(26,22,20,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.irnoti-modal[hidden]{display:none}
+.irnoti-modal-box{position:relative;width:100%;max-width:400px;margin:auto}
+.irnoti-modal-box .irnoti-otp{margin:0 auto}
+.irnoti-close{position:absolute;top:10px;left:14px;background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:#6B625D;padding:4px}
+.irnoti-btn{display:inline-block}
+.login .irnoti-otp{max-width:320px}
+.irnoti-notify{margin:16px 0;border:1px solid #EFEAE6;border-radius:12px;padding:12px 16px;text-align:right}
+.irnoti-notify summary{cursor:pointer;font-weight:700}
+.irnoti-notify form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.irnoti-notify form[hidden],.irnoti-notify [name=code][hidden]{display:none}
+.irnoti-notify .irnoti-msg{margin:8px 0 0;font-size:13px}
+.login .irnoti-otp form{background:none;border:0;padding:0;margin:0;box-shadow:none;overflow:visible}
+.login .irnoti-otp form[hidden]{display:none}

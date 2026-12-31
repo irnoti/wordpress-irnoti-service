@@ -8,6 +8,8 @@ class IRNoti_Admin_SMS {
 		add_action( 'admin_post_irnoti_rule_toggle', array( __CLASS__, 'rule_toggle' ) );
 		add_action( 'admin_post_irnoti_rule_delete', array( __CLASS__, 'rule_delete' ) );
 		add_action( 'admin_post_irnoti_pattern_create', array( __CLASS__, 'pattern_create' ) );
+		add_action( 'admin_post_irnoti_bulk', array( __CLASS__, 'bulk_send' ) );
+		add_action( 'admin_post_irnoti_bulk_cancel', array( __CLASS__, 'bulk_cancel' ) );
 		add_action( 'wp_ajax_irnoti_sms_quote', array( __CLASS__, 'ajax_quote' ) );
 	}
 
@@ -42,7 +44,7 @@ class IRNoti_Admin_SMS {
 			$events[ $k ] = array( 'label' => $v[0], 'type' => $v[1] );
 		}
 		$vars = $samples = array();
-		foreach ( array( 'order', 'product', 'user' ) as $t ) {
+		foreach ( array( 'order', 'product', 'user', 'form' ) as $t ) {
 			$vars[ $t ]    = IRNoti_SMS_Rules::variables( $t );
 			$samples[ $t ] = IRNoti_SMS_Rules::sample( $t );
 		}
@@ -60,6 +62,7 @@ class IRNoti_Admin_SMS {
 		$subs = array(
 			'rules'    => __( 'قوانین پیامک', 'irnoti-service' ),
 			'patterns' => __( 'الگوها (پترن)', 'irnoti-service' ),
+			'bulk'     => __( 'ارسال گروهی', 'irnoti-service' ),
 			'settings' => __( 'تنظیمات', 'irnoti-service' ),
 			'log'      => __( 'ارسال و گزارش', 'irnoti-service' ),
 		);
@@ -89,7 +92,7 @@ class IRNoti_Admin_SMS {
 			echo '<p class="irn-empty">' . esc_html__( 'هنوز قانونی نساخته‌اید. مثلاً «وقتی سفارش به در حال انجام تغییر کرد، به مشتری پیامک برود».', 'irnoti-service' ) . '</p>';
 			return;
 		}
-		$who = array( 'customer' => __( 'مشتری', 'irnoti-service' ), 'admin' => __( 'مدیر', 'irnoti-service' ), 'custom' => __( 'شمارهٔ دلخواه', 'irnoti-service' ) );
+		$who = array( 'customer' => __( 'مشتری', 'irnoti-service' ), 'admin' => __( 'مدیر', 'irnoti-service' ), 'custom' => __( 'شمارهٔ دلخواه', 'irnoti-service' ), 'vendor' => __( 'مسئول محصول', 'irnoti-service' ) );
 		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'نام', 'irnoti-service' ) . '</th><th>' . esc_html__( 'رویداد', 'irnoti-service' ) . '</th><th>' . esc_html__( 'گیرنده', 'irnoti-service' ) . '</th><th>' . esc_html__( 'نوع', 'irnoti-service' ) . '</th><th>' . esc_html__( 'وضعیت', 'irnoti-service' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( $rules as $r ) {
 			$tog = wp_nonce_url( admin_url( 'admin-post.php?action=irnoti_rule_toggle&id=' . $r['id'] ), 'irnoti_rule' );
@@ -134,7 +137,7 @@ class IRNoti_Admin_SMS {
 		self::row( __( 'وقتی…', 'irnoti-service' ), $sel . '</select>' );
 
 		$rc = '<select name="recipient" id="irnoti-r-recipient">';
-		foreach ( array( 'customer' => __( 'مشتری / کاربر', 'irnoti-service' ), 'admin' => __( 'مدیر (از تنظیمات)', 'irnoti-service' ), 'custom' => __( 'شمارهٔ دلخواه', 'irnoti-service' ) ) as $k => $l ) {
+		foreach ( array( 'customer' => __( 'مشتری / کاربر', 'irnoti-service' ), 'admin' => __( 'مدیر (از تنظیمات)', 'irnoti-service' ), 'custom' => __( 'شمارهٔ دلخواه', 'irnoti-service' ), 'vendor' => __( 'مسئول محصول (فقط رویدادهای سفارش)', 'irnoti-service' ) ) as $k => $l ) {
 			$rc .= sprintf( '<option value="%s" %s>%s</option>', esc_attr( $k ), selected( $rule['recipient'], $k, false ), esc_html( $l ) );
 		}
 		self::row( __( 'پیامک برود به', 'irnoti-service' ), $rc . '</select> <input type="text" dir="ltr" name="custom_to" id="irnoti-r-custom" placeholder="09…, 09…" value="' . esc_attr( $rule['custom_to'] ) . '">' );
@@ -161,6 +164,10 @@ class IRNoti_Admin_SMS {
 		wp_add_inline_script( 'irnoti-sms-rules', 'window.IRNOTI_RULE=' . wp_json_encode( array( 'params' => (object) $rule['params'], 'pattern' => $rule['pattern'] ) ) . ';', 'before' );
 		submit_button( __( 'ذخیرهٔ قانون', 'irnoti-service' ) );
 		echo '</form>';
+	}
+
+	private static function check( string $key, string $label ): string {
+		return '<label><input type="checkbox" name="' . esc_attr( $key ) . '" value="1" ' . checked( true, (bool) IRNoti_Settings::get( $key ), false ) . '> ' . esc_html( $label ) . '</label>';
 	}
 
 	private static function row( string $label, string $html ): void {
@@ -250,6 +257,74 @@ class IRNoti_Admin_SMS {
 		self::back( array( 'sub' => 'patterns' ), ! is_wp_error( $res ), is_wp_error( $res ) ? $res->get_error_message() : __( 'الگو برای بررسی ارسال شد.', 'irnoti-service' ) );
 	}
 
+	/* ---------- bulk ---------- */
+
+	public static function sub_bulk(): void {
+		$d = (array) get_transient( 'irnoti_bulk_draft_' . get_current_user_id() ) + array( 'audience' => 'users', 'role' => '', 'product_id' => '', 'numbers' => '', 'text' => '' );
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'irnoti_bulk' );
+		echo '<input type="hidden" name="action" value="irnoti_bulk"><table class="form-table">';
+		$roles = '<select name="role"><option value="">' . esc_html__( 'همهٔ نقش‌ها', 'irnoti-service' ) . '</option>';
+		foreach ( wp_roles()->get_names() as $k => $name ) {
+			$roles .= '<option value="' . esc_attr( $k ) . '" ' . selected( $d['role'], $k, false ) . '>' . esc_html( translate_user_role( $name ) ) . '</option>';
+		}
+		self::row( __( 'گیرندگان', 'irnoti-service' ), '<select name="audience"><option value="users">' . esc_html__( 'کاربران سایت', 'irnoti-service' ) . '</option><option value="buyers" ' . selected( 'buyers', $d['audience'], false ) . '>' . esc_html__( 'خریداران فروشگاه', 'irnoti-service' ) . '</option><option value="custom" ' . selected( 'custom', $d['audience'], false ) . '>' . esc_html__( 'فهرست دلخواه', 'irnoti-service' ) . '</option></select>' );
+		self::row( __( 'نقش (برای کاربران)', 'irnoti-service' ), $roles . '</select>' );
+		self::row( __( 'شناسهٔ محصول (برای خریداران)', 'irnoti-service' ), '<input type="number" min="0" name="product_id" value="' . esc_attr( $d['product_id'] ) . '"><p class="description">' . esc_html__( 'خالی = همهٔ خریداران.', 'irnoti-service' ) . '</p>' );
+		self::row( __( 'شماره‌ها (فهرست دلخواه)', 'irnoti-service' ), '<textarea class="large-text" rows="3" dir="ltr" name="numbers">' . esc_textarea( $d['numbers'] ) . '</textarea>' );
+		self::row( __( 'متن پیامک', 'irnoti-service' ), '<textarea class="large-text" rows="4" name="text" required>' . esc_textarea( $d['text'] ) . '</textarea><p class="description">' . esc_html__( 'برای پیام تبلیغاتی از خط تبلیغاتی استفاده کنید و راه لغو دریافت را ذکر کنید.', 'irnoti-service' ) . '</p>' );
+		self::row( __( 'تأیید', 'irnoti-service' ), '<label><input type="checkbox" name="confirm" value="1"> ' . esc_html__( 'ارسال شود (بدون این تیک فقط تعداد گیرندگان شمرده می‌شود)', 'irnoti-service' ) . '</label>' );
+		echo '</table>';
+		submit_button( __( 'ادامه', 'irnoti-service' ) );
+		echo '</form>';
+		$jobs = IRNoti_Bulk::jobs();
+		if ( ! $jobs ) {
+			return;
+		}
+		echo '<h2>' . esc_html__( 'صف ارسال', 'irnoti-service' ) . '</h2><table class="widefat striped"><tbody>';
+		foreach ( $jobs as $j ) {
+			$left = $j['total'] - $j['done'];
+			printf(
+				'<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
+				esc_html( wp_date( 'Y/m/d H:i', $j['time'] ) ),
+				esc_html( $j['title'] ),
+				/* translators: 1: processed, 2: total, 3: failed */
+				esc_html( sprintf( __( '%1$d از %2$d · ناموفق %3$d', 'irnoti-service' ), $j['done'], $j['total'], $j['failed'] ) ),
+				esc_html( mb_substr( $j['text'], 0, 60 ) ),
+				$left > 0 ? '<a class="button button-small" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=irnoti_bulk_cancel&id=' . $j['id'] ), 'irnoti_bulk' ) ) . '">' . esc_html__( 'توقف', 'irnoti-service' ) . '</a>' : '✓' // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+			);
+		}
+		echo '</tbody></table>';
+	}
+
+	public static function bulk_send(): void {
+		self::guard( 'irnoti_bulk' );
+		$d = array(
+			'audience'   => sanitize_key( wp_unslash( $_POST['audience'] ?? '' ) ),
+			'role'       => sanitize_key( wp_unslash( $_POST['role'] ?? '' ) ),
+			'product_id' => absint( $_POST['product_id'] ?? 0 ) ?: '',
+			'numbers'    => sanitize_textarea_field( wp_unslash( $_POST['numbers'] ?? '' ) ),
+			'text'       => sanitize_textarea_field( wp_unslash( $_POST['text'] ?? '' ) ),
+		);
+		$numbers = IRNoti_Bulk::audience( $d['audience'], $d['role'], (int) $d['product_id'], $d['numbers'] );
+		$text    = $d['text'];
+		$draft   = 'irnoti_bulk_draft_' . get_current_user_id();
+		empty( $_POST['confirm'] ) ? set_transient( $draft, $d, HOUR_IN_SECONDS ) : delete_transient( $draft );
+		if ( empty( $_POST['confirm'] ) ) {
+			/* translators: 1: recipients, 2: SMS parts per message */
+			self::back( array( 'sub' => 'bulk' ), true, sprintf( __( '%1$d گیرنده، هر پیام %2$d پارت. برای ارسال، تیک تأیید را بزنید و «ادامه» را دوباره بزنید.', 'irnoti-service' ), count( $numbers ), IRNoti_SMS_Rules::segments( $text ) ) );
+		}
+		$ok = IRNoti_Bulk::enqueue( $numbers, $text, __( 'ارسال گروهی', 'irnoti-service' ) );
+		/* translators: %d: recipients */
+		self::back( array( 'sub' => 'bulk' ), $ok, $ok ? sprintf( __( '%d گیرنده در صف ارسال قرار گرفت.', 'irnoti-service' ), count( $numbers ) ) : __( 'گیرنده یا متنی نیست.', 'irnoti-service' ) );
+	}
+
+	public static function bulk_cancel(): void {
+		self::guard( 'irnoti_bulk' );
+		IRNoti_Bulk::cancel( sanitize_key( wp_unslash( $_GET['id'] ?? '' ) ) );
+		self::back( array( 'sub' => 'bulk' ), true, __( 'ارسال متوقف شد.', 'irnoti-service' ) );
+	}
+
 	/* ---------- settings / log ---------- */
 
 	public static function sub_settings(): void {
@@ -263,8 +338,11 @@ class IRNoti_Admin_SMS {
 		}
 		self::row( __( 'خط ارسال', 'irnoti-service' ), $ln . '</select>' );
 		self::row( __( 'موبایل مدیر', 'irnoti-service' ), '<input class="regular-text" dir="ltr" type="text" name="sms_admin_to" value="' . esc_attr( (string) IRNoti_Settings::get( 'sms_admin_to' ) ) . '"><p class="description">' . esc_html__( 'گیرندهٔ قوانینی که «مدیر» را انتخاب کرده‌اند. چند شماره با ویرگول.', 'irnoti-service' ) . '</p>' );
-		self::row( __( 'ورود با کد پیامکی', 'irnoti-service' ), '<label><input type="checkbox" name="otp_login" value="1" ' . checked( 1, (int) IRNoti_Settings::get( 'otp_login' ), false ) . '> ' . esc_html__( 'فعال (شورت‌کد [irnoti_login])', 'irnoti-service' ) . '</label><p class="description">' . esc_html__( 'موبایل هر کاربر در پروفایلش ثبت می‌شود. ورود مدیران پیش‌فرض بسته است.', 'irnoti-service' ) . '</p>' );
-		self::row( __( 'الگوی OTP (اختیاری)', 'irnoti-service' ), '<input class="regular-text" dir="ltr" type="text" name="otp_pattern" value="' . esc_attr( (string) IRNoti_Settings::get( 'otp_pattern' ) ) . '"><p class="description">' . esc_html__( 'کد الگو؛ پارامتر code به آن داده می‌شود. خالی = پیامک متنی.', 'irnoti-service' ) . '</p>' );
+		self::row( __( 'رضایت مشتری', 'irnoti-service' ), self::check( 'sms_optin', __( 'در تسویه‌حساب از مشتری بپرس پیامک سفارش بگیرد یا نه', 'irnoti-service' ) ) );
+		self::row( __( '«خبرم کن» محصول', 'irnoti-service' ), self::check( 'stock_notify', __( 'دکمهٔ اطلاع پیامکی موجود شدن و تخفیف در صفحهٔ محصول', 'irnoti-service' ) ) );
+		foreach ( array( 'stock_text' => __( 'متن موجود شدن', 'irnoti-service' ), 'sale_text' => __( 'متن تخفیف', 'irnoti-service' ) ) as $key => $label ) {
+			self::row( $label, '<textarea class="large-text" rows="2" name="' . esc_attr( $key ) . '">' . esc_textarea( (string) IRNoti_Settings::get( $key ) ) . '</textarea><p class="description" dir="ltr">{product_name} {product_url} {site}</p>' );
+		}
 		echo '</table>';
 		submit_button();
 		echo '</form>';

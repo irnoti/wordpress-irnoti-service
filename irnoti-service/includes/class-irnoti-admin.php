@@ -41,6 +41,7 @@ class IRNoti_Admin {
 			'overview'   => __( 'نمای کلی', 'irnoti-service' ),
 			'connection' => __( 'اتصال', 'irnoti-service' ),
 			'sms'        => __( 'پیامک', 'irnoti-service' ),
+			'login'      => __( 'ورود و ثبت‌نام', 'irnoti-service' ),
 			'bot'        => __( 'ربات و محصولات', 'irnoti-service' ),
 			'email'      => __( 'ایمیل', 'irnoti-service' ),
 			'widget'     => __( 'ویجت سایت', 'irnoti-service' ),
@@ -53,7 +54,7 @@ class IRNoti_Admin {
 	}
 
 	private static function icons(): array {
-		return array( 'overview' => 'dashboard', 'connection' => 'admin-network', 'sms' => 'smartphone', 'bot' => 'cart', 'email' => 'email-alt', 'widget' => 'format-chat', 'content' => 'chart-area', 'rank' => 'performance', 'voip' => 'phone', 'health' => 'heart', 'reliability' => 'shield' );
+		return array( 'overview' => 'dashboard', 'connection' => 'admin-network', 'sms' => 'smartphone', 'login' => 'admin-users', 'bot' => 'cart', 'email' => 'email-alt', 'widget' => 'format-chat', 'content' => 'chart-area', 'rank' => 'performance', 'voip' => 'phone', 'health' => 'heart', 'reliability' => 'shield' );
 	}
 
 	private static function url( string $tab, array $extra = array() ): string {
@@ -93,6 +94,7 @@ class IRNoti_Admin {
 			'widget'     => array( __( 'ویجت سایت', 'irnoti-service' ), __( 'ویجت IRNoti را روی فروشگاه و سایت خود نمایش دهید.', 'irnoti-service' ) ),
 			'connection' => array( __( 'اتصال به IRNoti', 'irnoti-service' ), __( 'کلید API و دریافت رویدادها (وب‌هوک).', 'irnoti-service' ) ),
 			'sms'        => array( __( 'پیامک', 'irnoti-service' ), __( 'پیامک سفارش‌ها، ورود با کد یکبارمصرف و ارسال آزمایشی.', 'irnoti-service' ) ),
+			'login'      => array( __( 'ورود و ثبت‌نام با موبایل', 'irnoti-service' ), __( 'کد پیامکی، رمز عبور، پاپ‌آپ و فرم‌های ووکامرس؛ بدون افزونهٔ دیگر.', 'irnoti-service' ) ),
 			'bot'        => array( __( 'ربات و محصولات', 'irnoti-service' ), __( 'همگام‌سازی محصولات و سفارش‌های ووکامرس با ربات فروشگاهی.', 'irnoti-service' ) ),
 			'email'      => array( __( 'ایمیل', 'irnoti-service' ), __( 'ارسال ایمیل‌های وردپرس از زیرساخت IRNoti.', 'irnoti-service' ) ),
 			'health'     => array( __( 'سلامت سیستم', 'irnoti-service' ), __( 'بررسی خودکار اتصال، دسترسی‌های کلید، ویجت، کارهای زمان‌بندی‌شده و افزونه‌های تداخلی.', 'irnoti-service' ) ),
@@ -261,6 +263,37 @@ class IRNoti_Admin {
 			submit_button( __( 'ذخیرهٔ هشدار', 'irnoti-service' ) );
 			echo '</form>';
 		}
+	}
+
+	private static function login_switches(): array {
+		return array(
+			'otp_login'              => __( 'ورود با موبایل فعال باشد', 'irnoti-service' ),
+			'auth_register'          => __( 'ثبت‌نام با موبایل (ساخت حساب جدید)', 'irnoti-service' ),
+			'auth_ask_name'          => __( 'هنگام ثبت‌نام نام و نام خانوادگی پرسیده شود', 'irnoti-service' ),
+			'auth_ask_email'         => __( 'فیلد ایمیل (اختیاری) در ثبت‌نام', 'irnoti-service' ),
+			'auth_password'          => __( 'ورود با موبایل و رمز عبور و بازیابی رمز با پیامک', 'irnoti-service' ),
+			'auth_popup'             => __( 'پاپ‌آپ ورود روی همهٔ صفحه‌ها (لینک #irnoti-login)', 'irnoti-service' ),
+			'auth_woo'               => __( 'فرم ورود در حساب کاربری و تسویه‌حساب ووکامرس', 'irnoti-service' ),
+			'auth_woo_only'          => __( 'فرم ورود پیش‌فرض ووکامرس پنهان شود', 'irnoti-service' ),
+			'auth_checkout_required' => __( 'خرید فقط پس از ورود با موبایل (نیازمند گزینهٔ ووکامرس)', 'irnoti-service' ),
+			'auth_wplogin'           => __( 'فرم موبایل در صفحهٔ wp-login.php', 'irnoti-service' ),
+			'auth_digits_match'      => __( 'کاربرانِ افزونهٔ دیجیتس با همان شماره وارد شوند', 'irnoti-service' ),
+			'auth_billing_match'     => __( 'کاربران قدیمی با شمارهٔ صورتحساب ووکامرس وارد شوند', 'irnoti-service' ),
+		);
+	}
+
+	public static function tab_login(): void {
+		self::form_open( 'login' );
+		echo '<table class="form-table">';
+		foreach ( self::login_switches() as $k => $label ) {
+			self::row( '', self::switch( $k, (bool) IRNoti_Settings::get( $k ), $label ), 'auth_billing_match' === $k ? __( 'شمارهٔ صورتحساب تأیید نشده است؛ اگر مشتری شماره را اشتباه وارد کرده باشد، صاحب آن شماره می‌تواند وارد حسابش شود. مدیران و کارکنان از این راه وارد نمی‌شوند.', 'irnoti-service' ) : '' );
+		}
+		self::row( __( 'آدرس پس از ورود', 'irnoti-service' ), self::input( 'auth_redirect', (string) IRNoti_Settings::get( 'auth_redirect' ), 'url' ), __( 'خالی = همان صفحه.', 'irnoti-service' ) );
+		self::row( __( 'الگوی OTP (اختیاری)', 'irnoti-service' ), self::input( 'otp_pattern', (string) IRNoti_Settings::get( 'otp_pattern' ) ), __( 'کد الگو؛ پارامتر code به آن داده می‌شود. خالی = پیامک متنی.', 'irnoti-service' ) );
+		self::row( __( 'سقف کد در روز', 'irnoti-service' ), self::input( 'otp_daily_cap', (string) IRNoti_Settings::get( 'otp_daily_cap' ), 'number' ), __( 'سقف کل سایت؛ جلوی خالی شدن اعتبار پیامک با درخواست‌های ساختگی را می‌گیرد.', 'irnoti-service' ) );
+		echo '</table>';
+		submit_button( __( 'ذخیره', 'irnoti-service' ) );
+		echo '</form><h2>' . esc_html__( 'شورت‌کدها', 'irnoti-service' ) . '</h2><p><code dir="ltr">[irnoti_login]</code> ' . esc_html__( 'فرم ورود و ثبت‌نام', 'irnoti-service' ) . '</p><p><code dir="ltr">[irnoti_login_button]</code> ' . esc_html__( 'دکمهٔ بازکنندهٔ پاپ‌آپ', 'irnoti-service' ) . '</p><p><code dir="ltr">[irnoti_mobile_verify]</code> ' . esc_html__( 'تأیید شمارهٔ کاربر وارد شده', 'irnoti-service' ) . '</p>';
 	}
 
 	public static function tab_widget(): void {
@@ -687,9 +720,22 @@ class IRNoti_Admin {
 				IRNoti_Settings::update( array(
 					'sms_line_id'  => sanitize_text_field( $p['sms_line_id'] ?? '' ),
 					'sms_admin_to' => sanitize_text_field( $p['sms_admin_to'] ?? '' ),
-					'otp_login'    => empty( $p['otp_login'] ) ? 0 : 1,
-					'otp_pattern'  => sanitize_text_field( $p['otp_pattern'] ?? '' ),
+					'sms_optin'    => empty( $p['sms_optin'] ) ? 0 : 1,
+					'stock_notify' => empty( $p['stock_notify'] ) ? 0 : 1,
+					'stock_text'   => sanitize_textarea_field( $p['stock_text'] ?? '' ),
+					'sale_text'    => sanitize_textarea_field( $p['sale_text'] ?? '' ),
 				) );
+				break;
+			case 'login':
+				$values = array(
+					'otp_pattern'   => sanitize_text_field( $p['otp_pattern'] ?? '' ),
+					'otp_daily_cap' => max( 1, (int) IRNoti_SMS::digits( (string) ( $p['otp_daily_cap'] ?? '300' ) ) ),
+					'auth_redirect' => esc_url_raw( $p['auth_redirect'] ?? '' ),
+				);
+				foreach ( array_keys( self::login_switches() ) as $k ) {
+					$values[ $k ] = empty( $p[ $k ] ) ? 0 : 1;
+				}
+				IRNoti_Settings::update( $values );
 				break;
 			case 'bot':
 				IRNoti_Settings::update( array( 'bot_id' => preg_replace( '/\D/', '', (string) ( $p['bot_id'] ?? '' ) ), 'bot_auto_sync' => empty( $p['bot_auto_sync'] ) ? 0 : 1, 'bot_pull_orders' => empty( $p['bot_pull_orders'] ) ? 0 : 1 ) );
