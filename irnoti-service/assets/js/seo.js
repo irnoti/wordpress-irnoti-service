@@ -76,6 +76,20 @@
   if (box) {
     var postId = box.getAttribute('data-post'), type = box.getAttribute('data-type'), aiOn = box.getAttribute('data-ai') === '1';
     var kwIn = $('irnoti-seo-kw'), descIn = $('irnoti-seo-desc'), out = $('irnoti-ai-out');
+    var titleIn = $('irnoti-seo-title');
+    var snippet = function () {
+      if (!titleIn) return;
+      var t = titleIn.value.trim();
+      if (!t) {
+        t = titleIn.getAttribute('data-tpl').replace('%title%', ed.get('title')).replace('%sitename%', titleIn.getAttribute('data-site')).replace(/%(page|tagline)%/g, '')
+          .split('%sep%').map(function (p) { return p.trim(); }).filter(Boolean).join(' ' + titleIn.getAttribute('data-sep') + ' ');
+      }
+      titleIn.placeholder = titleIn.value ? '' : t;
+      $('irnoti-seo-title-count').textContent = '(' + t.length + ')';
+      $('irnoti-snip-title').textContent = t.length > 60 ? t.slice(0, 60) + '…' : t;
+      var d = descIn.value.trim();
+      $('irnoti-snip-desc').textContent = d ? (d.length > 160 ? d.slice(0, 160) + '…' : d) : 'توضیحی ننوشته‌اید؛ از ابتدای متن ساخته می‌شود.';
+    };
     var GRADE = { good: 'ok', mid: 'warn', low: 'bad' };
 
     var render = function (d) {
@@ -97,7 +111,7 @@
     var state = function (extra) {
       var d = {
         post_id: postId, type: type, title: ed.get('title'), content: ed.get('content'), slug: ed.get('slug'),
-        has_thumb: ed.get('thumb') ? '1' : '', kw: kwIn.value, desc: descIn.value
+        has_thumb: ed.get('thumb') ? '1' : '', kw: kwIn.value, desc: descIn.value, seo_title: titleIn ? titleIn.value : ''
       };
       Object.keys(extra || {}).forEach(function (k) { d[k] = extra[k]; });
       return d;
@@ -109,11 +123,16 @@
     $('irnoti-seo-recheck').addEventListener('click', recheck);
     var count = function () { $('irnoti-seo-desc-count').textContent = '(' + descIn.value.length + ')'; };
     descIn.addEventListener('input', count); count();
+    if (titleIn) {
+      titleIn.addEventListener('input', snippet); descIn.addEventListener('input', snippet); snippet();
+      if (gb) { var last = ed.get('title'); wpd.subscribe(function () { var now = ed.get('title'); if (now !== last) { last = now; snippet(); } }); }
+      else if ($('title')) { $('title').addEventListener('input', snippet); }
+    }
 
     // Apply into the editor. With Yoast / Rank Math the value is also written to their meta and their input is filled.
     var third = C.store !== 'own';
     var setMeta = function (which, value) {
-      (which === 'kw' ? kwIn : descIn).value = value; count();
+      (which === 'kw' ? kwIn : descIn).value = value; count(); snippet();
       if (third) {
         post('meta', { post_id: postId, which: which, value: value });
         var names = which === 'kw' ? ['yoast_wpseo_focuskw', 'yoast_wpseo_focuskw_text_input', 'rank_math_focus_keyword'] : ['yoast_wpseo_metadesc', 'rank_math_description'];
@@ -124,7 +143,7 @@
       }
     };
     var applyTo = {
-      title: function (v) { ed.set('title', v); },
+      title: function (v) { if (titleIn) { titleIn.value = v; snippet(); } else { ed.set('title', v); } },
       meta: function (v) { setMeta('desc', v); },
       keyword: function (v) { setMeta('kw', v); },
       excerpt: function (v) { ed.set('excerpt', v); }

@@ -1,5 +1,31 @@
 (function () {
   'use strict';
+
+  // Character counter under a title or description field.
+  document.querySelectorAll('[data-count]').forEach(function (f) {
+    var max = +f.getAttribute('data-count'), out = document.createElement('small');
+    out.className = 'irn-counter';
+    var draw = function () { out.textContent = f.value.length.toLocaleString('fa-IR') + ' / ' + max.toLocaleString('fa-IR'); out.classList.toggle('over', f.value.length > max); };
+    f.after(out); f.addEventListener('input', draw); draw();
+  });
+
+  // Import in batches, so a large site never hits the server's time limit.
+  document.querySelectorAll('.irn-import-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var st = b.parentNode.querySelector('.irn-import-status'), written = 0;
+      b.disabled = true;
+      (function next(after) {
+        var fd = new FormData();
+        fd.append('action', 'irnoti_seo_import'); fd.append('nonce', IRNOTI.syncNonce); fd.append('source', b.getAttribute('data-source')); fd.append('after', after);
+        fetch(IRNOTI.ajax, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (r) {
+          if (!r.success) throw new Error((r.data && r.data.message) || 'خطا');
+          written += r.data.written;
+          st.textContent = written.toLocaleString('fa-IR') + ' فیلد منتقل شد' + (r.data.done ? ' ✔' : '…');
+          if (!r.data.done) next(r.data.after);
+        }).catch(function (e) { st.textContent = e.message || 'اتصال برقرار نشد.'; b.disabled = false; });
+      })(0);
+    });
+  });
   var $ = function (id) { return document.getElementById(id); };
   var fmt = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'short', timeStyle: 'short' }); // Jalali display; API values stay Gregorian ISO.
 

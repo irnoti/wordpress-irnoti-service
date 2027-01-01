@@ -6,6 +6,7 @@ class IRNoti_Admin_SEO {
 	const NONCE    = 'irnoti_seo';
 	const PER_PAGE = 20;
 	const SCAN_BATCH = 25;
+	const SEPARATORS = array( '|', '-', '–', '—', '·', '»', '«' );
 
 	public static function init(): void {
 		add_action( 'add_meta_boxes', array( __CLASS__, 'add_box' ) );
@@ -19,9 +20,8 @@ class IRNoti_Admin_SEO {
 	/* ------------------------------------------------------------------ assets */
 
 	public static function assets( string $hook ): void {
-		$tab    = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'overview'; // phpcs:ignore WordPress.Security.NonceVerification
 		$on_box = in_array( $hook, array( 'post.php', 'post-new.php' ), true ) && self::box_screen();
-		$on_tab = 'toplevel_page_' . IRNoti_Admin::SLUG === $hook && 'content' === $tab;
+		$on_tab = IRNoti_Nav::is_ours( $hook ) && 'content' === IRNoti_Nav::current();
 		if ( ! $on_box && ! $on_tab ) {
 			return;
 		}
@@ -47,10 +47,14 @@ class IRNoti_Admin_SEO {
 			IRNoti_Settings::update( array(
 				'seo_post_types'  => $types ?: array( 'post' ),
 				'seo_tone'        => in_array( $p['seo_tone'] ?? '', array( 'professional', 'friendly', 'sales', 'educational' ), true ) ? $p['seo_tone'] : 'professional',
-				'seo_meta_output' => empty( $p['seo_meta_output'] ) ? 0 : 1,
-				'ai_model'        => preg_replace( '/[^A-Za-z0-9._:\/\-]/', '', (string) ( $p['ai_model'] ?? '' ) ),
 			) );
 		}
+	}
+
+	/** A title template keeps its %variables%, which sanitize_text_field() would strip as percent-encoded bytes. */
+	public static function template_value( array $p, string $key ): string {
+		$v = trim( (string) preg_replace( '/[\x00-\x1F\x7F]+/u', ' ', wp_strip_all_tags( (string) wp_unslash( $p[ $key ] ?? '' ) ) ) );
+		return '' !== $v ? mb_substr( $v, 0, 200 ) : (string) IRNoti_Settings::defaults()[ $key ];
 	}
 
 	/** Public post types the tools can work on: slug => label. */
@@ -67,7 +71,7 @@ class IRNoti_Admin_SEO {
 	/* ------------------------------------------------------------------ content tab */
 
 	private static function url( array $extra = array() ): string {
-		return add_query_arg( array_merge( array( 'page' => IRNoti_Admin::SLUG, 'tab' => 'content' ), $extra ), admin_url( 'admin.php' ) );
+		return IRNoti_Nav::url( 'content', $extra );
 	}
 
 	public static function render_tab(): void {
@@ -113,7 +117,7 @@ class IRNoti_Admin_SEO {
 		$q = new WP_Query( $args );
 
 		echo '<h2>' . esc_html__( 'نوشته‌ها، محصولات و برگه‌ها', 'irnoti-service' ) . '</h2>';
-		echo '<form method="get" class="irnseo-filter"><input type="hidden" name="page" value="' . esc_attr( IRNoti_Admin::SLUG ) . '"><input type="hidden" name="tab" value="content">';
+		echo '<form method="get" class="irnseo-filter"><input type="hidden" name="page" value="' . esc_attr( IRNoti_Nav::page( 'content' ) ) . '">';
 		echo '<select name="ptype"><option value="">' . esc_html__( 'همهٔ انواع', 'irnoti-service' ) . '</option>';
 		foreach ( $types as $t ) {
 			printf( '<option value="%s" %s>%s</option>', esc_attr( $t ), selected( $type, $t, false ), esc_html( $all[ $t ] ?? $t ) );
@@ -186,8 +190,6 @@ class IRNoti_Admin_SEO {
 			$mopt .= sprintf( '<option value="%s" %s>%s</option>', esc_attr( $m ), selected( (string) IRNoti_Settings::get( 'ai_model' ), $m, false ), esc_html( $m ) );
 		}
 		echo '<tr><th>' . esc_html__( 'مدل هوش مصنوعی', 'irnoti-service' ) . '</th><td><select name="ai_model">' . $mopt . '</select><p class="description">' . esc_html__( 'فهرست مدل‌ها و ضریب هزینه در پنل IRNoti ← هوش مصنوعی است.', 'irnoti-service' ) . '</p></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
-		$own = 'own' === IRNoti_SEO::store();
-		echo '<tr><th>' . esc_html__( 'تگ توضیحات متا', 'irnoti-service' ) . '</th><td><label class="irn-switch"><input type="checkbox" name="seo_meta_output" value="1" ' . checked( 1, (int) IRNoti_Settings::get( 'seo_meta_output' ), false ) . ( $own ? '' : ' disabled' ) . '><span class="irn-track"></span><span class="irn-switch-label">' . esc_html__( 'چاپ meta description در سایت', 'irnoti-service' ) . '</span></label><p class="description">' . esc_html( $own ? __( 'افزونهٔ سئوی دیگری فعال نیست؛ IRNoti توضیحات متا را در head چاپ می‌کند.', 'irnoti-service' ) : sprintf( /* translators: %s: plugin name */ __( 'افزونهٔ %s فعال است؛ توضیحات و کلمهٔ کلیدی در همان ذخیره می‌شود و چاپ تگ با خود آن است.', 'irnoti-service' ), 'yoast' === IRNoti_SEO::store() ? 'Yoast SEO' : 'Rank Math' ) ) . '</p></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '</table>';
 		submit_button( __( 'ذخیرهٔ تنظیمات', 'irnoti-service' ) );
 		echo '</form>';
@@ -209,8 +211,17 @@ class IRNoti_Admin_SEO {
 		wp_nonce_field( 'irnoti_seo_box', 'irnoti_seo_box_nonce' );
 		printf( '<div id="irnoti-seo-box" class="irnseo" dir="rtl" data-post="%d" data-ai="%d" data-type="%s" data-init="%s">', (int) $post->ID, $ai ? 1 : 0, esc_attr( $post->post_type ), esc_attr( (string) wp_json_encode( self::pack( $res ) ) ) );
 		echo '<div class="irnseo-top"><div class="irnseo-score" id="irnoti-seo-score"></div><div class="irnseo-fields">';
+		$own  = 'own' === IRNoti_SEO::store() && '' === IRNoti_SEO::external();
+		if ( $own ) {
+			$title = (string) get_post_meta( $post->ID, IRNoti_SEO_Head::TITLE, true );
+			echo '<div class="irnseo-snippet" dir="auto"><small dir="ltr" id="irnoti-snip-url">' . esc_html( (string) get_permalink( $post ) ) . '</small><b id="irnoti-snip-title"></b><span id="irnoti-snip-desc"></span></div>';
+			echo '<label>' . esc_html__( 'عنوان سئو', 'irnoti-service' ) . ' <small id="irnoti-seo-title-count"></small><input type="text" id="irnoti-seo-title" name="irnoti_seo_title" value="' . esc_attr( $title ) . '" data-tpl="' . esc_attr( (string) IRNoti_Settings::get( 'seo_title_post' ) ) . '" data-sep="' . esc_attr( (string) IRNoti_Settings::get( 'seo_sep' ) ) . '" data-site="' . esc_attr( wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ) ) . '" dir="auto"></label>';
+		}
 		echo '<label>' . esc_html__( 'کلمهٔ کلیدی اصلی', 'irnoti-service' ) . '<input type="text" id="irnoti-seo-kw" name="irnoti_seo_kw" value="' . esc_attr( $kw ) . '"></label>';
 		echo '<label>' . esc_html__( 'توضیحات متا', 'irnoti-service' ) . ' <small id="irnoti-seo-desc-count"></small><textarea id="irnoti-seo-desc" name="irnoti_seo_desc" rows="2">' . esc_textarea( $desc ) . '</textarea></label>';
+		if ( $own ) {
+			self::render_box_advanced( $post );
+		}
 		echo '</div></div>';
 		echo '<p><button type="button" class="button" id="irnoti-seo-recheck">' . esc_html__( 'تحلیل دوباره', 'irnoti-service' ) . '</button></p><ul class="irnseo-checks" id="irnoti-seo-checks"></ul>';
 		if ( $ai ) {
@@ -237,6 +248,26 @@ class IRNoti_Admin_SEO {
 		echo '</div>';
 	}
 
+	private static function render_box_advanced( WP_Post $post ): void {
+		if ( ! IRNoti_SEO_Head::active() ) {
+			echo '<p class="description">' . esc_html__( '«سئوی پایه» خاموش است؛ عنوان سئو، noindex و canonical تا روشن‌شدن آن در سایت اثر ندارند (محتوا و سئو ← تنظیمات).', 'irnoti-service' ) . '</p>';
+		}
+		echo '<details class="irnseo-adv"><summary>' . esc_html__( 'پیشرفته', 'irnoti-service' ) . '</summary>';
+		echo '<label><input type="checkbox" name="irnoti_seo_noindex" value="1" ' . checked( '1', (string) get_post_meta( $post->ID, IRNoti_SEO_Head::NOINDEX, true ), false ) . '> ' . esc_html__( 'در نتایج جستجو نیاید (noindex)', 'irnoti-service' ) . '</label>';
+		echo '<label>' . esc_html__( 'نشانی canonical (اگر نسخهٔ اصلی جای دیگری است)', 'irnoti-service' ) . '<input type="url" name="irnoti_seo_canonical" value="' . esc_attr( (string) get_post_meta( $post->ID, IRNoti_SEO_Head::CANONICAL, true ) ) . '" dir="ltr"></label>';
+		echo '<label>' . esc_html__( 'تصویر شبکه‌های اجتماعی (خالی = تصویر شاخص)', 'irnoti-service' ) . '<input type="url" name="irnoti_seo_image" value="' . esc_attr( (string) get_post_meta( $post->ID, IRNoti_SEO_Head::IMAGE, true ) ) . '" dir="ltr"></label>';
+		echo '</details>';
+	}
+
+	/** An empty value removes the row, so «has noindex» stays a simple exists check for the sitemap. */
+	private static function put( int $post_id, string $key, string $value ): void {
+		if ( '' === $value ) {
+			delete_post_meta( $post_id, $key );
+		} else {
+			update_post_meta( $post_id, $key, wp_slash( $value ) );
+		}
+	}
+
 	public static function save_box( int $post_id, $post ): void {
 		if ( ! isset( $_POST['irnoti_seo_box_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['irnoti_seo_box_nonce'] ) ), 'irnoti_seo_box' ) || ! current_user_can( 'edit_post', $post_id ) || wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) ) {
 			return;
@@ -244,8 +275,19 @@ class IRNoti_Admin_SEO {
 		if ( 'own' !== IRNoti_SEO::store() ) {
 			return; // Yoast / Rank Math save their own fields; ours are display + AI helpers only.
 		}
+		// The title field is absent while another SEO plugin is active; what was stored before is then left alone.
+		if ( isset( $_POST['irnoti_seo_title'] ) ) {
+			self::put( $post_id, IRNoti_SEO_Head::TITLE, sanitize_text_field( wp_unslash( (string) $_POST['irnoti_seo_title'] ) ) );
+			self::put( $post_id, IRNoti_SEO_Head::NOINDEX, empty( $_POST['irnoti_seo_noindex'] ) ? '' : '1' );
+			foreach ( array( IRNoti_SEO_Head::CANONICAL => 'irnoti_seo_canonical', IRNoti_SEO_Head::IMAGE => 'irnoti_seo_image' ) as $key => $field ) {
+				self::put( $post_id, $key, esc_url_raw( trim( (string) wp_unslash( $_POST[ $field ] ?? '' ) ), array( 'http', 'https' ) ) );
+			}
+		}
 		IRNoti_SEO::set_meta( $post_id, 'desc', wp_unslash( (string) ( $_POST['irnoti_seo_desc'] ?? '' ) ) );
 		IRNoti_SEO::set_meta( $post_id, 'kw', wp_unslash( (string) ( $_POST['irnoti_seo_kw'] ?? '' ) ) );
+		if ( $post instanceof WP_Post ) {
+			IRNoti_SEO::analyze_post( $post );
+		}
 	}
 
 	/** JSON-ready analysis for the browser. */
@@ -296,6 +338,7 @@ class IRNoti_Admin_SEO {
 		};
 		return array(
 			'title'     => sanitize_text_field( $g( 'title' ) ),
+			'seo_title' => sanitize_text_field( $g( 'seo_title' ) ),
 			'content'   => mb_substr( wp_kses_post( $g( 'content' ) ), 0, 200000 ),
 			'desc'      => sanitize_text_field( $g( 'desc' ) ),
 			'kw'        => sanitize_text_field( $g( 'kw' ) ),

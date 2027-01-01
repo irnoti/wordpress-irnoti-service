@@ -28,8 +28,36 @@ msgstr ""
 msgid "%1$s کلمه؛ حداقل پیشنهادی %2$s."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "%s اصلاح دیگر در پلن حرفه‌ای همین دامنه دیده می‌شود."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "%s خوب"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "%s ریال"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "%s صفحه داده دارد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "%s ضعیف"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "%s فعال است؛ تا غیرفعال نشود خاموش می‌ماند"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "%s فعال است؛ تا وقتی فعال باشد IRNoti هیچ تگ سئویی در سایت چاپ نمی‌کند. برای جابه‌جایی: از «انتقال و ابزارها» داده‌ها را وارد کنید و بعد آن افزونه را غیرفعال کنید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "%s قابل‌بهبود"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -40,11 +68,15 @@ msgstr ""
 msgid "%s مورد"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "%s مورد ذخیره شد."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-seo.php
 msgid "%s نویسه؛ مقدار مناسب ۷۰ تا ۱۶۰."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-seo.php
+#: irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "(بدون عنوان)"
 msgstr ""
 
@@ -72,7 +104,7 @@ msgstr ""
 msgid "IRNoti: %s"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
 msgid "VoIP و سافت‌فون"
 msgstr ""
 
@@ -80,8 +112,20 @@ msgstr ""
 msgid "[%s] موجودی IRNoti رو به اتمام است"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "«سئوی پایه» خاموش است و تنظیم‌های این بخش هنوز در سایت اثر ندارند."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-seo.php
+msgid "«سئوی پایه» خاموش است؛ عنوان سئو، noindex و canonical تا روشن‌شدن آن در سایت اثر ندارند (محتوا و سئو ← تنظیمات)."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "آخرین ارتباط: %s"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "آخرین بار"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -140,7 +184,7 @@ msgstr ""
 msgid "آمار کامل بازدیدکنندگان"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-seo.php
+#: irnoti-service/includes/class-irnoti-admin-seo.php irnoti-service/includes/class-irnoti-setup.php
 msgid "آموزشی"
 msgstr ""
 
@@ -173,7 +217,7 @@ msgid "آیا وب‌هوک‌ها Retry و Replay دارند؟"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
-msgid "ابتدا در تب «اتصال» کلید API را وارد کنید."
+msgid "ابتدا در بخش «اتصال» کلید API را وارد کنید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
@@ -192,12 +236,16 @@ msgstr ""
 msgid "ابزارهای هوش مصنوعی"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-health.php irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-health.php irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php irnoti-service/includes/class-irnoti-setup.php
 msgid "اتصال"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "اتصال API"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "اتصال استودیو"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php irnoti-service/includes/class-irnoti-admin.php
@@ -212,8 +260,8 @@ msgstr ""
 msgid "اتصال به IRNoti برقرار نیست: کلید API نامعتبر است."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
-msgid "اتصال به گزارش و رتبهٔ سایت در IRNoti: سلامت وردپرس خودکار خوانده می‌شود و تغییرهای سئوی تأییدشده اعمال می‌شود."
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "اتصال به حساب IRNoti (اختیاری)"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -236,16 +284,32 @@ msgstr ""
 msgid "اجرای دوباره"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "اجرای دوبارهٔ راه‌اندازی"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "اختیاری: در تب «رتبهٔ سایت» توکن را وارد کنید تا سلامت سایت خوانده شود و تغییرهای سئوی تأییدشده اعمال شود."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "ادامه"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "ادعا نشده"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ادعای مالکیت با یک کلیک"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-setup.php
 msgid "ادعای مالکیت سایت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "ارتباط با مشتری"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -292,7 +356,7 @@ msgstr ""
 msgid "ارسال ناموفق ۵ بار دیگر تکرار می‌شود و رویداد تحویل‌شده یا ناموفق را می‌توانید از پنل دوباره بفرستید."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-sms.php
+#: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-nav.php
 msgid "ارسال و گزارش"
 msgstr ""
 
@@ -308,12 +372,28 @@ msgstr ""
 msgid "ارسال‌های اخیر"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-admin.php
 msgid "از"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "از صفحهٔ"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "از نشانی"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
-msgid "از پنل IRNoti ← کلیدهای API بسازید. scopeهای لازم: sms.send، sms.read، email.send، email.read، bot.read، bot.send؛ برای نمایش موجودی: wallet.read و ai.read؛ برای محتوا و سئو با هوش مصنوعی: ai.read، ai.chat و ai.image."
+msgid "از پنل IRNoti ← کلیدهای API بسازید. scopeهای لازم: sms.send، sms.read، email.send، email.read، bot.read، bot.send؛ برای نمایش موجودی: wallet.read و ai.read؛ برای محتوا و سئو با هوش مصنوعی: ai.read، ai.chat و ai.image؛ برای رتبهٔ سایت: rank.claim و rank.content."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "از ۱۰۰"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "استفاده"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -348,6 +428,10 @@ msgstr ""
 msgid "افزایش اعتبار"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "افزودن"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "افزونه را به آخرین نسخه به‌روز کنید."
 msgstr ""
@@ -356,16 +440,8 @@ msgstr ""
 msgid "افزونه را یک بار غیرفعال و فعال کنید."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-seo.php
-msgid "افزونهٔ %s فعال است؛ توضیحات و کلمهٔ کلیدی در همان ذخیره می‌شود و چاپ تگ با خود آن است."
-msgstr ""
-
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "افزونهٔ تداخلی شناخته‌شده‌ای پیدا نشد"
-msgstr ""
-
-#: irnoti-service/includes/class-irnoti-admin-seo.php
-msgid "افزونهٔ سئوی دیگری فعال نیست؛ IRNoti توضیحات متا را در head چاپ می‌کند."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
@@ -404,6 +480,18 @@ msgstr ""
 msgid "الگوی OTP (اختیاری)"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "الگوی دسته و برچسب"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "الگوی نوشته، برگه و محصول"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "امتیاز"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "امتیاز سئو"
 msgstr ""
@@ -416,15 +504,51 @@ msgstr ""
 msgid "امتیاز سئو، بهینه‌سازی، تصویر و ترندها"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "امتیاز سئوی محتوا"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "امتیاز سلامت سایت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "امتیاز منصفانهٔ کل"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "امتیاز و مالکیت"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "امتیاز و مشکلات سئوی نوشته‌ها، محصولات و برگه‌ها، بهینه‌سازی و تولید متن و تصویر با IRNoti، و ترندهای روز."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-seo.php
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "امتیاز و هوش مصنوعی"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "امتیاز، رتبه، ادعای مالکیت و بررسی کل سایت در IRNoti."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "انتقال"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "انتقال از افزونهٔ سئوی قبلی"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
+msgid "انتقال و ابزارها"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "انجام شد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "انواع محتوا"
 msgstr ""
 
@@ -444,6 +568,10 @@ msgstr ""
 msgid "اگر روشن باشد، وقتی با حساب مدیر وارد شده‌اید ویجت را نمی‌بینید. برای آزمایش خاموشش کنید یا در پنجرهٔ ناشناس سایت را باز کنید."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "اگر قالب شما خودش این تگ‌ها را می‌گذارد، یکی از دو طرف را خاموش کنید."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "اگر یک درخواست ناموفق شود"
 msgstr ""
@@ -460,7 +588,7 @@ msgstr ""
 msgid "ایران ناتیفیکیشن · پیامک، ربات، ایمیل و VoIP"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-sms-rules.php
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-sms-rules.php irnoti-service/includes/class-irnoti-nav.php
 msgid "ایمیل"
 msgstr ""
 
@@ -496,12 +624,48 @@ msgstr ""
 msgid "این افزونه ممکن است اسکریپت‌های بیرونی را تأخیری، کپی یا مسدود کند. دامنهٔ api.irnoti.com را در «استثناها\/عدم بهینه‌سازی» آن بگذارید و اگر در فهرست «مسدود\/کند» آن آمده، حذفش کنید؛ بعد کشش را پاک کنید."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-site-claim.php
+msgid "این امکان هنوز روی سرور IRNoti فعال نیست یا سایت سنجیده نشده است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-seo-terms.php
+msgid "این بایگانی در نتایج جستجو نیاید (noindex)"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "این توکن برای سایت دیگری ساخته شده است."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-redirects.php
+msgid "این دو ریدایرکت یک حلقهٔ بی‌پایان می‌سازند."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "این ریدایرکت حذف شود؟"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "این سایت به نام حساب دیگری ثبت است"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "این سایت را به نام خودتان ادعا کنید"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "این سایت هنوز سنجیده نشده است. با ادعای مالکیت، اندازه‌گیری شروع می‌شود."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-redirects.php
+msgid "این صفحه برای همیشه حذف شده است."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "این قانون اجرا شود"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ایندکس نشود"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -510,6 +674,14 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "با Yoast SEO و Rank Math در همان فیلدهای خودشان نوشته می‌شود. با All in One SEO تغییری اعمال نمی‌شود."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "با تغییر نشانی صفحه، لینک قدیمی نشکند"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "با تغییر نشانی یک صفحهٔ منتشرشده، ریدایرکت آن خودکار ساخته می‌شود."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -532,8 +704,28 @@ msgstr ""
 msgid "باید از دامنهٔ تأییدشده در IRNoti باشد."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "بایگانی تاریخی"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "بایگانی تاریخی ایندکس نشود"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "بایگانی نویسنده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "بایگانی نویسنده ایندکس نشود"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "بدون اشتراک؛ پرداخت به‌ازای ارسال از کیف پول"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "بدون ذخیرهٔ IP بازدیدکننده"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-promo.php
@@ -548,8 +740,16 @@ msgstr ""
 msgid "برای حساب‌های تازه؛ کد و مهلت تخفیف در پنل نمایش داده می‌شود."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "برای دیدن امتیاز و ادعای مالکیت، کلید API حساب IRNoti را وارد کنید."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "برای رمزنگاری کلید API لازم است؛ از میزبان بخواهید افزونهٔ openssl را فعال کند."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "برای سایت تک‌نویسنده، محتوای تکراری است"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -573,11 +773,15 @@ msgid "برای نوع «الگو» یک الگو انتخاب کنید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
-msgid "بررسی تنظیمات اتصال"
+msgid "بررسی اتصال"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "بررسی خودکار اتصال، دسترسی‌های کلید، ویجت، کارهای زمان‌بندی‌شده و افزونه‌های تداخلی."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "بررسی دستهٔ بعدی"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -596,6 +800,14 @@ msgstr ""
 msgid "بررسی ویجت"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "بررسی پایهٔ سایت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "بررسی کل سایت"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-account.php
 msgid "بروزرسانی"
 msgstr ""
@@ -608,6 +820,10 @@ msgstr ""
 msgid "بعد از ۲۰ ارسال ناموفقِ پشت‌سرهم، وب‌هوک غیرفعال می‌شود و باید در پنل دوباره روشنش کنید."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "بعداً"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "بله"
 msgstr ""
@@ -616,12 +832,24 @@ msgstr ""
 msgid "بله، با مهلت ۶ ماه"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "به"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "به سرور IRNoti وصل نشد."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-site-claim.php
+msgid "به سقف درخواست یا سقف ماهانهٔ پلن رسیده‌اید؛ کمی بعد دوباره تلاش کنید."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-seo.php
 msgid "به منبع معتبر بیرونی لینک نداده است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "به نشانی"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
@@ -634,6 +862,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "به‌روزرسانی: %s"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "بگذارید هوش مصنوعی بنویسد"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -720,6 +952,14 @@ msgstr ""
 msgid "تصویر شاخص ندارد؛ برای اشتراک‌گذاری و نتایج تصویری لازم است (می‌توانید با هوش مصنوعی بسازید)."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-seo.php
+msgid "تصویر شبکه‌های اجتماعی (خالی = تصویر شاخص)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "تصویر پیش‌فرض اشتراک"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "تعداد اقلام"
 msgstr ""
@@ -768,7 +1008,7 @@ msgstr ""
 msgid "تنظیم نشده"
 msgstr ""
 
-#: irnoti-service/irnoti-service.php irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/irnoti-service.php irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
 msgid "تنظیمات"
 msgstr ""
 
@@ -776,7 +1016,11 @@ msgstr ""
 msgid "تنظیمات محتوا و سئو"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-seo.php irnoti-service/includes/class-irnoti-admin-seo.php
+#: irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-setup.php
+msgid "توضیحات صفحهٔ اصلی"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-seo.php irnoti-service/includes/class-irnoti-admin-seo.php irnoti-service/includes/class-irnoti-seo-terms.php
 msgid "توضیحات متا"
 msgstr ""
 
@@ -824,12 +1068,20 @@ msgstr ""
 msgid "تکرارها بعد از ۱ دقیقه، ۵ دقیقه، ۳۰ دقیقه، ۲ ساعت و ۶ ساعت انجام می‌شوند (جمعاً ۶ تلاش، حدود ۸ ساعت و نیم)."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-seo.php
-msgid "تگ توضیحات متا"
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "تگ description چاپ شود"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "تیک‌خورده‌ها از نقشهٔ سایت و نتایج جستجو بیرون می‌مانند."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "ثانیه"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-setup.php
+msgid "ثبت خطاهای ۴۰۴"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php
@@ -848,8 +1100,20 @@ msgstr ""
 msgid "جایگاه پیش‌نمایش"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "جداکننده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-setup.php
+msgid "جداکنندهٔ عنوان"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "جدیدترین"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-breadcrumbs.php
+msgid "جستجو"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
@@ -858,6 +1122,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "جعبهٔ «دستیار سئو IRNoti» در صفحهٔ ویرایش این انواع نمایش داده می‌شود."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "حالا امتیاز محتوا را ببینید و مالکیت سایت را در رتبه‌بندی IRNoti ادعا کنید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-seo.php
@@ -884,12 +1152,24 @@ msgstr ""
 msgid "حداقل وردپرس 6.3 لازم است."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-sms.php
+#: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-admin-suite.php
 msgid "حذف"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "حذف شد."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "حذف شود؟"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "حذف‌شده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "حساب شما وصل است"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
@@ -900,12 +1180,24 @@ msgstr ""
 msgid "حساب‌های SIP"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "خالی = «خانه»"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "خالی = ایمیل مدیر سایت."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-seo-terms.php
+msgid "خالی بماند، از الگوی عنوان ساخته می‌شود."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "خاموش"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-breadcrumbs.php
+msgid "خانه"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -940,6 +1232,10 @@ msgstr ""
 msgid "خطا: %s"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "خطاهای ۴۰۴"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "خطوط و گزارش پیامک"
 msgstr ""
@@ -964,8 +1260,20 @@ msgstr ""
 msgid "خیر"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "دائمی"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-seo.php
 msgid "داخل متن تگ H1 هست؛ قالب عنوان را خودش H1 می‌کند، در متن از H2 و H3 استفاده کنید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "داده‌ای پیدا نشد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "داده‌های Yoast SEO و Rank Math را بیاورید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
@@ -1000,6 +1308,18 @@ msgstr ""
 msgid "در صورت خطای API، ارسال به‌صورت خودکار با روش پیش‌فرض وردپرس انجام می‌شود."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "در نتایج جستجو"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-seo.php
+msgid "در نتایج جستجو نیاید (noindex)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "در هر دور چند صفحه از نقشهٔ سایت از بیرون خوانده و سنجیده می‌شود (پلن حرفه‌ای)."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "در پنل IRNoti ← استودیوی عامل ← «ویجت و نصب» کد پروژه (pj_…) را کپی کنید؛ چسباندن کد کامل نصب هم پذیرفته می‌شود. دامنهٔ سایت باید در پروژه مجاز و تأیید شده باشد."
 msgstr ""
@@ -1010,6 +1330,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "در پنل IRNoti ← کلیدهای API این دسترسی را به کلید بدهید (یا کلید تازه بسازید)."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "در یک جمله بگویید چه کار می‌کنید"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
@@ -1036,6 +1360,10 @@ msgstr ""
 msgid "دسترسی به سرور"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-site-claim.php
+msgid "دسترسی رد شد: کلید API باید دسترسی «رتبه سایت» را داشته باشد؛ بررسی کل سایت به پلن حرفه‌ای همین دامنه هم نیاز دارد."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "دسترسی ندارید."
 msgstr ""
@@ -1044,19 +1372,35 @@ msgstr ""
 msgid "دسترسی‌های کلید (scope)"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "دستهٔ بعدی بررسی شد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "دسته‌بندی‌ها"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "دستیار سئو و هوش مصنوعی IRNoti"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "دفعه"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "دوستانه"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ذخیره"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "ذخیره شد و اتصال برقرار است."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-admin.php
 msgid "ذخیره شد."
 msgstr ""
 
@@ -1076,6 +1420,10 @@ msgstr ""
 msgid "ذخیره و همگام‌سازی"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ذخیرهٔ تغییرات"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "ذخیرهٔ تنظیمات"
 msgstr ""
@@ -1092,6 +1440,10 @@ msgstr ""
 msgid "ذخیرهٔ هشدار"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ذخیرهٔ همهٔ این صفحه"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "راز امضای وب‌هوک"
 msgstr ""
@@ -1100,7 +1452,11 @@ msgstr ""
 msgid "راست"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "راه‌اندازی IRNoti"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-admin.php
 msgid "راه‌اندازی را کامل کنید"
 msgstr ""
 
@@ -1112,11 +1468,15 @@ msgstr ""
 msgid "ربات فروشگاهی"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
 msgid "ربات و محصولات"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-health.php irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "رتبه در میان همهٔ سایت‌ها"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-health.php irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
 msgid "رتبهٔ سایت"
 msgstr ""
 
@@ -1128,8 +1488,20 @@ msgstr ""
 msgid "رسمی و حرفه‌ای"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "رشد"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "رفتن به پیشخوان سئو"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "روش پرداخت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "روشن کنید"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1138,6 +1510,30 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "رویداد"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ریدایرکت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "ریدایرکت خودکار"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ریدایرکت خودکار با تغییر نامک"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ریدایرکت ذخیره شد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "ریدایرکت و ۴۰۴"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "ریدایرکت‌ها"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1150,6 +1546,22 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-seo.php
 msgid "زیرعنوان‌ها"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
+msgid "سئو IRNoti"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "سئوی سایت، محتوا و رتبه"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-setup.php
+msgid "سئوی پایه"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "سئوی پایه بدون حساب هم کار می‌کند. با کلید API پیشنهاد هوش مصنوعی، امتیاز و رتبهٔ سایت و پیامک فعال می‌شوند."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -1168,6 +1580,18 @@ msgstr ""
 msgid "ساخت خلاصه"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ساخت خودکار ریدایرکت خاموش است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ساخت ریدایرکت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "ساخت کلید API"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "سافت‌فون"
 msgstr ""
@@ -1176,12 +1600,32 @@ msgstr ""
 msgid "سالم"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "سامانه"
+msgstr ""
+
 #: irnoti-service/irnoti-service.php irnoti-service/includes/class-irnoti-admin.php
 msgid "سایت IRNoti"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "سایت با https کار می‌کند"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "سایت روی https نیست؛ ویجت و ورود با کد روی http ممکن است در مرورگرها محدود شود."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "سایت شما"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "سایت شما آماده است"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "سایت شما دربارهٔ چیست؟"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1212,8 +1656,12 @@ msgstr ""
 msgid "سفارش ووکامرس"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
 msgid "سلامت سیستم"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "سه اصلاح مهم"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php irnoti-service/includes/class-irnoti-account.php
@@ -1224,12 +1672,32 @@ msgstr ""
 msgid "شارژ کیف پول"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "شبکه‌های اجتماعی"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "شخصی و نمونه‌کار"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-account.php
 msgid "شرح"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "شرط‌ها"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "شروع"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "شروع انتقال"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "شرکت و خدمات"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
@@ -1268,6 +1736,30 @@ msgstr ""
 msgid "شهر"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "صفحه"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-breadcrumbs.php
+msgid "صفحه پیدا نشد"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-seo-head.php
+msgid "صفحهٔ %s"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "صفحهٔ بررسی‌شده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "صفحهٔ تحلیل‌شده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "صفحه‌های کم‌ارزش برای جستجو"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "ضبط تماس"
 msgstr ""
@@ -1276,8 +1768,16 @@ msgstr ""
 msgid "ضبط‌ها و پیام‌گیر"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ضعیف‌ترین صفحه‌ها را بهتر کنید"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-seo.php
 msgid "طول عنوان"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
+msgid "ظاهر در جستجو"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1292,8 +1792,48 @@ msgstr ""
 msgid "عنوان %s نویسه است؛ مقدار مناسب ۳۰ تا ۶۰."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-seo.php irnoti-service/includes/class-irnoti-seo-terms.php
+msgid "عنوان سئو"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "عنوان سئو (خالی = از الگو)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-setup.php
+msgid "عنوان صفحهٔ اصلی"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "عنوان و توضیحات"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "عنوان و توضیحات چند صفحه را یک‌جا بنویسید."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "عنوان و متا"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "عنوان، توضیحات، canonical و اسکیما در سایت گذاشته می‌شود"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "عنوان، توضیحات، canonical، کارت اشتراک و اسکیما"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "عنوان، توضیحات، canonical، کارت اشتراک و اسکیما را در سایت بگذار"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "عنوان، توضیحات، کارت اشتراک و مسیر راهنما."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "عنوان، توضیحات، کلمهٔ کلیدی، noindex، canonical و تصویر اشتراک از افزونهٔ قبلی کپی می‌شود. دادهٔ اصلی دست نمی‌خورد و چیزی که اینجا نوشته‌اید بازنویسی نمی‌شود."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-health.php irnoti-service/includes/class-irnoti-admin.php
@@ -1302,6 +1842,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-ai.php
 msgid "فایل دریافتی تصویر معتبر نیست."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "فروشگاه"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
@@ -1364,6 +1908,10 @@ msgstr ""
 msgid "فقط ما را صدا می‌زند: افزونه هیچ درگاه ورودی باز نمی‌کند و IRNoti نمی‌تواند وارد سایت شود؛ هر ساعت خود سایت خبر می‌دهد."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "فهرست"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "فهرست مدل‌ها و ضریب هزینه در پنل IRNoti ← هوش مصنوعی است."
 msgstr ""
@@ -1392,12 +1940,20 @@ msgstr ""
 msgid "قانون پیدا نشد."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "قبلی"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "قطع"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "قطع اتصال و حذف توکن از این سایت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "قوانین"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1414,6 +1970,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "لحن نوشتار"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "لوگو یا آیکن سایت تنظیم شده (برای اسکیما)"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1444,8 +2004,16 @@ msgstr ""
 msgid "لینکی به صفحات دیگر سایت ندارد."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "مالکیت این سایت تأیید شده است"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "مالکیت سایت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-redirects.php
+msgid "مبدأ و مقصد یکی است."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-account.php
@@ -1508,6 +2076,14 @@ msgstr ""
 msgid "متن پیامک"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "مثلاً: فروش قهوهٔ تازه‌برشت با ارسال یک‌روزه در تهران"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "محتوا"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-sms.php
 msgid "محتوا ذخیره نمی‌شود"
 msgstr ""
@@ -1517,11 +2093,11 @@ msgid "محتوا و سئو"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
-msgid "محتوا و سئو (AI)"
+msgid "محتوا و سئو با هوش مصنوعی"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
-msgid "محتوا و سئو با هوش مصنوعی"
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "محتوایی پیدا نشد."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
@@ -1576,6 +2152,10 @@ msgstr ""
 msgid "مسدود کن"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-breadcrumbs.php irnoti-service/includes/class-irnoti-nav.php
+msgid "مسیر راهنما"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "مسیرها، قواعد ورودی و ساختار پاسخ سرویس‌های اصلی پیامک و کیف پول در پلتفرم تست می‌شوند. این افزونه تست قرارداد با سرور واقعی ندارد."
 msgstr ""
@@ -1612,6 +2192,14 @@ msgstr ""
 msgid "منبع سفارش"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "منبع ناشناخته است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "مهم‌ترین اصلاح‌ها"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "موبایل"
 msgstr ""
@@ -1626,6 +2214,14 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "موبایل هر کاربر در پروفایلش ثبت می‌شود. ورود مدیران پیش‌فرض بسته است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-seo-terms.php
+msgid "موتورهای جستجو"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "موتورهای جستجو اجازهٔ ایندکس سایت را دارند"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php
@@ -1644,8 +2240,16 @@ msgstr ""
 msgid "موفقیت یعنی پاسخ ۲xx در کمتر از ۸ ثانیه؛ ریدایرکت دنبال نمی‌شود."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "موقت"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-seo.php
 msgid "میانگین %s کلمه در هر جمله؛ جمله‌ها را کوتاه‌تر کنید (زیر ۲۲)."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "میانگین امتیاز"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -1658,6 +2262,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "نام سایت"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "نام سایت، شعار، جملهٔ شما و عنوان چند صفحهٔ منتشرشده فرستاده می‌شود؛ از اعتبار حساب کم می‌شود 🪙"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
@@ -1674,6 +2282,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php
 msgid "نام نمایشی"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "نام پیوند خانه"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php
@@ -1720,12 +2332,48 @@ msgstr ""
 msgid "نزدیک‌ترین انقضا: %s"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "نشانی"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-seo.php
 msgid "نشانی (نامک)"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-seo.php
+msgid "نشانی canonical (اگر نسخهٔ اصلی جای دیگری است)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-redirects.php
+msgid "نشانی مبدأ معتبر نیست (صفحهٔ اصلی را نمی‌شود ریدایرکت کرد)."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-redirects.php
+msgid "نشانی مقصد را بنویسید (مسیری از همین سایت یا نشانی کامل با https)."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "نشانی پیدانشده‌ای ثبت نشده است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "نشانی ۴۰۴"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
-msgid "نمای کلی"
+msgid "نشانی‌های قدیمی را به صفحهٔ درست بفرستید و صفحه‌های پیدانشده را ببینید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-redirects.php
+msgid "نشانی‌های مدیریت وردپرس را نمی‌شود ریدایرکت کرد."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
+msgid "نقشهٔ سایت و ایندکس"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "نقشهٔ سایت:"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-admin-seo.php
@@ -1742,6 +2390,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "نمایش در"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "نمایش در قالب"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
@@ -1764,12 +2416,16 @@ msgstr ""
 msgid "نوشته‌ها، محصولات و برگه‌ها"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-admin-seo.php
+#: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "نوع"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "نوع ارسال"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-redirects.php
+msgid "نوع ریدایرکت پشتیبانی نمی‌شود."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1816,7 +2472,7 @@ msgstr ""
 msgid "همان درخواستی که مرورگر بازدیدکننده می‌زند از همین صفحه فرستاده می‌شود و پاسخ یا خطای سرور (مثل validation_error یا دامنهٔ غیرمجاز) همین‌جا نشان داده می‌شود. «نمایش ویجت» خود ویجت را روی همین صفحهٔ مدیریت باز می‌کند."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-admin-sms.php irnoti-service/includes/class-irnoti-admin-suite.php irnoti-service/includes/class-irnoti-admin.php
 msgid "همه"
 msgstr ""
 
@@ -1830,6 +2486,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
 msgid "همهٔ انواع"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "همهٔ ثبت‌ها پاک شود؟"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1892,8 +2552,20 @@ msgstr ""
 msgid "همگام‌سازی همین حالا"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "هنوز ریدایرکتی ندارید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "هنوز صفحه‌ای بررسی نشده است."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "هنوز قانونی نساخته‌اید. مثلاً «وقتی سفارش به در حال انجام تغییر کرد، به مشتری پیامک برود»."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "هنوز محتوایی تحلیل نشده است."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
@@ -1926,6 +2598,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "وارد نشده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "وبلاگ یا رسانه"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -1972,6 +2648,10 @@ msgstr ""
 msgid "وضعیت ربات"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "وضعیت سئوی سایت و کارهای بعدی در یک نگاه."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "وضعیت قانون تغییر کرد."
 msgstr ""
@@ -1986,6 +2666,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "وقتی با حساب مدیر وارد شده‌اید ویجت را نمی‌بینید؛ برای آزمایش در پنجرهٔ ناشناس باز کنید."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "وقتی صفحه تصویر شاخص ندارد، در تلگرام، واتساپ، X و لینکدین این تصویر دیده می‌شود (۱۲۰۰×۶۳۰)."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -2028,7 +2712,7 @@ msgstr ""
 msgid "ویجت را روی سایت فعال کنید"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-health.php irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-health.php irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
 msgid "ویجت سایت"
 msgstr ""
 
@@ -2042,6 +2726,14 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "ویرایش"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "ویرایش کامل"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
+msgid "ویرایش گروهی"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-seo.php
@@ -2064,11 +2756,23 @@ msgstr ""
 msgid "پاسخ مدل قابل‌خواندن نبود؛ دوباره تلاش کنید."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "پاسخ هوش مصنوعی خوانا نبود؛ دوباره تلاش کنید."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "پاسخ ۴۲۹ یعنی سقف پر شده است؛ افزونه آن را خودکار تکرار نمی‌کند."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "پاک‌کردن همه"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "پایان"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-nav.php
 msgid "پایداری API"
 msgstr ""
 
@@ -2078,6 +2782,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "پترن"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-nav.php
+msgid "پترن‌ها"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
@@ -2092,7 +2800,7 @@ msgstr ""
 msgid "پنل IRNoti را فعال کنید و پیامک، ربات بله و تلگرام، ایمیل و VoIP را از داخل وردپرس به کار بگیرید."
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin.php
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
 msgid "پیامک"
 msgstr ""
 
@@ -2114,6 +2822,30 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
 msgid "پیدا نشد برای %s (404)"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
+msgid "پیشخوان"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php irnoti-service/includes/class-irnoti-nav.php
+msgid "پیشخوان سئو"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-seo.php
+msgid "پیشرفته"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "پیشنهاد"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "پیشنهاد با AI"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "پیشنهاد برای سایت شما"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
@@ -2140,8 +2872,20 @@ msgstr ""
 msgid "پیش‌نمایش"
 msgstr ""
 
-#: irnoti-service/includes/class-irnoti-admin-seo.php
-msgid "چاپ meta description در سایت"
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "پیوندهای یکتا خوانا هستند"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "چند پرسش کوتاه و تنظیم پیشنهادی برای سایت شما."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "چند پرسش کوتاه؛ سه دقیقه."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin.php
+msgid "چه چیزی در نقشهٔ سایت و نتایج جستجو باشد."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
@@ -2208,6 +2952,10 @@ msgstr ""
 msgid "کد پروژهٔ ویجت درست نیست: باید با pj_ (یا ag_) شروع شود و ۲۰ تا ۴۰ نویسهٔ انگلیسی، عدد یا خط تیره بعدش بیاید. کد را از استودیوی IRNoti کامل کپی کنید."
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "کد کوتاه را در محتوا یا ابزارک بگذارید:"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin-sms.php
 msgid "کد یکبارمصرف (OTP)"
 msgstr ""
@@ -2264,6 +3012,10 @@ msgstr ""
 msgid "کلید API"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-setup.php
+msgid "کلید API با irn_ شروع می‌شود."
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-api-client.php
 msgid "کلید API تنظیم نشده است."
 msgstr ""
@@ -2306,6 +3058,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "کلید API وارد نشده"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "کلید API وصل است (هوش مصنوعی و رتبه)"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-health.php
@@ -2352,12 +3108,20 @@ msgstr ""
 msgid "کیف پول:"
 msgstr ""
 
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "کیفیت فنی"
+msgstr ""
+
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "گزارش ارسالِ هر وب‌هوک در پنل ۵۰ تحویل آخر را نشان می‌دهد و دکمهٔ «ارسال دوباره» دارد. برای رویدادهای قدیمی‌تر، وضعیت را از API بخوانید."
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin.php
 msgid "گزارش تماس"
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "گزارش کامل در IRNoti"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-admin-seo.php
@@ -2374,6 +3138,10 @@ msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms.php
 msgid "گیرنده‌ای مشخص نشده است."
+msgstr ""
+
+#: irnoti-service/includes/class-irnoti-admin-suite.php
+msgid "یا در فایل قالب:"
 msgstr ""
 
 #: irnoti-service/includes/class-irnoti-sms-rules.php

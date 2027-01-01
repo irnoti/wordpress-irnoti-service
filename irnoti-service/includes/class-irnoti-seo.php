@@ -12,7 +12,6 @@ class IRNoti_SEO {
 	const KW    = '_irnoti_seo_kw';
 
 	public static function init(): void {
-		add_action( 'wp_head', array( __CLASS__, 'print_meta' ), 1 );
 		add_action( 'save_post', array( __CLASS__, 'on_save' ), 20, 2 );
 	}
 
@@ -21,6 +20,24 @@ class IRNoti_SEO {
 		$types = (array) IRNoti_Settings::get( 'seo_post_types' );
 		$types = array_values( array_filter( $types, 'post_type_exists' ) );
 		return (array) apply_filters( 'irnoti_seo_post_types', $types );
+	}
+
+	/** The name of another active SEO plugin, or ''. While one is active we print no head tags of our own. */
+	public static function external(): string {
+		$known = array(
+			'WPSEO_VERSION'               => 'Yoast SEO',
+			'RANK_MATH_VERSION'           => 'Rank Math',
+			'AIOSEO_VERSION'              => 'All in One SEO',
+			'SEOPRESS_VERSION'            => 'SEOPress',
+			'THE_SEO_FRAMEWORK_VERSION'   => 'The SEO Framework',
+			'SLIM_SEO_DIR'                => 'Slim SEO',
+		);
+		foreach ( $known as $constant => $name ) {
+			if ( defined( $constant ) ) {
+				return $name;
+			}
+		}
+		return '';
 	}
 
 	/** Which SEO plugin owns the meta fields: yoast | rankmath | own. */
@@ -58,17 +75,6 @@ class IRNoti_SEO {
 		update_post_meta( $post_id, $key, sanitize_text_field( $value ) );
 	}
 
-	/** Prints the description tag ourselves only when no SEO plugin does and the admin left it on. */
-	public static function print_meta(): void {
-		if ( 'own' !== self::store() || ! IRNoti_Settings::get( 'seo_meta_output' ) || ! is_singular() ) {
-			return;
-		}
-		$desc = self::get_desc( (int) get_queried_object_id() );
-		if ( '' !== $desc ) {
-			echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
-		}
-	}
-
 	public static function on_save( int $post_id, $post ): void {
 		if ( wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) || ! $post instanceof WP_Post || ! in_array( $post->post_type, self::post_types(), true ) ) {
 			return;
@@ -86,6 +92,7 @@ class IRNoti_SEO {
 	public static function data_for( WP_Post $post, array $override = array() ): array {
 		$data = array(
 			'title'     => (string) $post->post_title,
+			'seo_title' => 'own' === self::store() ? trim( (string) get_post_meta( $post->ID, IRNoti_SEO_Head::TITLE, true ) ) : '',
 			'content'   => (string) apply_filters( 'irnoti_seo_content', $post->post_content, $post ),
 			'desc'      => self::get_desc( $post->ID ),
 			'kw'        => self::get_kw( $post->ID ),
@@ -139,7 +146,9 @@ class IRNoti_SEO {
 	 * @return array{score:int,grade:string,checks:array<int,array{id:string,state:string,w:int,args:array}>,counts:array,words:int}
 	 */
 	public static function analyze( array $d ): array {
-		$title   = trim( (string) ( $d['title'] ?? '' ) );
+		// A written SEO title is what search engines show, so the title checks read it.
+		$seo     = trim( (string) ( $d['seo_title'] ?? '' ) );
+		$title   = '' !== $seo ? $seo : trim( (string) ( $d['title'] ?? '' ) );
 		$html    = (string) ( $d['content'] ?? '' );
 		$desc    = trim( (string) ( $d['desc'] ?? '' ) );
 		$kw      = trim( (string) ( $d['kw'] ?? '' ) );

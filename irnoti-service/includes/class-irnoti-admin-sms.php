@@ -64,13 +64,8 @@ class IRNoti_Admin_SMS {
 			'log'      => __( 'ارسال و گزارش', 'irnoti-service' ),
 		);
 		$sub = isset( $subs[ $sub ] ) ? $sub : 'rules';
-		echo '<p class="irnoti-subnav">';
-		foreach ( $subs as $k => $label ) {
-			printf( '<a class="button %s" href="%s">%s</a> ', $k === $sub ? 'is-active' : '', esc_url( self::url( array( 'sub' => $k ) ) ), esc_html( $label ) );
-		}
-		echo '</p>';
 		if ( ! class_exists( 'WooCommerce' ) ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'ووکامرس فعال نیست؛ رویدادهای فروشگاه در دسترس نیستند ولی رویدادهای وردپرس (ثبت‌نام کاربر) کار می‌کنند.', 'irnoti-service' ) . '</p></div>';
+			echo '<div class="notice inline notice-warning"><p>' . esc_html__( 'ووکامرس فعال نیست؛ رویدادهای فروشگاه در دسترس نیستند ولی رویدادهای وردپرس (ثبت‌نام کاربر) کار می‌کنند.', 'irnoti-service' ) . '</p></div>';
 		}
 		call_user_func( array( __CLASS__, 'sub_' . $sub ) );
 	}
