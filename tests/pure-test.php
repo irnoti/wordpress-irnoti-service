@@ -23,9 +23,16 @@ require __DIR__ . '/../irnoti-service/includes/class-irnoti-widget.php';
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-seo.php';
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-ai.php';
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-rank.php';
+require __DIR__ . '/../irnoti-service/includes/class-irnoti-seo-head.php';
 defined( 'DAY_IN_SECONDS' ) || define( 'DAY_IN_SECONDS', 86400 );
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-promo.php';
+foreach ( array( 'redirects', 'breadcrumbs', 'seo-import', 'nav' ) as $f ) {
+	require __DIR__ . '/../irnoti-service/includes/class-irnoti-' . $f . '.php';
+}
 $fail = 0;
+if ( ! function_exists( '__' ) ) {
+	function __( $s ) { return $s; }
+}
 function check( $name, $cond ) { global $fail; echo ( $cond ? 'ok   ' : 'FAIL ' ) . $name . "\n"; $fail += $cond ? 0 : 1; }
 
 check( 'normalize 98', IRNoti_SMS::normalize( '+98 912 345 6789' ) === '09123456789' );
@@ -144,4 +151,32 @@ check( 'rank source keeps php 8.0 compatibility (no array_is_list)', false === s
 check( 'promo never closed', ! IRNoti_Promo::hidden( 0, 1800000000 ) );
 check( 'promo snoozed', IRNoti_Promo::hidden( 1800000000, 1800000000 + 29 * DAY_IN_SECONDS ) );
 check( 'promo returns after 30 days', ! IRNoti_Promo::hidden( 1800000000, 1800000000 + 30 * DAY_IN_SECONDS ) );
+// Basic SEO
+$tpl = '%title% %sep% %page% %sep% %sitename%';
+check( 'title template drops the empty page', 'الف | سایت' === IRNoti_SEO_Head::template( $tpl, array( 'title' => 'الف', 'sitename' => 'سایت' ), '|' ) );
+check( 'title template keeps the page', 'الف - صفحهٔ ۲ - سایت' === IRNoti_SEO_Head::template( $tpl, array( 'title' => 'الف', 'page' => 'صفحهٔ ۲', 'sitename' => 'سایت' ), '-' ) );
+check( 'title template trims edge separators', 'سایت' === IRNoti_SEO_Head::template( '%sitename% %sep% %tagline%', array( 'sitename' => 'سایت' ), '|' ) );
+check( 'title template keeps separator characters inside a title', 'A | B - C | S' === IRNoti_SEO_Head::template( $tpl, array( 'title' => 'A | B - C', 'sitename' => 'S' ), '|' ) );
+check( 'summary short text untouched', 'سلام دنیا' === IRNoti_SEO_Head::summarize( "سلام \n دنیا" ) );
+$sum = IRNoti_SEO_Head::summarize( str_repeat( 'کلمه ', 100 ) );
+check( 'summary cuts at a word', mb_strlen( $sum ) <= 156 && 'کلمه…' === mb_substr( $sum, -5 ) );
+check( 'web url', 'https://a.ir/x.png' === IRNoti_SEO_Head::web_url( ' https://a.ir/x.png ' ) && '' === IRNoti_SEO_Head::web_url( 'javascript:alert(1)' ) && '' === IRNoti_SEO_Head::web_url( '/x.png' ) );
+$g = IRNoti_SEO_Head::graph( array( 'home' => 'https://a.ir/', 'site' => 'S', 'url' => 'https://a.ir/p/', 'title' => 'T', 'article' => array( 'published' => 'x', 'modified' => 'y', 'author' => 'z' ) ) );
+check( 'schema graph types', array( 'Organization', 'WebSite', 'WebPage', 'Article' ) === array_column( $g['@graph'], '@type' ) );
+check( 'schema graph without article', 3 === count( IRNoti_SEO_Head::graph( array( 'home' => 'h', 'site' => 's', 'url' => 'u', 'title' => 't' ) )['@graph'] ) );
+$st = IRNoti_SEO::analyze( array( 'title' => 'کوتاه', 'seo_title' => 'راهنمای خرید کفش ورزشی مردانه برای دویدن' ) );
+check( 'seo title checks read the SEO title', in_array( 'title_len', $ids( $st, 'ok' ), true ) );
+// Redirects
+check( 'redirect source from a full address', '/old/page' === IRNoti_Redirects::normalize( 'https://a.ir/old/page/?utm=1#x' ) );
+check( 'redirect source in a subfolder install', '/old' === IRNoti_Redirects::normalize( '/shop/old/', '/shop' ) );
+check( 'redirect target refuses other schemes and protocol-relative hosts', '' === IRNoti_Redirects::clean_target( 'javascript:alert(1)' ) && '' === IRNoti_Redirects::clean_target( '//evil.example' ) && '' === IRNoti_Redirects::clean_target( "/a\r\nSet-Cookie: x" ) );
+check( 'redirect never takes the home page or the admin', '' !== IRNoti_Redirects::problem( '/', '/a', 301 ) && '' !== IRNoti_Redirects::problem( '/wp-login.php', '/a', 301 ) );
+check( 'redirect needs a target except for 410', '' !== IRNoti_Redirects::problem( '/a', '', 301 ) && '' === IRNoti_Redirects::problem( '/a', '', 410 ) );
+// Import and breadcrumbs
+check( 'import reads noindex from both plugins', '1' === IRNoti_SEO_Import::convert( '_irnoti_seo_noindex', '1' ) && '1' === IRNoti_SEO_Import::convert( '_irnoti_seo_noindex', array( 'noindex' ) ) && '' === IRNoti_SEO_Import::convert( '_irnoti_seo_noindex', '2' ) );
+check( 'breadcrumb schema needs two steps', null === IRNoti_Breadcrumbs::schema( array( array( 'name' => 'خانه', 'url' => 'https://a.ir/' ) ), 'https://a.ir/' ) );
+// Menu
+check( 'menu first tabs are the menus', 'irnoti' === IRNoti_Nav::page( 'overview' ) && 'irnoti-seo' === IRNoti_Nav::page( 'seo-home' ) && 'irnoti-bulk' === IRNoti_Nav::page( 'bulk' ) );
+check( 'old and new addresses open the same screen', 'content' === IRNoti_Nav::resolve( 'irnoti', 'content' ) && 'content' === IRNoti_Nav::resolve( 'irnoti-content', '' ) && 'overview' === IRNoti_Nav::resolve( 'irnoti', 'nope' ) );
+check( 'menu hooks recognised', IRNoti_Nav::is_ours( 'x_page_irnoti-bulk' ) && ! IRNoti_Nav::is_ours( 'toplevel_page_irnotify' ) );
 exit( $fail ? 1 : 0 );

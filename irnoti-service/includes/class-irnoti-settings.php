@@ -39,6 +39,21 @@ class IRNoti_Settings {
 			'seo_post_types'    => array( 'post', 'page', 'product' ),
 			'seo_meta_output'   => 1, // print <meta name="description"> ourselves when no SEO plugin does it
 			'seo_tone'          => 'professional',
+			'seo_head'          => 0, // basic front-end SEO (title, canonical, social, schema); off until the admin turns it on
+			'seo_sep'           => '|',
+			'seo_title_post'    => '%title% %sep% %page% %sep% %sitename%',
+			'seo_title_term'    => '%title% %sep% %page% %sep% %sitename%',
+			'seo_title_home'    => '%sitename% %sep% %tagline%',
+			'seo_home_desc'     => '',
+			'seo_social_image'  => '',
+			'seo_crumb_home'    => '',
+			'seo_crumb_sep'     => '‹',
+			'seo_hidden_types'  => array(), // left out of the sitemap and of search results
+			'seo_hidden_taxes'  => array(),
+			'seo_noindex_author' => 0,
+			'seo_noindex_date'  => 1,
+			'seo_404_log'       => 1,
+			'seo_auto_redirect' => 1,
 			'ai_model'          => '', // empty = first model from GET /ai/models
 		);
 	}

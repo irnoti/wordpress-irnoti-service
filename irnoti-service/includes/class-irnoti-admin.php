@@ -6,6 +6,8 @@ class IRNoti_Admin {
 
 	public static function init(): void {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+		add_filter( 'submenu_file', array( __CLASS__, 'submenu_file' ) );
+		add_filter( 'parent_file', array( __CLASS__, 'parent_file' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'menu_icon_css' ) );
 		add_action( 'admin_post_irnoti_save', array( __CLASS__, 'save' ) );
 		add_action( 'admin_post_irnoti_sms_test', array( __CLASS__, 'sms_test' ) );
@@ -18,7 +20,29 @@ class IRNoti_Admin {
 	}
 
 	public static function menu(): void {
-		add_menu_page( 'IRNoti', 'IRNoti', 'manage_options', self::SLUG, array( __CLASS__, 'render' ), self::menu_icon(), 58 );
+		$tree = IRNoti_Nav::tree();
+		$at   = 58;
+		foreach ( $tree as $menu => $m ) {
+			$render = array( __CLASS__, 'render' );
+			add_menu_page( $m['title'], $m['title'], 'manage_options', $menu, $render, IRNoti_Nav::SEO === $menu ? 'dashicons-chart-line' : self::menu_icon(), $at );
+			$at += 0.1;
+			foreach ( $m['groups'] as $items ) {
+				foreach ( $items as $tab => $i ) {
+					add_submenu_page( $menu, $i[0], $i[0], 'manage_options', IRNoti_Nav::page( $tab ), $render );
+				}
+			}
+		}
+	}
+
+	/** Old links use `?page=irnoti&tab=x`: the submenu of that tab is the one to highlight. */
+	public static function submenu_file( $file ) {
+		$page = isset( $_GET['page'] ) ? sanitize_key( $_GET['page'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		return 0 === strpos( $page, 'irnoti' ) ? IRNoti_Nav::page( IRNoti_Nav::current() ) : $file;
+	}
+
+	public static function parent_file( $file ) {
+		$page = isset( $_GET['page'] ) ? sanitize_key( $_GET['page'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		return 0 === strpos( $page, 'irnoti' ) ? IRNoti_Nav::tabs()[ IRNoti_Nav::current() ]['menu'] : $file;
 	}
 
 	/**
@@ -36,35 +60,15 @@ class IRNoti_Admin {
 		wp_add_inline_style( 'irnoti-menu', '#adminmenu .toplevel_page_irnoti .wp-menu-image img{width:20px;height:20px;padding:7px 0 0;opacity:1;box-sizing:content-box}' );
 	}
 
-	private static function tabs(): array {
-		return array(
-			'overview'   => __( 'نمای کلی', 'irnoti-service' ),
-			'connection' => __( 'اتصال', 'irnoti-service' ),
-			'sms'        => __( 'پیامک', 'irnoti-service' ),
-			'bot'        => __( 'ربات و محصولات', 'irnoti-service' ),
-			'email'      => __( 'ایمیل', 'irnoti-service' ),
-			'widget'     => __( 'ویجت سایت', 'irnoti-service' ),
-			'content'    => __( 'محتوا و سئو (AI)', 'irnoti-service' ),
-			'rank'       => __( 'رتبهٔ سایت', 'irnoti-service' ),
-			'voip'       => __( 'VoIP و سافت‌فون', 'irnoti-service' ),
-			'health'     => __( 'سلامت سیستم', 'irnoti-service' ),
-			'reliability' => __( 'پایداری API', 'irnoti-service' ),
-		);
-	}
-
-	private static function icons(): array {
-		return array( 'overview' => 'dashboard', 'connection' => 'admin-network', 'sms' => 'smartphone', 'bot' => 'cart', 'email' => 'email-alt', 'widget' => 'format-chat', 'content' => 'chart-area', 'rank' => 'performance', 'voip' => 'phone', 'health' => 'heart', 'reliability' => 'shield' );
-	}
-
 	private static function url( string $tab, array $extra = array() ): string {
-		return add_query_arg( array_merge( array( 'page' => self::SLUG, 'tab' => $tab ), $extra ), admin_url( 'admin.php' ) );
+		return IRNoti_Nav::url( $tab, $extra );
 	}
 
 	public static function assets( string $hook ): void {
-		if ( 'toplevel_page_' . self::SLUG !== $hook ) {
+		if ( ! IRNoti_Nav::is_ours( $hook ) ) {
 			return;
 		}
-		$tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'overview';
+		$tab = IRNoti_Nav::current();
 		wp_enqueue_style( 'irnoti-admin', IRNOTI_URL . 'assets/css/admin.css', array(), IRNOTI_VERSION );
 		wp_enqueue_script( 'irnoti-admin', IRNOTI_URL . 'assets/js/admin.js', array(), IRNOTI_VERSION, true );
 		wp_localize_script( 'irnoti-admin', 'IRNOTI', array(
@@ -89,7 +93,13 @@ class IRNoti_Admin {
 
 	private static function meta(): array {
 		return array(
-			'overview'   => array( __( 'نمای کلی', 'irnoti-service' ), __( 'وضعیت همهٔ خدمات و مراحل راه‌اندازی در یک نگاه.', 'irnoti-service' ) ),
+			'seo-home'   => array( __( 'پیشخوان سئو', 'irnoti-service' ), __( 'وضعیت سئوی سایت و کارهای بعدی در یک نگاه.', 'irnoti-service' ) ),
+			'bulk'       => array( __( 'ویرایش گروهی', 'irnoti-service' ), __( 'عنوان و توضیحات چند صفحه را یک‌جا بنویسید.', 'irnoti-service' ) ),
+			'appearance' => array( __( 'ظاهر در جستجو', 'irnoti-service' ), __( 'عنوان، توضیحات، کارت اشتراک و مسیر راهنما.', 'irnoti-service' ) ),
+			'sitemap'    => array( __( 'نقشهٔ سایت و ایندکس', 'irnoti-service' ), __( 'چه چیزی در نقشهٔ سایت و نتایج جستجو باشد.', 'irnoti-service' ) ),
+			'redirects'  => array( __( 'ریدایرکت و ۴۰۴', 'irnoti-service' ), __( 'نشانی‌های قدیمی را به صفحهٔ درست بفرستید و صفحه‌های پیدانشده را ببینید.', 'irnoti-service' ) ),
+			'tools'      => array( __( 'انتقال و ابزارها', 'irnoti-service' ), __( 'داده‌های Yoast SEO و Rank Math را بیاورید.', 'irnoti-service' ) ),
+			'overview'   => array( __( 'پیشخوان', 'irnoti-service' ), __( 'وضعیت همهٔ خدمات و مراحل راه‌اندازی در یک نگاه.', 'irnoti-service' ) ),
 			'widget'     => array( __( 'ویجت سایت', 'irnoti-service' ), __( 'ویجت IRNoti را روی فروشگاه و سایت خود نمایش دهید.', 'irnoti-service' ) ),
 			'connection' => array( __( 'اتصال به IRNoti', 'irnoti-service' ), __( 'کلید API و دریافت رویدادها (وب‌هوک).', 'irnoti-service' ) ),
 			'sms'        => array( __( 'پیامک', 'irnoti-service' ), __( 'پیامک سفارش‌ها، ورود با کد یکبارمصرف و ارسال آزمایشی.', 'irnoti-service' ) ),
@@ -98,7 +108,7 @@ class IRNoti_Admin {
 			'health'     => array( __( 'سلامت سیستم', 'irnoti-service' ), __( 'بررسی خودکار اتصال، دسترسی‌های کلید، ویجت، کارهای زمان‌بندی‌شده و افزونه‌های تداخلی.', 'irnoti-service' ) ),
 			'content'    => array( __( 'محتوا و سئو با هوش مصنوعی', 'irnoti-service' ), __( 'امتیاز و مشکلات سئوی نوشته‌ها، محصولات و برگه‌ها، بهینه‌سازی و تولید متن و تصویر با IRNoti، و ترندهای روز.', 'irnoti-service' ) ),
 			'reliability' => array( __( 'پایداری و تضمین‌های API', 'irnoti-service' ), __( 'روی چه چیزی می‌توانید حساب کنید و چه چیزی هنوز وجود ندارد.', 'irnoti-service' ) ),
-			'rank'       => array( __( 'رتبهٔ سایت', 'irnoti-service' ), __( 'اتصال به گزارش و رتبهٔ سایت در IRNoti: سلامت وردپرس خودکار خوانده می‌شود و تغییرهای سئوی تأییدشده اعمال می‌شود.', 'irnoti-service' ) ),
+			'rank'       => array( __( 'رتبهٔ سایت', 'irnoti-service' ), __( 'امتیاز، رتبه، ادعای مالکیت و بررسی کل سایت در IRNoti.', 'irnoti-service' ) ),
 			'voip'       => array( __( 'VoIP و سافت‌فون', 'irnoti-service' ), __( 'تماس، گزارش‌ها، ضبط‌ها و حساب‌های SIP از داخل وردپرس.', 'irnoti-service' ) ),
 		);
 	}
@@ -107,8 +117,10 @@ class IRNoti_Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		$tabs = self::tabs();
-		$tab  = isset( $_GET['tab'] ) && isset( $tabs[ $_GET['tab'] ] ) ? sanitize_key( $_GET['tab'] ) : 'overview';
+		$tab  = IRNoti_Nav::current();
+		$sub  = IRNoti_Nav::sub();
+		$info = IRNoti_Nav::tabs()[ $tab ];
+		$seo  = IRNoti_Nav::SEO === $info['menu'];
 		$meta = self::meta()[ $tab ];
 		$st   = IRNoti_API::status();
 		$on   = 'ok' === $st['state'];
@@ -120,30 +132,59 @@ class IRNoti_Admin {
 		)[ $st['state'] ] ?? array( 'off', '' );
 		echo '<div class="wrap irn" dir="rtl"><h2 class="screen-reader-text"></h2>';
 		echo '<header class="irn-head"><img class="irn-logo" src="' . esc_url( IRNOTI_URL . 'assets/img/icon.png' ) . '" alt="">';
-		echo '<h1>IRNoti<small>' . esc_html__( 'ایران ناتیفیکیشن · پیامک، ربات، ایمیل و VoIP', 'irnoti-service' ) . '</small></h1><span class="irn-spacer"></span>';
+		echo '<h1>' . esc_html( $seo ? __( 'سئو IRNoti', 'irnoti-service' ) : 'IRNoti' ) . '<small>' . esc_html( $seo ? __( 'سئوی سایت، محتوا و رتبه', 'irnoti-service' ) : __( 'ایران ناتیفیکیشن · پیامک، ربات، ایمیل و VoIP', 'irnoti-service' ) ) . '</small></h1><span class="irn-spacer"></span>';
 		printf( '<a class="irn-pill %s" href="%s"><i></i>%s</a>', esc_attr( $pill[0] ), esc_url( self::url( 'connection' ) ), esc_html( $pill[1] ) );
 		echo '<span class="irn-pill">v' . esc_html( IRNOTI_VERSION ) . '</span></header>';
-		IRNoti_Promo::banner( $on );
+		if ( 'overview' === $tab || 'seo-home' === $tab ) {
+			IRNoti_Promo::banner( $on );
+		}
+		echo '<div class="irn-shell">';
+		IRNoti_Nav::sidebar( $tab, $sub );
+		echo '<main class="irn-main">';
 		if ( isset( $_GET['irnoti_msg'] ) ) {
-			printf( '<div class="notice notice-%s"><p>%s</p></div>', ! empty( $_GET['ok'] ) ? 'success' : 'error', esc_html( sanitize_text_field( wp_unslash( $_GET['irnoti_msg'] ) ) ) );
+			printf( '<div class="notice inline notice-%s" role="%s"><p>%s</p></div>', ! empty( $_GET['ok'] ) ? 'success' : 'error', ! empty( $_GET['ok'] ) ? 'status' : 'alert', esc_html( sanitize_text_field( wp_unslash( $_GET['irnoti_msg'] ) ) ) );
 		}
-		echo '<nav class="nav-tab-wrapper">';
-		$icons = self::icons();
-		foreach ( $tabs as $k => $label ) {
-			printf( '<a class="nav-tab %s" href="%s"><span class="dashicons dashicons-%s"></span>%s</a>', $k === $tab ? 'nav-tab-active' : '', esc_url( self::url( $k ) ), esc_attr( $icons[ $k ] ), esc_html( $label ) );
-		}
-		echo '</nav>';
 		if ( in_array( $st['state'], array( 'invalid', 'error' ), true ) ) {
-			printf( '<div class="notice notice-error"><p><strong>%s</strong> %s <a href="%s">%s</a></p></div>', esc_html( 'invalid' === $st['state'] ? __( 'اتصال به IRNoti برقرار نیست: کلید API نامعتبر است.', 'irnoti-service' ) : __( 'اتصال به IRNoti برقرار نیست.', 'irnoti-service' ) ), esc_html( (string) $st['msg'] ), esc_url( self::url( 'connection' ) ), esc_html__( 'بررسی تنظیمات اتصال', 'irnoti-service' ) );
-		} elseif ( ! in_array( $tab, array( 'connection', 'overview', 'widget', 'health', 'content', 'rank', 'reliability' ), true ) && ! $on ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'ابتدا در تب «اتصال» کلید API را وارد کنید.', 'irnoti-service' ) . '</p></div>';
+			printf( '<div class="notice inline notice-error"><p><strong>%s</strong> %s <a href="%s">%s</a></p></div>', esc_html( 'invalid' === $st['state'] ? __( 'اتصال به IRNoti برقرار نیست: کلید API نامعتبر است.', 'irnoti-service' ) : __( 'اتصال به IRNoti برقرار نیست.', 'irnoti-service' ) ), esc_html( (string) $st['msg'] ), esc_url( self::url( 'connection' ) ), esc_html__( 'بررسی اتصال', 'irnoti-service' ) );
+		} elseif ( ! $seo && ! in_array( $tab, array( 'connection', 'overview', 'widget', 'health', 'reliability' ), true ) && ! $on ) {
+			echo '<div class="notice inline notice-warning"><p>' . esc_html__( 'ابتدا در بخش «اتصال» کلید API را وارد کنید.', 'irnoti-service' ) . '</p></div>';
 		}
-		echo '<section class="irn-card irn-tab-' . esc_attr( $tab ) . '"><div class="irn-card-head"><span class="irn-card-ico dashicons dashicons-' . esc_attr( $icons[ $tab ] ) . '"></span><div><h2>' . esc_html( $meta[0] ) . '</h2><p>' . esc_html( $meta[1] ) . '</p></div></div>';
-		call_user_func( array( __CLASS__, 'tab_' . $tab ) );
+		echo '<section class="irn-card irn-tab-' . esc_attr( $tab ) . '"><div class="irn-card-head"><span class="irn-card-ico dashicons dashicons-' . esc_attr( $info['icon'] ) . '"></span><div><h2>' . esc_html( $meta[0] ) . '</h2><p>' . esc_html( $meta[1] ) . '</p></div></div>';
+		self::body( $tab, $sub );
 		if ( 'overview' === $tab ) {
 			self::promo();
 		}
-		echo '</section><footer class="irn-foot">' . esc_html__( 'IRNoti Service', 'irnoti-service' ) . ' v' . esc_html( IRNOTI_VERSION ) . ' · <a href="' . esc_url( self::site() ) . '" target="_blank" rel="noopener">irnoti.com</a> · <a href="' . esc_url( self::site( 'panel' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'ورود به پنل', 'irnoti-service' ) . '</a></footer></div>';
+		echo '</section></main></div><footer class="irn-foot">' . esc_html__( 'IRNoti Service', 'irnoti-service' ) . ' v' . esc_html( IRNOTI_VERSION ) . ' · <a href="' . esc_url( self::site() ) . '" target="_blank" rel="noopener">irnoti.com</a> · <a href="' . esc_url( self::site( 'panel' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'ورود به پنل', 'irnoti-service' ) . '</a></footer></div>';
+	}
+
+	private static function body( string $tab, string $sub ): void {
+		switch ( $tab ) {
+			case 'seo-home':
+				IRNoti_Admin_Suite::seo_home();
+				break;
+			case 'appearance':
+				IRNoti_Admin_Suite::appearance( $sub );
+				break;
+			case 'redirects':
+				IRNoti_Admin_Suite::redirects( $sub );
+				break;
+			case 'bulk':
+			case 'sitemap':
+			case 'tools':
+				call_user_func( array( 'IRNoti_Admin_Suite', $tab ) );
+				break;
+			case 'rank':
+				if ( 'audit' === $sub ) {
+					IRNoti_Admin_Suite::rank_audit();
+				} elseif ( 'link' === $sub ) {
+					self::tab_rank();
+				} else {
+					IRNoti_Admin_Suite::rank_overview();
+				}
+				break;
+			default:
+				call_user_func( array( __CLASS__, 'tab_' . $tab ) );
+		}
 	}
 
 	/** Link to the main IRNoti site, with campaign tags. */
@@ -792,7 +833,8 @@ class IRNoti_Admin {
 	}
 
 	private static function back( string $tab, bool $ok, string $msg ): void {
-		wp_safe_redirect( self::url( $tab, array( 'ok' => $ok ? 1 : 0, 'irnoti_msg' => rawurlencode( $msg ) ) ) );
+		$extra = 'rank' === $tab ? array( 'sub' => 'link' ) : array();
+		wp_safe_redirect( self::url( $tab, $extra + array( 'ok' => $ok ? 1 : 0, 'irnoti_msg' => rawurlencode( $msg ) ) ) );
 		exit;
 	}
 }

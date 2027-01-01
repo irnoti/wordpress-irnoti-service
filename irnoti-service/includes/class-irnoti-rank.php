@@ -307,11 +307,11 @@ class IRNoti_Rank {
 
 	/** The document title, only when no SEO plugin owns it. */
 	public static function filter_title( $title ) {
-		if ( 'own' !== IRNoti_SEO::store() || ! is_singular() ) {
+		if ( '' !== IRNoti_SEO::external() || ! is_singular() ) {
 			return $title;
 		}
 		$t = trim( (string) get_post_meta( (int) get_queried_object_id(), self::TITLE, true ) );
-		return '' !== $t ? $t : $title;
+		return '' !== $t ? esc_html( $t ) : $title;
 	}
 
 	/** Prints the approved JSON-LD (stored already escaped by encode_ld(), so it cannot close the script tag). */
