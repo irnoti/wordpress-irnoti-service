@@ -26,7 +26,7 @@ require __DIR__ . '/../irnoti-service/includes/class-irnoti-rank.php';
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-seo-head.php';
 defined( 'DAY_IN_SECONDS' ) || define( 'DAY_IN_SECONDS', 86400 );
 require __DIR__ . '/../irnoti-service/includes/class-irnoti-promo.php';
-foreach ( array( 'redirects', 'breadcrumbs', 'seo-import', 'nav' ) as $f ) {
+foreach ( array( 'redirects', 'breadcrumbs', 'seo-import', 'nav', 'setup' ) as $f ) {
 	require __DIR__ . '/../irnoti-service/includes/class-irnoti-' . $f . '.php';
 }
 $fail = 0;
@@ -179,4 +179,10 @@ check( 'breadcrumb schema needs two steps', null === IRNoti_Breadcrumbs::schema(
 check( 'menu first tabs are the menus', 'irnoti' === IRNoti_Nav::page( 'overview' ) && 'irnoti-seo' === IRNoti_Nav::page( 'seo-home' ) && 'irnoti-bulk' === IRNoti_Nav::page( 'bulk' ) );
 check( 'old and new addresses open the same screen', 'content' === IRNoti_Nav::resolve( 'irnoti', 'content' ) && 'content' === IRNoti_Nav::resolve( 'irnoti-content', '' ) && 'overview' === IRNoti_Nav::resolve( 'irnoti', 'nope' ) );
 check( 'menu hooks recognised', IRNoti_Nav::is_ours( 'x_page_irnoti-bulk' ) && ! IRNoti_Nav::is_ours( 'toplevel_page_irnotify' ) );
+// Guided setup
+$seps = array( '|', '-' );
+$plan = IRNoti_Setup::parse_plan( "```json\n{\"home_title\":\"<b>قهوه</b> تازه\",\"home_desc\":\"توضیح\",\"sep\":\"<\",\"tips\":[\"یک\",5],\"seo_head\":0}\n```", $seps );
+check( 'setup plan keeps only known plain fields', array( 'home_title', 'home_desc', 'sep', 'tips' ) === array_keys( $plan ) && 'قهوه تازه' === $plan['home_title'] && '|' === $plan['sep'] && array( 'یک' ) === $plan['tips'] );
+check( 'setup plan refuses an unreadable answer', null === IRNoti_Setup::parse_plan( 'نمی‌دانم', $seps ) && null === IRNoti_Setup::parse_plan( '{"home_title":""}', $seps ) );
+check( 'setup without AI writes a title', 'S %sep% آموزش' === IRNoti_Setup::rules( 'school', '', 'S', '' )['home_title'] );
 exit( $fail ? 1 : 0 );

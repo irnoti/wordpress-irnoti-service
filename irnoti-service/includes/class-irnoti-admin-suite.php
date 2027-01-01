@@ -92,6 +92,9 @@ class IRNoti_Admin_Suite {
 
 	public static function seo_home(): void {
 		self::external_notice();
+		if ( ! get_option( IRNoti_Setup::DONE ) ) {
+			echo '<div class="irn-claim"><span class="dashicons dashicons-welcome-learn-more"></span><div><h3>' . esc_html__( 'راه‌اندازی را کامل کنید', 'irnoti-service' ) . '</h3><p>' . esc_html__( 'چند پرسش کوتاه و تنظیم پیشنهادی برای سایت شما.', 'irnoti-service' ) . '</p></div><form action="' . esc_url( admin_url( 'admin.php' ) ) . '"><input type="hidden" name="page" value="' . esc_attr( IRNoti_Setup::PAGE ) . '"><button class="button button-primary">' . esc_html__( 'شروع', 'irnoti-service' ) . '</button></form></div>';
+		}
 		$s   = self::scores();
 		$avg = $s['total'] ? (int) round( $s['sum'] / $s['total'] ) : 0;
 		echo '<div class="irn-score-hero"><div class="irn-gauge ' . ( $avg >= 80 ? 'ok' : ( $avg >= 50 ? 'warn' : 'bad' ) ) . '" style="--p:' . (int) $avg . '"><b>' . esc_html( $s['total'] ? self::num( $avg ) : '—' ) . '</b><small>' . esc_html__( 'از ۱۰۰', 'irnoti-service' ) . '</small></div><div class="irn-score-body"><h3>' . esc_html__( 'امتیاز سئوی محتوا', 'irnoti-service' ) . '</h3>';
@@ -362,6 +365,9 @@ class IRNoti_Admin_Suite {
 	/* ───────────── import ───────────── */
 
 	public static function tools(): void {
+		if ( isset( $_GET['page'] ) && IRNoti_Nav::page( 'tools' ) === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+			echo '<p class="irn-toolbar"><a class="button" href="' . esc_url( IRNoti_Setup::url() ) . '">' . esc_html__( 'اجرای دوبارهٔ راه‌اندازی', 'irnoti-service' ) . '</a></p>';
+		}
 		echo '<p>' . esc_html__( 'عنوان، توضیحات، کلمهٔ کلیدی، noindex، canonical و تصویر اشتراک از افزونهٔ قبلی کپی می‌شود. دادهٔ اصلی دست نمی‌خورد و چیزی که اینجا نوشته‌اید بازنویسی نمی‌شود.', 'irnoti-service' ) . '</p><div class="irn-grid">';
 		foreach ( IRNoti_SEO_Import::SOURCES as $id => $src ) {
 			$n = IRNoti_SEO_Import::count( $id );

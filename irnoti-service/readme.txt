@@ -39,6 +39,7 @@ This plugin requires an IRNoti account and API key. It sends data to the IRNoti 
 * Bot: product data (title, price, stock, image URL) and order status changes.
 * AI tools: the title and text of the post you ask the AI to optimise, sent to IRNoti AI only when you press an AI button.
 * Site rank link (only when you enter a site token): every hour, WordPress/PHP/theme versions, the list of plugin names and versions with whether each is active or has an update, indexability, HTTPS, permalink and debug settings, the SEO plugin in use, and the number of published posts and pages. No post content, users, orders or credentials. It receives only changes you approved.
+* Setup wizard AI suggestion (only when you press the button): site name, tagline, your one-sentence description and the titles of up to 10 published pages.
 * Rank (when you open "SEO IRNoti → Site rank" with an API key): this site's domain is sent to read its score. Claiming adds a verification meta tag to your home page, which IRNoti reads from outside. A site audit asks IRNoti to read public pages of your sitemap.
 * VoIP: numbers you dial or block, and SIP account requests.
 * Widget: when enabled, visitors' browsers load `https://api.irnoti.com/v1/embed/widget.js`, which contacts IRNoti to run the chat.
@@ -87,6 +88,7 @@ The **IRNoti → API reliability** tab explains it in full. In short:
 == Changelog ==
 
 = 1.3.0 =
+* Guided setup after activation: a few questions, a suggested home title and description (optionally written by IRNoti AI, applied only after you confirm), import and rank claim.
 * New "SEO IRNoti" menu with side navigation, and a redesigned menu for the whole plugin.
 * Basic SEO (free, off until you turn it on): title templates with a Google preview, meta description, canonical, noindex, Open Graph and X cards, schema (Organization, WebSite, WebPage, Article, BreadcrumbList), fields for categories and tags. Prints nothing while Yoast SEO, Rank Math or another SEO plugin is active.
 * Redirects (301, 302, 307, 410) with automatic redirect on slug change, and a 404 log (no IP addresses).

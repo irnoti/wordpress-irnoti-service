@@ -211,7 +211,9 @@ class IRNoti_AI {
 				$ids[] = (string) $m['id'];
 			}
 		}
-		set_transient( self::MODELS_CACHE, $ids, 12 * HOUR_IN_SECONDS );
+		if ( $ids ) {
+			set_transient( self::MODELS_CACHE, $ids, 12 * HOUR_IN_SECONDS );
+		}
 		return $ids;
 	}
 

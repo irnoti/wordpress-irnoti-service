@@ -24,6 +24,8 @@ foreach ( array( '_irnoti_seo_title', '_irnoti_seo_desc', '_irnoti_seo_noindex' 
 }
 delete_option( 'irnoti_verify_token' );
 delete_option( 'irnoti_db_version' );
+delete_option( 'irnoti_setup_done' );
+delete_option( 'irnoti_setup_answers' );
 delete_transient( 'irnoti_rank_overview' );
 global $wpdb;
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}irnoti_redirects" ); // phpcs:ignore WordPress.DB

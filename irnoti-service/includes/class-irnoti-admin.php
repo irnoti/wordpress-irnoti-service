@@ -69,6 +69,9 @@ class IRNoti_Admin {
 			return;
 		}
 		$tab = IRNoti_Nav::current();
+		if ( false !== strpos( $hook, IRNoti_Setup::PAGE ) ) {
+			wp_enqueue_script( 'irnoti-setup', IRNOTI_URL . 'assets/js/setup.js', array( 'irnoti-admin' ), IRNOTI_VERSION, true );
+		}
 		wp_enqueue_style( 'irnoti-admin', IRNOTI_URL . 'assets/css/admin.css', array(), IRNOTI_VERSION );
 		wp_enqueue_script( 'irnoti-admin', IRNOTI_URL . 'assets/js/admin.js', array(), IRNOTI_VERSION, true );
 		wp_localize_script( 'irnoti-admin', 'IRNOTI', array(
@@ -523,7 +526,7 @@ class IRNoti_Admin {
 		echo '<table class="form-table">';
 		self::row( __( 'آدرس API', 'irnoti-service' ), self::input( 'base_url', (string) IRNoti_Settings::get( 'base_url' ), 'url' ), __( 'پیش‌فرض: https://api.irnoti.com/v1 (فقط https).', 'irnoti-service' ) );
 		$has = IRNoti_API::configured();
-		self::row( __( 'کلید API', 'irnoti-service' ), self::input( 'api_key', '', 'password', 'autocomplete="new-password" placeholder="' . ( $has ? '•••••• (ذخیره‌شده؛ برای تغییر مقدار جدید وارد کنید)' : 'irn_…' ) . '"' ), __( 'از پنل IRNoti ← کلیدهای API بسازید. scopeهای لازم: sms.send، sms.read، email.send، email.read، bot.read، bot.send؛ برای نمایش موجودی: wallet.read و ai.read؛ برای محتوا و سئو با هوش مصنوعی: ai.read، ai.chat و ai.image.', 'irnoti-service' ) );
+		self::row( __( 'کلید API', 'irnoti-service' ), self::input( 'api_key', '', 'password', 'autocomplete="new-password" placeholder="' . ( $has ? '•••••• (ذخیره‌شده؛ برای تغییر مقدار جدید وارد کنید)' : 'irn_…' ) . '"' ), __( 'از پنل IRNoti ← کلیدهای API بسازید. scopeهای لازم: sms.send، sms.read، email.send، email.read، bot.read، bot.send؛ برای نمایش موجودی: wallet.read و ai.read؛ برای محتوا و سئو با هوش مصنوعی: ai.read، ai.chat و ai.image؛ برای رتبهٔ سایت: rank.claim و rank.content.', 'irnoti-service' ) );
 		echo '</table>';
 		submit_button();
 		echo '</form>';
